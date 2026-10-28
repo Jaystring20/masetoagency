@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import mark from "@/assets/maseto-mark.png.asset.json";
 import fullPhoto from "@/assets/maseto-full.jpg.asset.json";
 import portrait from "@/assets/maseto-portrait.jpg.asset.json";
@@ -21,6 +23,8 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: fullPhoto.url },
+      { name: "twitter:image", content: fullPhoto.url },
     ],
   }),
   component: Index,
@@ -76,7 +80,7 @@ function Index() {
         <Ticker />
         <About />
         <Offer id="artists" label="For artists" title="Release music that actually moves." body="A good song dropped into silence goes nowhere. We plan the rollout online and offline, so your release becomes a moment." items={artists} />
-        <Offer id="businesses" title="Be seen, trusted and chosen." body="Brand management, content, marketing and ads, built around your goals, by one team that sees the whole picture." items={businesses} />
+        <Offer id="businesses" label="For businesses" title="Be seen, trusted and chosen." body="Brand management, content, marketing and ads, built around your goals, by one team that sees the whole picture." items={businesses} />
         <Pillars />
         <Steps />
         <Contact />
@@ -94,17 +98,19 @@ function Index() {
 
 function Header() {
   return (
-    <header className="sticky top-0 z-20 border-b border-border bg-background/80 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#top" className="flex min-w-0 items-center gap-3">
-          <img src={mark.url} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
-          <span className="display truncate text-2xl">MASETO AGENCY</span>
+    <header className="sticky top-0 z-20 border-b border-border bg-background">
+      <div className="page-width flex h-[72px] items-center justify-between gap-4">
+        <a href="#top" className="flex min-w-0 items-center gap-3" aria-label="Maseto Agency home">
+          <img src={mark.url} alt="" className="h-8 w-8 shrink-0 object-contain" />
+          <span className="display whitespace-nowrap text-xl sm:text-2xl">MASETO AGENCY</span>
         </a>
-        <nav className="flex items-center gap-7 text-sm text-muted-foreground">
+        <nav aria-label="Main navigation" className="flex items-center gap-8 text-sm text-muted-foreground">
           <a href="#about" className="hidden transition-colors hover:text-foreground md:inline">About</a>
           <a href="#artists" className="hidden transition-colors hover:text-foreground md:inline">Services</a>
           <a href="#how" className="hidden transition-colors hover:text-foreground md:inline">How it works</a>
-          <a href="#contact" className="rounded-full bg-primary px-4 py-2 font-medium text-primary-foreground transition hover:opacity-90 active:scale-[0.98]">Book a session</a>
+          <Button asChild variant="outline" className="nav-session rounded-none border-primary bg-transparent text-foreground shadow-none hover:bg-primary hover:text-primary-foreground">
+            <a href="#contact">Book a session <ArrowUpRight /></a>
+          </Button>
         </nav>
       </div>
     </header>
@@ -113,38 +119,33 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="mx-auto grid max-w-7xl gap-10 px-5 pt-12 sm:px-8 md:min-h-[calc(100dvh-4rem)] md:grid-cols-[1.15fr_1fr] md:items-center md:gap-6 md:pt-0">
-      <div className="order-2 pb-6 md:order-1 md:pb-0">
-        <p className="label-mono reveal text-muted-foreground">Creative agency & production, Lagos</p>
-        <h1 className="display reveal mt-6 text-6xl sm:text-7xl lg:text-[7.5rem]" style={{ animationDelay: "80ms" }}>
+    <section id="top" className="hero-stage relative isolate overflow-hidden">
+      <img src={fullPhoto.url} alt="Maseto, founder of Maseto Agency, in a red jacket with arms crossed" className="hero-photo absolute inset-y-0 right-0 -z-20 h-full object-cover" fetchPriority="high" />
+      <div className="hero-scrim pointer-events-none absolute inset-0 -z-10" />
+      <div className="page-width hero-content flex h-full flex-col justify-center">
+        <h1 className="display reveal text-6xl sm:text-7xl lg:text-8xl">MASETO AGENCY</h1>
+        <p className="hero-statement reveal mt-6 max-w-xl text-4xl font-medium leading-[1.08] sm:text-5xl">
           Where ideas and brands <span className="text-primary">come to life.</span>
-        </h1>
-        <p className="reveal mt-8 max-w-md text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "160ms" }}>
+        </p>
+        <p className="reveal mt-6 max-w-sm text-base leading-relaxed text-muted-foreground">
           We build your brand, create the content, and put it in front of the people who matter.
         </p>
-        <div className="reveal mt-9 flex flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
-          <a href="#contact" className="rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition hover:opacity-90 active:scale-[0.98]">Book a Strategy Session</a>
-          <a href="#about" className="rounded-full border border-input px-6 py-3 font-medium transition hover:border-foreground">Meet Maseto</a>
+        <div className="reveal mt-8 flex flex-wrap items-center gap-6">
+          <Button asChild size="lg" className="h-12 rounded-none px-5 shadow-none">
+            <a href="#contact">Book a Strategy Session <ArrowUpRight /></a>
+          </Button>
+          <a href="#about" className="group inline-flex items-center gap-2 text-sm underline decoration-border underline-offset-8 hover:decoration-foreground">Meet Maseto <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></a>
         </div>
       </div>
-      <figure className="relative order-1 mx-auto w-full max-w-md overflow-hidden rounded-xl md:order-2 md:max-w-none">
-        <img src={fullPhoto.url} alt="Maseto, founder of Maseto Agency, in a red jacket with arms crossed" className="photo slow-zoom aspect-[4/5] w-full object-cover object-[50%_30%] md:aspect-[3/4] md:max-h-[82dvh]" fetchPriority="high" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/10 to-transparent" />
-      </figure>
     </section>
   );
 }
 
 function Ticker() {
-  const row = [...ticker, ...ticker];
   return (
-    <div className="mt-16 overflow-hidden border-y border-border py-5" aria-label={ticker.join(", ")}>
-      <div className="marquee flex w-max gap-10 whitespace-nowrap" aria-hidden>
-        {[...row, ...row].map((t, i) => (
-          <span key={i} className="display flex items-center gap-10 text-2xl text-muted-foreground">
-            {t}<span className="text-sm text-primary">✦</span>
-          </span>
-        ))}
+    <div className="border-y border-border" aria-label={ticker.join(", ")}>
+      <div className="page-width grid grid-cols-2 gap-x-6 gap-y-4 py-7 text-sm text-muted-foreground md:grid-cols-4">
+        {["Creative & content", "Artist management", "Brand management", "Campaigns & PR"].map((service) => <span key={service}>{service}</span>)}
       </div>
     </div>
   );
@@ -154,9 +155,9 @@ function About() {
   return (
     <section id="about" className="scroll-mt-16">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-28 sm:px-8 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-20">
-        <img src={portrait.url} alt="Portrait of Maseto" loading="lazy" className="photo in-view aspect-square w-full rounded-xl object-cover" />
+        <img src={portrait.url} alt="Portrait of Maseto" loading="lazy" className="photo in-view aspect-[4/5] w-full max-w-md object-cover" />
         <div className="in-view">
-          <h2 className="display text-5xl md:text-7xl">Hi, I'm Maseto.</h2>
+          <h2 className="section-heading">Hi, I'm Maseto.</h2>
           <div className="mt-8 max-w-[52ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>I started Maseto Agency to help artists and brands in Lagos get the attention their work deserves.</p>
             <p>We plan the rollout, make the content and bring in the right creators, online and in the rooms where culture happens. Artist management runs through City Plug Management.</p>
@@ -174,14 +175,14 @@ function Offer({ id, label, title, body, items }: { id: string; label?: string; 
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
         <div className="in-view max-w-3xl">
           {label && <p className="label-mono text-primary">{label}</p>}
-          <h2 className="display mt-4 text-5xl md:text-6xl">{title}</h2>
+          <h2 className="section-heading mt-4">{title}</h2>
           <p className="mt-6 max-w-[55ch] leading-relaxed text-muted-foreground">{body}</p>
         </div>
-        <div className="mt-16 grid gap-x-16 gap-y-12 sm:grid-cols-2">
+        <div className={id === "businesses" ? "mt-14 divide-y divide-border" : "mt-14 grid gap-x-16 gap-y-10 sm:grid-cols-2"}>
           {items.map(([h, p]) => (
-            <div key={h} className="in-view">
-              <h3 className="text-xl font-semibold">{h}</h3>
-              <p className="mt-3 max-w-[48ch] leading-relaxed text-muted-foreground">{p}</p>
+            <div key={h} className={id === "businesses" ? "in-view grid gap-4 py-7 md:grid-cols-[1fr_1.4fr]" : "in-view border-t border-border pt-6"}>
+              <h3 className="text-xl font-medium">{h}</h3>
+              <p className="max-w-[48ch] leading-relaxed text-muted-foreground">{p}</p>
             </div>
           ))}
         </div>
@@ -194,7 +195,7 @@ function Pillars() {
   return (
     <section className="border-t border-border bg-card">
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <h2 className="display in-view max-w-4xl text-5xl md:text-7xl">
+        <h2 className="section-heading in-view max-w-3xl">
           Strategy, creative and content <span className="text-primary">from one team.</span>
         </h2>
         <div className="mt-16 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -214,11 +215,11 @@ function Steps() {
   return (
     <section id="how" className="scroll-mt-16 border-t border-border">
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
-        <h2 className="display in-view text-5xl md:text-6xl">Start small. Grow with us.</h2>
-        <div className="mt-14 grid gap-px overflow-hidden rounded-xl bg-border md:grid-cols-3">
+        <h2 className="section-heading in-view">Start small. Grow with us.</h2>
+        <div className="mt-14 grid gap-10 md:grid-cols-3">
           {steps.map(([h, meta, p], i) => (
-            <div key={h} className="in-view bg-background p-8">
-              <span className="display text-6xl text-primary">{i + 1}</span>
+            <div key={h} className="in-view border-t border-border pt-6">
+              <span className="font-mono text-sm text-primary">{i + 1}</span>
               <h3 className="mt-6 text-lg font-semibold">{h}</h3>
               <p className="mt-2 font-mono text-xs text-primary">{meta}</p>
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{p}</p>
@@ -233,30 +234,30 @@ function Steps() {
 function Contact() {
   const [sent, setSent] = useState(false);
   const onSubmit = (e: FormEvent) => { e.preventDefault(); setSent(true); };
-  const field = "w-full rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring";
+  const field = "w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring";
   return (
     <section id="contact" className="scroll-mt-16 border-t border-border">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 md:grid-cols-2">
         <div className="in-view">
-          <h2 className="display text-6xl md:text-7xl">Ready to <span className="text-primary">move?</span></h2>
+          <h2 className="section-heading">Ready to <span className="text-primary">move?</span></h2>
           <p className="mt-6 max-w-sm leading-relaxed text-muted-foreground">
             Tell us who you are and what you're working on. We'll reply within 24 hours to set up your Strategy Session.
           </p>
-          <img src={woodPhoto.url} alt="Maseto leaning against a wooden wall" loading="lazy" className="photo mt-10 aspect-[16/10] w-full rounded-xl object-cover object-[50%_35%]" />
+          <img src={woodPhoto.url} alt="Maseto leaning against a wooden wall" loading="lazy" className="photo mt-10 aspect-[16/10] w-full rounded-none object-cover object-[50%_35%]" />
           <dl className="mt-8 space-y-2 text-sm">
             <div className="flex gap-3"><dt className="font-semibold">WhatsApp</dt><dd className="text-muted-foreground">[Your number]</dd></div>
             <div className="flex gap-3"><dt className="font-semibold">Email</dt><dd className="text-muted-foreground">[Your email]</dd></div>
           </dl>
         </div>
         {sent ? (
-          <div className="grid place-items-center rounded-xl border border-border bg-card p-10 text-center md:self-start">
+          <div className="grid place-items-center rounded-none border border-border bg-card p-10 text-center md:self-start">
             <div>
               <p className="display text-4xl">Got it.</p>
               <p className="mt-3 text-sm text-muted-foreground">We'll be in touch within 24 hours.</p>
             </div>
           </div>
         ) : (
-          <form onSubmit={onSubmit} className="in-view space-y-5 rounded-xl border border-border bg-card p-6 sm:p-8 md:self-start">
+          <form onSubmit={onSubmit} className="in-view space-y-6 md:self-start">
             <div className="grid gap-2">
               <label htmlFor="name" className="text-xs font-semibold">Your name or brand</label>
               <input id="name" required className={field} placeholder="Artist or business name" />
@@ -273,9 +274,9 @@ function Contact() {
               <label htmlFor="need" className="text-xs font-semibold">What do you need help with?</label>
               <textarea id="need" rows={4} className={field} placeholder="A release next month, more customers, an influencer campaign..." />
             </div>
-            <button type="submit" className="w-full rounded-full bg-primary py-3.5 font-medium text-primary-foreground transition hover:opacity-90 active:scale-[0.98]">
-              Book a Strategy Session
-            </button>
+            <Button type="submit" className="h-12 w-full rounded-none shadow-none">
+              Book a Strategy Session <ArrowUpRight />
+            </Button>
           </form>
         )}
       </div>
