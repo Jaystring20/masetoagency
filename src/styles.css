@@ -36,7 +36,7 @@
 }
 
 :root {
-  --radius: 0.75rem;
+  --radius: 0.25rem;
   /* Dark only: charcoal, soft off-white, one signal yellow. */
   --background: oklch(0.155 0.006 285);
   --foreground: oklch(0.94 0.006 95);
@@ -62,13 +62,13 @@
 }
 
 @utility photo {
-  filter: saturate(0.82) contrast(1.04);
+  filter: none;
 }
 
 @utility in-view {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
   &.is-in { opacity: 1; transform: none; }
 }
 
@@ -99,13 +99,13 @@
   font-weight: 800;
   text-transform: uppercase;
   line-height: 0.9;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 @utility label-mono {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -123,4 +123,42 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee, .reveal { animation: none; }
   html { scroll-behavior: auto; }
+}
+
+/* Shared editorial layout; portraits remain the visual anchor. */
+@utility page-width {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+@utility section-heading {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 3rem;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+.hero-stage { height: min(680px, calc(100svh - 144px)); min-height: 480px; }
+.hero-photo { width: 58%; object-position: 50% 35%; }
+.hero-scrim {
+  background: linear-gradient(90deg, var(--background) 0%, var(--background) 35%, color-mix(in oklab, var(--background) 88%, transparent) 47%, transparent 70%), linear-gradient(0deg, var(--background), transparent 24%);
+}
+.hero-content { padding-block: 3rem; }
+.hero-statement { max-width: 30rem; }
+a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+a:focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
+@media (min-width: 1440px) {
+  .hero-stage { height: 680px; }
+}
+@media (max-width: 767px) {
+  .page-width { padding-inline: 1.25rem; }
+  .section-heading { font-size: 2.25rem; }
+  .hero-stage { height: auto; min-height: 0; padding-top: 320px; }
+  .hero-photo { inset: 0 0 auto; width: 100%; height: 370px; object-position: 50% 30%; }
+  .hero-scrim { background: linear-gradient(0deg, var(--background) 0%, var(--background) 36%, transparent 65%); }
+  .hero-content { padding-block: 1rem 2.5rem; }
+  .hero-statement { max-width: 23rem; font-size: 2.25rem; }
+  .nav-session { padding-inline: 0.75rem; font-size: 0.75rem; }
+  .nav-session svg { display: none; }
 }
