@@ -98,7 +98,7 @@ function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <a href="#top" className="flex min-w-0 items-center gap-3">
           <img src={mark.url} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
-          <span className="display truncate text-2xl">Maseto</span>
+          <span className="display truncate text-2xl">MASETO AGENCY</span>
         </a>
         <nav className="flex items-center gap-7 text-sm text-muted-foreground">
           <a href="#about" className="hidden transition-colors hover:text-foreground md:inline">About</a>
