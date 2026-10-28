@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Menu as MenuIcon, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import mark from "@/assets/maseto-mark.png.asset.json";
 import fullPhoto from "@/assets/maseto-full.jpg.asset.json";
@@ -96,7 +96,14 @@ function Index() {
   );
 }
 
+const navLinks: [string, string][] = [
+  ["About", "#about"],
+  ["Services", "#artists"],
+  ["How it works", "#how"],
+];
+
 function Header() {
+  const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-background">
       <div className="page-width agency-header grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:h-[72px] sm:justify-between sm:gap-4">
@@ -104,15 +111,41 @@ function Header() {
           <img src={mark.url} alt="" className="h-8 w-8 shrink-0 object-contain" />
           <span className="display whitespace-nowrap text-xl sm:text-2xl">MASETO AGENCY</span>
         </a>
-        <nav aria-label="Main navigation" className="flex shrink-0 items-center gap-8 text-sm text-muted-foreground">
-          <a href="#about" className="hidden transition-colors hover:text-foreground md:inline">About</a>
-          <a href="#artists" className="hidden transition-colors hover:text-foreground md:inline">Services</a>
-          <a href="#how" className="hidden transition-colors hover:text-foreground md:inline">How it works</a>
-          <Button asChild variant="outline" className="nav-session rounded-none border-primary bg-transparent text-foreground shadow-none hover:bg-primary hover:text-primary-foreground">
+        <div className="flex shrink-0 items-center gap-4">
+          <nav aria-label="Main navigation" className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
+            {navLinks.map(([label, href]) => (
+              <a key={href} href={href} className="transition-colors hover:text-foreground">{label}</a>
+            ))}
+          </nav>
+          <Button asChild variant="outline" className="nav-session hidden rounded-none border-primary bg-transparent text-foreground shadow-none hover:bg-primary hover:text-primary-foreground sm:inline-flex">
             <a href="#contact">Book a session <ArrowUpRight /></a>
           </Button>
-        </nav>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="inline-flex items-center gap-2 text-sm text-foreground md:hidden"
+          >
+            {open ? <X className="size-4" /> : <MenuIcon className="size-4" />}
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
       </div>
+      {open && (
+        <div id="mobile-menu" className="border-t border-border bg-background md:hidden">
+          <nav aria-label="Mobile navigation" className="page-width flex flex-col py-1">
+            {navLinks.map(([label, href]) => (
+              <a key={href} href={href} onClick={() => setOpen(false)} className="border-b border-border py-4 text-base text-foreground">
+                {label}
+              </a>
+            ))}
+            <a href="#contact" onClick={() => setOpen(false)} className="flex items-center justify-between py-4 text-base font-medium text-primary">
+              Book a Strategy Session <ArrowUpRight className="size-4" />
+            </a>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
