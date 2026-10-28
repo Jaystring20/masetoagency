@@ -99,12 +99,12 @@ function Index() {
 function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-background">
-      <div className="page-width flex h-[72px] items-center justify-between gap-4">
+      <div className="page-width agency-header grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:h-[72px] sm:justify-between sm:gap-4">
         <a href="#top" className="flex min-w-0 items-center gap-3" aria-label="Maseto Agency home">
           <img src={mark.url} alt="" className="h-8 w-8 shrink-0 object-contain" />
           <span className="display whitespace-nowrap text-xl sm:text-2xl">MASETO AGENCY</span>
         </a>
-        <nav aria-label="Main navigation" className="flex items-center gap-8 text-sm text-muted-foreground">
+        <nav aria-label="Main navigation" className="flex shrink-0 items-center gap-8 text-sm text-muted-foreground">
           <a href="#about" className="hidden transition-colors hover:text-foreground md:inline">About</a>
           <a href="#artists" className="hidden transition-colors hover:text-foreground md:inline">Services</a>
           <a href="#how" className="hidden transition-colors hover:text-foreground md:inline">How it works</a>
@@ -123,14 +123,14 @@ function Hero() {
       <img src={fullPhoto.url} alt="Maseto, founder of Maseto Agency, in a red jacket with arms crossed" className="hero-photo absolute inset-y-0 right-0 -z-20 h-full object-cover" fetchPriority="high" />
       <div className="hero-scrim pointer-events-none absolute inset-0 -z-10" />
       <div className="page-width hero-content flex h-full flex-col justify-center">
-        <h1 className="display reveal text-6xl sm:text-7xl lg:text-8xl">MASETO AGENCY</h1>
+        <h1 className="hero-name display reveal text-6xl sm:text-7xl lg:text-8xl">MASETO AGENCY</h1>
         <p className="hero-statement reveal mt-6 max-w-xl text-4xl font-medium leading-[1.08] sm:text-5xl">
           Where ideas and brands <span className="text-primary">come to life.</span>
         </p>
-        <p className="reveal mt-6 max-w-sm text-base leading-relaxed text-muted-foreground">
+        <p className="hero-description reveal mt-6 max-w-sm text-base leading-relaxed text-muted-foreground">
           We build your brand, create the content, and put it in front of the people who matter.
         </p>
-        <div className="reveal mt-8 flex flex-wrap items-center gap-6">
+        <div className="hero-actions reveal mt-8 flex flex-wrap items-center gap-6">
           <Button asChild size="lg" className="h-12 rounded-none px-5 shadow-none">
             <a href="#contact">Book a Strategy Session <ArrowUpRight /></a>
           </Button>

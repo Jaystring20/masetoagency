@@ -154,11 +154,19 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
 @media (max-width: 767px) {
   .page-width { padding-inline: 1.25rem; }
   .section-heading { font-size: 2.25rem; }
-  .hero-stage { height: auto; min-height: 0; padding-top: 320px; }
-  .hero-photo { inset: 0 0 auto; width: 100%; height: 370px; object-position: 50% 30%; }
-  .hero-scrim { background: linear-gradient(0deg, var(--background) 0%, var(--background) 36%, transparent 65%); }
-  .hero-content { padding-block: 1rem 2.5rem; }
-  .hero-statement { max-width: 23rem; font-size: 2.25rem; }
-  .nav-session { padding-inline: 0.75rem; font-size: 0.75rem; }
+  .agency-header > a { gap: 0.5rem; }
+  .agency-header > a img { width: 1.75rem; height: 1.75rem; }
+  .agency-header > a span { font-size: 1.25rem; }
+  .hero-stage { height: auto; min-height: 0; padding-top: 180px; }
+  .hero-photo { inset: 0 0 auto; width: 100%; height: 240px; object-position: 50% 36%; }
+  .hero-scrim { background: linear-gradient(0deg, var(--background) 0%, var(--background) calc(100% - 240px), transparent calc(100% - 170px)); }
+  .hero-content { padding-block: 0.75rem 1.5rem; }
+  .hero-name { font-size: 2.75rem; line-height: 1; }
+  .hero-statement { max-width: 23rem; margin-top: 0.75rem; font-size: 2rem; line-height: 1.12; text-wrap: balance; }
+  .hero-description { margin-top: 0.75rem; line-height: 1.5; }
+  .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; margin-top: 1rem; }
+  .hero-actions > a:first-child { padding-inline: 0.75rem; gap: 0.5rem; font-size: 0.75rem; }
+  .hero-actions > a:last-child { min-height: 3rem; font-size: 0.75rem; gap: 0.25rem; }
+  .nav-session { min-height: 2.75rem; padding-inline: 0.75rem; font-size: 0.75rem; }
   .nav-session svg { display: none; }
 }
