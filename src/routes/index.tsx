@@ -1,6 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import mark from "@/assets/maseto-mark.png.asset.json";
+import fullPhoto from "@/assets/maseto-full.jpg.asset.json";
+import portrait from "@/assets/maseto-portrait.jpg.asset.json";
+import woodPhoto from "@/assets/maseto-wood.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -9,12 +12,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Lagos creative agency for artists and brands: rollouts, content, influencer campaigns, PR and real-world moves.",
+          "Maseto Agency, founded by Maseto in Lagos: rollouts, content, influencer campaigns, PR and real-world moves for artists and brands.",
       },
       { property: "og:title", content: "Maseto Agency | Where ideas and brands come to life" },
       {
         property: "og:description",
-        content: "Strategy, creative and content from one team. Artists and businesses, Lagos.",
+        content: "Strategy, creative and content from one team, led by Maseto. Artists and businesses, Lagos.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -23,10 +26,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const ticker = [
-  "Rollouts", "Content", "Influencer campaigns", "PR", "Club & radio runs",
-  "Artist management", "Brand management", "Ads",
-];
+const ticker = ["Rollouts", "Content", "Influencer campaigns", "PR", "Club & radio runs", "Artist management", "Brand management", "Ads"];
 
 const artists = [
   ["Rollout & release planning", "A clear 6-week plan: content, timing, club tours, radio and campus runs, and performance spots that build real fans."],
@@ -37,7 +37,7 @@ const artists = [
 
 const businesses = [
   ["Brand management", "Positioning, identity, PR and a consistent voice across every channel your customers see."],
-  ["Influencer partnerships", "From the biggest names to UGC creators. We handle outreach, negotiation and reporting so campaigns feel authentic and deliver."],
+  ["Influencer partnerships", "From the biggest names to UGC creators. We handle outreach, negotiation and reporting."],
   ["Content & marketing", "Monthly content plans, creative direction, campaigns, launches and offline activations."],
   ["Advertising", "Meta and TikTok ads with creatives that stop the scroll, plus clear reporting on what your money did."],
 ];
@@ -54,27 +54,38 @@ const steps = [
   ["Full brand management", "Monthly / 3-month minimum", "Content, marketing, ads and PR together, run by one team that knows your brand inside out."],
 ];
 
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll(".in-view");
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("is-in"), io.unobserve(e.target))),
+      { threshold: 0.15 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
 function Index() {
+  useReveal();
   return (
     <div className="min-h-screen">
       <Header />
       <main>
         <Hero />
         <Ticker />
-        <Offer id="artists" label="For artists" title={<>Release music that<br />actually moves.</>}
-          body="A good song dropped into silence goes nowhere. We plan the rollout online and offline, so your release becomes a moment people talk about."
-          items={artists} />
-        <Offer id="businesses" label="For businesses" title={<>Be seen, trusted<br />and chosen.</>}
-          body="Brand management, content, marketing and ads, built around your goals. You get one team that thinks about the whole picture."
-          items={businesses} />
+        <About />
+        <Offer id="artists" label="For artists" title="Release music that actually moves." body="A good song dropped into silence goes nowhere. We plan the rollout online and offline, so your release becomes a moment." items={artists} />
+        <Offer id="businesses" title="Be seen, trusted and chosen." body="Brand management, content, marketing and ads, built around your goals, by one team that sees the whole picture." items={businesses} />
         <Pillars />
         <Steps />
         <Contact />
       </main>
-      <footer className="border-t border-foreground/80">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <span className="display text-base text-foreground">Maseto Agency</span>
-          <span>Lagos, Nigeria. Artist management through City Plug Management.</span>
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-10 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <span className="display text-lg text-foreground">Maseto Agency</span>
+          <span>Artist management through City Plug Management.</span>
+          <a className="hover:text-foreground" href="https://instagram.com/mrmaseto" target="_blank" rel="noreferrer">Instagram @mrmaseto</a>
         </div>
       </footer>
     </div>
@@ -83,21 +94,17 @@ function Index() {
 
 function Header() {
   return (
-    <header className="sticky top-0 z-20 border-b border-foreground/80 bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+    <header className="sticky top-0 z-20 border-b border-border bg-background/80 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
         <a href="#top" className="flex min-w-0 items-center gap-3">
-          <span className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-ink">
-            <img src={mark.url} alt="" className="h-full w-full object-cover" />
-          </span>
+          <img src={mark.url} alt="" className="h-9 w-9 shrink-0 rounded-full object-cover" />
           <span className="display truncate text-2xl">Maseto</span>
         </a>
-        <nav className="flex items-center gap-6 text-sm">
-          <a href="#artists" className="hidden hover:underline underline-offset-4 md:inline">Artists</a>
-          <a href="#businesses" className="hidden hover:underline underline-offset-4 md:inline">Businesses</a>
-          <a href="#how" className="hidden hover:underline underline-offset-4 md:inline">How it works</a>
-          <a href="#contact" className="rounded-full bg-primary px-4 py-2 font-medium text-primary-foreground transition active:scale-[0.98] hover:opacity-90">
-            Book a session
-          </a>
+        <nav className="flex items-center gap-7 text-sm text-muted-foreground">
+          <a href="#about" className="hidden transition-colors hover:text-foreground md:inline">About</a>
+          <a href="#artists" className="hidden transition-colors hover:text-foreground md:inline">Services</a>
+          <a href="#how" className="hidden transition-colors hover:text-foreground md:inline">How it works</a>
+          <a href="#contact" className="rounded-full bg-primary px-4 py-2 font-medium text-primary-foreground transition hover:opacity-90 active:scale-[0.98]">Book a session</a>
         </nav>
       </div>
     </header>
@@ -106,21 +113,24 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="mx-auto max-w-6xl px-5 pb-20 pt-16 sm:px-8 md:pt-24">
-      <p className="label-mono reveal text-muted-foreground">Creative agency & production, Lagos</p>
-      <h1 className="display reveal mt-6 text-[17vw] sm:text-7xl md:text-8xl lg:text-[8.5rem]" style={{ animationDelay: "80ms" }}>
-        Where ideas<br />and brands<br />
-        <span className="inline-block bg-accent px-3 pb-1 pt-2">come to life.</span>
-      </h1>
-      <div className="reveal mt-10 grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end" style={{ animationDelay: "160ms" }}>
-        <p className="max-w-md text-lg leading-relaxed">
-          We build your brand, create the content, and get it in front of the people who matter, through strategy, influencers, PR and real-world moves.
+    <section id="top" className="mx-auto grid max-w-7xl gap-10 px-5 pt-12 sm:px-8 md:min-h-[calc(100dvh-4rem)] md:grid-cols-[1.15fr_1fr] md:items-center md:gap-6 md:pt-0">
+      <div className="order-2 pb-6 md:order-1 md:pb-0">
+        <p className="label-mono reveal text-muted-foreground">Creative agency & production, Lagos</p>
+        <h1 className="display reveal mt-6 text-6xl sm:text-7xl lg:text-[7.5rem]" style={{ animationDelay: "80ms" }}>
+          Where ideas and brands <span className="text-primary">come to life.</span>
+        </h1>
+        <p className="reveal mt-8 max-w-md text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "160ms" }}>
+          We build your brand, create the content, and put it in front of the people who matter.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <a href="#contact" className="rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition active:scale-[0.98] hover:opacity-90">Book a Strategy Session</a>
-          <a href="#artists" className="rounded-full border border-foreground px-6 py-3 font-medium transition hover:bg-foreground hover:text-background">See what we do</a>
+        <div className="reveal mt-9 flex flex-wrap gap-3" style={{ animationDelay: "240ms" }}>
+          <a href="#contact" className="rounded-full bg-primary px-6 py-3 font-medium text-primary-foreground transition hover:opacity-90 active:scale-[0.98]">Book a Strategy Session</a>
+          <a href="#about" className="rounded-full border border-input px-6 py-3 font-medium transition hover:border-foreground">Meet Maseto</a>
         </div>
       </div>
+      <figure className="relative order-1 mx-auto w-full max-w-md overflow-hidden rounded-xl md:order-2 md:max-w-none">
+        <img src={fullPhoto.url} alt="Maseto, founder of Maseto Agency, in a red jacket with arms crossed" className="photo slow-zoom aspect-[4/5] w-full object-cover object-[50%_30%] md:aspect-[3/4] md:max-h-[82dvh]" fetchPriority="high" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/10 to-transparent" />
+      </figure>
     </section>
   );
 }
@@ -128,11 +138,11 @@ function Hero() {
 function Ticker() {
   const row = [...ticker, ...ticker];
   return (
-    <div className="overflow-hidden bg-ink py-4 text-accent" aria-label={ticker.join(", ")}>
-      <div className="marquee flex w-max gap-8 whitespace-nowrap" aria-hidden>
+    <div className="mt-16 overflow-hidden border-y border-border py-5" aria-label={ticker.join(", ")}>
+      <div className="marquee flex w-max gap-10 whitespace-nowrap" aria-hidden>
         {[...row, ...row].map((t, i) => (
-          <span key={i} className="display flex items-center gap-8 text-2xl">
-            {t}<span className="text-base">✦</span>
+          <span key={i} className="display flex items-center gap-10 text-2xl text-muted-foreground">
+            {t}<span className="text-sm text-primary">✦</span>
           </span>
         ))}
       </div>
@@ -140,26 +150,41 @@ function Ticker() {
   );
 }
 
-function Offer({ id, label, title, body, items }: { id: string; label: string; title: React.ReactNode; body: string; items: string[][] }) {
+function About() {
   return (
-    <section id={id} className="scroll-mt-16 border-b border-border">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 sm:px-8 md:grid-cols-2 md:gap-16">
-        <div className="md:sticky md:top-28 md:self-start">
-          <p className="label-mono text-muted-foreground">{label}</p>
-          <h2 className="display mt-4 text-5xl md:text-6xl">{title}</h2>
-          <p className="mt-6 max-w-sm leading-relaxed text-muted-foreground">{body}</p>
+    <section id="about" className="scroll-mt-16">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-28 sm:px-8 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-20">
+        <img src={portrait.url} alt="Portrait of Maseto" loading="lazy" className="photo in-view aspect-square w-full rounded-xl object-cover" />
+        <div className="in-view">
+          <h2 className="display text-5xl md:text-7xl">Hi, I'm Maseto.</h2>
+          <div className="mt-8 max-w-[52ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <p>I started Maseto Agency to help artists and brands in Lagos get the attention their work deserves.</p>
+            <p>We plan the rollout, make the content and bring in the right creators, online and in the rooms where culture happens. Artist management runs through City Plug Management.</p>
+          </div>
+          <a href="https://instagram.com/mrmaseto" target="_blank" rel="noreferrer" className="mt-8 inline-block text-sm text-foreground underline decoration-primary underline-offset-8">Follow @mrmaseto</a>
         </div>
-        <ol className="border-t border-foreground">
-          {items.map(([h, p], i) => (
-            <li key={h} className="group grid grid-cols-[2.5rem_minmax(0,1fr)] gap-2 border-b border-border py-7">
-              <span className="font-mono text-xs text-muted-foreground pt-1">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3 className="text-lg font-semibold">{h}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p}</p>
-              </div>
-            </li>
+      </div>
+    </section>
+  );
+}
+
+function Offer({ id, label, title, body, items }: { id: string; label?: string; title: ReactNode; body: string; items: string[][] }) {
+  return (
+    <section id={id} className="scroll-mt-16 border-t border-border">
+      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+        <div className="in-view max-w-3xl">
+          {label && <p className="label-mono text-primary">{label}</p>}
+          <h2 className="display mt-4 text-5xl md:text-6xl">{title}</h2>
+          <p className="mt-6 max-w-[55ch] leading-relaxed text-muted-foreground">{body}</p>
+        </div>
+        <div className="mt-16 grid gap-x-16 gap-y-12 sm:grid-cols-2">
+          {items.map(([h, p]) => (
+            <div key={h} className="in-view">
+              <h3 className="text-xl font-semibold">{h}</h3>
+              <p className="mt-3 max-w-[48ch] leading-relaxed text-muted-foreground">{p}</p>
+            </div>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
   );
@@ -167,17 +192,19 @@ function Offer({ id, label, title, body, items }: { id: string; label: string; t
 
 function Pillars() {
   return (
-    <section className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
-      <h2 className="display max-w-3xl text-5xl md:text-6xl">
-        Strategy, creative and content <span className="bg-accent px-2">from one team.</span>
-      </h2>
-      <div className="mt-14 grid gap-10 md:grid-cols-[1.3fr_1fr_1fr]">
-        {pillars.map(([h, p]) => (
-          <div key={h}>
-            <h3 className="font-semibold">{h}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p}</p>
-          </div>
-        ))}
+    <section className="border-t border-border bg-card">
+      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+        <h2 className="display in-view max-w-4xl text-5xl md:text-7xl">
+          Strategy, creative and content <span className="text-primary">from one team.</span>
+        </h2>
+        <div className="mt-16 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+          {pillars.map(([h, p]) => (
+            <div key={h} className="in-view">
+              <h3 className="font-semibold">{h}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -185,16 +212,16 @@ function Pillars() {
 
 function Steps() {
   return (
-    <section id="how" className="scroll-mt-16 bg-ink text-ink-foreground">
-      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-8">
-        <h2 className="display text-5xl md:text-6xl">Start small.<br />Grow with us.</h2>
-        <div className="mt-14 grid gap-px overflow-hidden rounded-xl bg-ink-foreground/15 md:grid-cols-3">
+    <section id="how" className="scroll-mt-16 border-t border-border">
+      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+        <h2 className="display in-view text-5xl md:text-6xl">Start small. Grow with us.</h2>
+        <div className="mt-14 grid gap-px overflow-hidden rounded-xl bg-border md:grid-cols-3">
           {steps.map(([h, meta, p], i) => (
-            <div key={h} className="bg-ink p-8">
-              <span className="display text-6xl text-accent">{i + 1}</span>
+            <div key={h} className="in-view bg-background p-8">
+              <span className="display text-6xl text-primary">{i + 1}</span>
               <h3 className="mt-6 text-lg font-semibold">{h}</h3>
-              <p className="mt-2 font-mono text-xs text-accent">{meta}</p>
-              <p className="mt-4 text-sm leading-relaxed text-ink-foreground/75">{p}</p>
+              <p className="mt-2 font-mono text-xs text-primary">{meta}</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{p}</p>
             </div>
           ))}
         </div>
@@ -206,30 +233,30 @@ function Steps() {
 function Contact() {
   const [sent, setSent] = useState(false);
   const onSubmit = (e: FormEvent) => { e.preventDefault(); setSent(true); };
-  const field = "w-full rounded-lg border border-input bg-background px-4 py-3 text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring";
+  const field = "w-full rounded-lg border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring";
   return (
-    <section id="contact" className="scroll-mt-16">
-      <div className="mx-auto grid max-w-6xl gap-14 px-5 py-24 sm:px-8 md:grid-cols-2">
-        <div>
-          <h2 className="display text-6xl md:text-7xl">Ready to <span className="bg-accent px-2">move?</span></h2>
+    <section id="contact" className="scroll-mt-16 border-t border-border">
+      <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 md:grid-cols-2">
+        <div className="in-view">
+          <h2 className="display text-6xl md:text-7xl">Ready to <span className="text-primary">move?</span></h2>
           <p className="mt-6 max-w-sm leading-relaxed text-muted-foreground">
             Tell us who you are and what you're working on. We'll reply within 24 hours to set up your Strategy Session.
           </p>
+          <img src={woodPhoto.url} alt="Maseto leaning against a wooden wall" loading="lazy" className="photo mt-10 aspect-[16/10] w-full rounded-xl object-cover object-[50%_35%]" />
           <dl className="mt-8 space-y-2 text-sm">
-            <div className="flex gap-2"><dt className="font-semibold">WhatsApp</dt><dd className="text-muted-foreground">[Your number]</dd></div>
-            <div className="flex gap-2"><dt className="font-semibold">Email</dt><dd className="text-muted-foreground">[Your email]</dd></div>
-            <div className="flex gap-2"><dt className="font-semibold">Instagram</dt><dd><a className="underline underline-offset-4" href="https://instagram.com/mrmaseto" target="_blank" rel="noreferrer">@mrmaseto</a></dd></div>
+            <div className="flex gap-3"><dt className="font-semibold">WhatsApp</dt><dd className="text-muted-foreground">[Your number]</dd></div>
+            <div className="flex gap-3"><dt className="font-semibold">Email</dt><dd className="text-muted-foreground">[Your email]</dd></div>
           </dl>
         </div>
         {sent ? (
-          <div className="grid place-items-center rounded-xl border border-foreground p-10 text-center">
+          <div className="grid place-items-center rounded-xl border border-border bg-card p-10 text-center md:self-start">
             <div>
               <p className="display text-4xl">Got it.</p>
               <p className="mt-3 text-sm text-muted-foreground">We'll be in touch within 24 hours.</p>
             </div>
           </div>
         ) : (
-          <form onSubmit={onSubmit} className="space-y-5 rounded-xl border border-foreground p-6 sm:p-8">
+          <form onSubmit={onSubmit} className="in-view space-y-5 rounded-xl border border-border bg-card p-6 sm:p-8 md:self-start">
             <div className="grid gap-2">
               <label htmlFor="name" className="text-xs font-semibold">Your name or brand</label>
               <input id="name" required className={field} placeholder="Artist or business name" />
@@ -246,7 +273,7 @@ function Contact() {
               <label htmlFor="need" className="text-xs font-semibold">What do you need help with?</label>
               <textarea id="need" rows={4} className={field} placeholder="A release next month, more customers, an influencer campaign..." />
             </div>
-            <button type="submit" className="w-full rounded-full bg-primary py-3.5 font-medium text-primary-foreground transition active:scale-[0.98] hover:opacity-90">
+            <button type="submit" className="w-full rounded-full bg-primary py-3.5 font-medium text-primary-foreground transition hover:opacity-90 active:scale-[0.98]">
               Book a Strategy Session
             </button>
           </form>
