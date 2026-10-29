@@ -2,10 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, ArrowRight, Menu as MenuIcon, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import mark from "@/assets/maseto-mark.png.asset.json";
-import fullPhoto from "@/assets/maseto-full.jpg.asset.json";
-import portrait from "@/assets/maseto-portrait.jpg.asset.json";
-import woodPhoto from "@/assets/maseto-wood.jpg.asset.json";
+import mark from "@/assets/maseto-mark.png";
+import fullPhoto from "@/assets/maseto-full.jpg";
+import portrait from "@/assets/maseto-portrait.jpg";
+import woodPhoto from "@/assets/maseto-wood.jpg";
+
+const OG_IMAGE = "https://masetoagency.lovable.app/__l5e/assets-v1/2e9b6529-ffcd-4d0b-92ac-9a084f263e9a/maseto-full.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
