@@ -4,6 +4,6 @@
 - [x] Verify the page and session navigation on desktop and mobile.
 
 ## Talent case studies
-- [ ] Replace proof placeholders with one clearly labelled demo and measurable illustrative outcomes.
-- [ ] Gate real stories on verified outcomes and separate photo and quote permissions; test the rules.
-- [ ] Verify the talent page and booking flow.
+- [x] Replace proof placeholders with one clearly labelled demo and measurable illustrative outcomes.
+- [x] Gate real stories on verified outcomes and separate photo and quote permissions; test the rules.
+- [x] Verify the talent page and booking flow.
