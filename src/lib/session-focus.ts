@@ -74,7 +74,7 @@ export function buildSessionFocus(input: { type: TalentType; goals: string[]; ch
   const top = ranked[0];
   const bring = [typeBring[input.type] ?? "Links to your best work", ...ranked.map((c) => challengeBring[c.id]).filter((x): x is string => !!x)].slice(0, 3);
   return {
-    priority: { label: top.label, guidance: top.guidance },
+    priority: { label: top?.label ?? "Your next move", guidance: top?.guidance ?? "We pick the one move that matters most right now." },
     focusAreas: ranked.slice(0, 3).map((c) => ({ title: c.focus, detail: c.guidance })),
     bring,
     note: data.note,
