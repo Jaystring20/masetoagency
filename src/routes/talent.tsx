@@ -5,6 +5,9 @@ import { Button } from "@/components/ui/button";
 import mark from "@/assets/maseto-logo.svg";
 import portrait from "@/assets/maseto-portrait.jpg";
 import { buildTalentWhatsAppUrl, talentSchema, talentTypes } from "@/lib/talent-whatsapp";
+import { buildSessionFocus, challenges, focusToText, goals, sessionFocusSchema, type SessionFocus } from "@/lib/session-focus";
+
+type TalentType = (typeof talentTypes)[number];
 import { approvedPhoto, approvedQuote, canPublishStory, talentCaseStudies } from "@/lib/talent-case-studies";
 
 const URL_SELF = "https://masetoagency.lovable.app/talent";
@@ -225,7 +228,84 @@ function Block({ label, title, children }: { label: string; title: string; child
   );
 }
 
+function Chips({ items, selected, onToggle, label }: { items: readonly { id: string; label: string }[]; selected: string[]; onToggle: (id: string) => void; label: string }) {
+  return (
+    <div role="group" aria-label={label} className="flex flex-wrap gap-2">
+      {items.map((it) => {
+        const on = selected.includes(it.id);
+        return (
+          <button key={it.id} type="button" aria-pressed={on} onClick={() => onToggle(it.id)}
+            className={`border px-3 py-2 text-sm transition-colors ${on ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:border-foreground hover:text-foreground"}`}>
+            {it.label}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function FocusBuilder({ type, focus, setFocus }: { type: TalentType; focus: SessionFocus | null; setFocus: (f: SessionFocus | null) => void }) {
+  const [g, setG] = useState<string[]>([]);
+  const [c, setC] = useState<string[]>([]);
+  const [note, setNote] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const toggle = (list: string[], set: (v: string[]) => void, max?: number) => (id: string) => {
+    setFocus(null);
+    if (list.includes(id)) set(list.filter((x) => x !== id));
+    else if (!max || list.length < max) set([...list, id]);
+  };
+  const build = () => {
+    const ok = sessionFocusSchema.safeParse({ goals: g, challenges: c, note });
+    if (!ok.success) return setError(ok.error.issues[0]?.message ?? "Please check your picks");
+    setError(null);
+    setFocus(buildSessionFocus({ type, goals: g, challenges: c, note }));
+  };
+  return (
+    <section id="focus" className="scroll-mt-4 border-t border-border">
+      <div className="page-width grid gap-14 py-20 md:grid-cols-2 md:py-24">
+        <div className="in-view">
+          <p className="eyebrow">Before you book</p>
+          <h2 className="section-heading mt-4">Plan your <span className="text-primary">session.</span></h2>
+          <p className="mt-6 max-w-sm leading-relaxed text-muted-foreground">Tell us where you want to go and what's in the way. You'll get a focus for your session straight away.</p>
+        </div>
+        <div className="space-y-8">
+          <div className="space-y-3"><p className="text-xs font-semibold">Your goals (up to 3)</p><Chips label="Goals" items={goals} selected={g} onToggle={toggle(g, setG, 3)} /></div>
+          <div className="space-y-3"><p className="text-xs font-semibold">What's in the way</p><Chips label="Challenges" items={challenges} selected={c} onToggle={toggle(c, setC)} /></div>
+          <div className="grid gap-2">
+            <label htmlFor="f-note" className="text-xs font-semibold">In your own words (optional)</label>
+            <textarea id="f-note" rows={3} maxLength={500} value={note} onChange={(e) => { setNote(e.target.value); setFocus(null); }}
+              className="w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring" />
+          </div>
+          {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+          <Button type="button" variant="outline" onClick={build} className="h-12 w-full rounded-none shadow-none">Build my session focus</Button>
+          {focus && (
+            <div aria-live="polite" className="space-y-5 border-l-2 border-primary pl-5">
+              <div><p className="eyebrow">Top priority</p><p className="mt-2 text-lg font-semibold">{focus.priority.label}</p><p className="mt-1 text-sm text-muted-foreground">{focus.priority.guidance}</p></div>
+              <div><p className="eyebrow">What we'll work on</p>
+                <ol className="mt-2 space-y-2 text-sm">{focus.focusAreas.map((a, i) => <li key={a.title}><span className="text-primary">{i + 1}.</span> <strong>{a.title}</strong> <span className="text-muted-foreground">— {a.detail}</span></li>)}</ol></div>
+              <div><p className="eyebrow">Bring with you</p><ul className="mt-2 space-y-1 text-sm text-muted-foreground">{focus.bring.map((b) => <li key={b}>— {b}</li>)}</ul></div>
+              {focus.note && <blockquote className="text-sm italic text-muted-foreground">“{focus.note}”</blockquote>}
+              <a href="#apply" className="inline-flex items-center gap-1 text-sm text-primary underline-offset-4 hover:underline">This will be added to your booking <ArrowUpRight className="size-4" /></a>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Apply() {
+  const [type, setType] = useState<TalentType>(talentTypes[0]);
+  const [focus, setFocus] = useState<SessionFocus | null>(null);
+  return (
+    <>
+      <FocusBuilder type={type} focus={focus} setFocus={setFocus} />
+      <ApplyForm type={type} setType={(t) => { setType(t); setFocus(null); }} focus={focus} />
+    </>
+  );
+}
+
+function ApplyForm({ type, setType, focus }: { type: TalentType; setType: (t: TalentType) => void; focus: SessionFocus | null }) {
   const [error, setError] = useState<string | null>(null);
   const field = "w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring";
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -234,7 +314,7 @@ function Apply() {
     const parsed = talentSchema.safeParse(Object.fromEntries(f));
     if (!parsed.success) return setError(parsed.error.issues[0]?.message ?? "Please check the form");
     setError(null);
-    window.open(buildTalentWhatsAppUrl(parsed.data), "_blank", "noopener");
+    window.open(buildTalentWhatsAppUrl(parsed.data, focus ? focusToText(focus) : undefined), "_blank", "noopener");
   };
   return (
     <section id="apply" className="scroll-mt-4 border-t border-border">
@@ -242,7 +322,7 @@ function Apply() {
         <div className="in-view">
           <h2 className="section-heading">Book your <span className="text-primary">session.</span></h2>
           <p className="mt-6 max-w-sm leading-relaxed text-muted-foreground">
-            Fill this in and WhatsApp opens with your details ready to send. We'll reply to set a time.
+            Fill this in and WhatsApp opens with your details{focus ? " and session focus" : ""} ready to send. We'll reply to set a time.
           </p>
         </div>
         <form onSubmit={onSubmit} className="space-y-6" noValidate>
@@ -252,7 +332,7 @@ function Apply() {
           </div>
           <div className="grid gap-2">
             <label htmlFor="t-type" className="text-xs font-semibold">I am a</label>
-            <select id="t-type" name="type" className={field}>{talentTypes.map((t) => <option key={t}>{t}</option>)}</select>
+            <select id="t-type" name="type" value={type} onChange={(e) => setType(e.target.value as TalentType)} className={field}>{talentTypes.map((t) => <option key={t}>{t}</option>)}</select>
           </div>
           <div className="grid gap-2">
             <label htmlFor="t-links" className="text-xs font-semibold">Links (Instagram, TikTok, music)</label>
