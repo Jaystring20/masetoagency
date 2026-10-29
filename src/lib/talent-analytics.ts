@@ -13,9 +13,9 @@ export function createTalentTracker(send: (payload: object) => void, identity: (
     },
     track(event: TalentEvent) {
       if (!consent || !talentEvents.includes(event) || sent.has(event)) return;
-      anonymousId ??= identity();
-      sent.add(event);
       try {
+        anonymousId ??= identity();
+        sent.add(event);
         send({ event, properties: { distinct_id: anonymousId, page: "/talent", $ip: null, $geoip_disable: true, $process_person_profile: false } });
       } catch { /* Analytics must never interrupt planning or booking. */ }
     },
@@ -27,9 +27,9 @@ export function privacySignalBlocksTracking(signal: { doNotTrack?: string | null
 }
 
 export const talentTracker = createTalentTracker((payload) => {
-  const token = import.meta.env.VITE_LOVABLE_CONNECTOR_POSTHOG_API_KEY;
+  const token = import.meta.env['VITE_LOVABLE_CONNECTOR_POSTHOG_API_KEY'];
   if (!token) return;
-  const region = import.meta.env.VITE_LOVABLE_CONNECTOR_POSTHOG_REGION || "eu";
+  const region = import.meta.env['VITE_LOVABLE_CONNECTOR_POSTHOG_REGION'] || "eu";
   const host = region === "us" ? "https://us.i.posthog.com" : "https://eu.i.posthog.com";
   void fetch(`${host}/capture/`, {
     method: "POST", headers: { "Content-Type": "application/json" },
