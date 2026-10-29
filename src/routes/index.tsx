@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, ArrowRight, Menu as MenuIcon, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import mark from "@/assets/maseto-mark.png";
+import mark from "@/assets/maseto-logo.png";
 import fullPhoto from "@/assets/maseto-full.jpg";
 import portrait from "@/assets/maseto-portrait.jpg";
 import woodPhoto from "@/assets/maseto-wood.jpg";
