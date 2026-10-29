@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import mark from "@/assets/maseto-logo.svg";
 import portrait from "@/assets/maseto-portrait.jpg";
 import { buildTalentWhatsAppUrl, talentSchema, talentTypes } from "@/lib/talent-whatsapp";
+import { approvedPhoto, approvedQuote, canPublishStory, talentCaseStudies } from "@/lib/talent-case-studies";
 
 const URL_SELF = "https://masetoagency.lovable.app/talent";
 const TITLE = "For talents | Maseto Agency talent booking & management";
@@ -134,15 +135,38 @@ function TalentPage() {
           </div>
         </Block>
 
-        <Block label="Proof" title="Talents we've moved.">
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="in-view border border-dashed border-border p-6">
-                <div className="aspect-[4/3] bg-card" />
-                <p className="mt-5 font-medium">Case study {n} coming soon</p>
-                <p className="mt-2 text-sm text-muted-foreground">Talent name, what we did, and the result.</p>
-              </div>
-            ))}
+        <Block label="Case studies" title="Behind the next move.">
+          <div className="mt-12 space-y-12">
+            {talentCaseStudies.filter(canPublishStory).map((story) => {
+              const photo = approvedPhoto(story);
+              const quote = approvedQuote(story);
+              return (
+                <article key={story.id} className="border-y border-border py-8">
+                  {story.demo && <p className="label-mono text-primary">Demo story · Not a Maseto client result</p>}
+                  <div className="mt-5 grid gap-8 md:grid-cols-[1fr_1.3fr]">
+                    <div>
+                      <h3 className="text-2xl font-medium">{story.name}</h3>
+                      <p className="mt-2 text-sm text-muted-foreground">{story.discipline}</p>
+                      <p className="mt-3 text-sm text-muted-foreground">{story.period}</p>
+                      {photo ? <img src={photo.src} alt={photo.alt} loading="lazy" className="photo mt-6 aspect-[4/5] w-full max-w-xs object-cover" /> : <p className="mt-6 border-l-2 border-border pl-4 text-sm text-muted-foreground">{story.demo ? "No artist photo used for this fictional example." : "Artist photo withheld until permission is granted."}</p>}
+                    </div>
+                    <div className="space-y-6">
+                      <div><h4 className="font-medium">The starting point</h4><p className="mt-2 leading-relaxed text-muted-foreground">{story.challenge}</p></div>
+                      <div><h4 className="font-medium">The work</h4><p className="mt-2 leading-relaxed text-muted-foreground">{story.work}</p></div>
+                    </div>
+                  </div>
+                  <dl className="mt-8 grid gap-8 border-t border-border pt-8 md:grid-cols-3">
+                    {story.outcomes.map((outcome) => <div key={outcome.label}>
+                      <dt className="text-sm text-muted-foreground">{outcome.label}</dt>
+                      <dd className="mt-3 flex flex-wrap items-center gap-3 text-3xl font-medium"><span className="text-muted-foreground">{outcome.before}</span><span aria-label="to" className="text-lg text-muted-foreground">→</span><span className="text-primary">{outcome.after}</span></dd>
+                      <dd className="mt-3 text-xs leading-relaxed text-muted-foreground">{outcome.source}</dd>
+                    </div>)}
+                  </dl>
+                  {story.demo && <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted-foreground">Ayo and every number above are fictional examples, not achieved results or a guarantee. Real artist stories will replace this example once the outcomes are verified and publication is approved.</p>}
+                  {quote ? <figure className="mt-8 border-l-2 border-primary pl-5"><blockquote className="text-lg leading-relaxed">“{quote.text}”</blockquote><figcaption className="mt-3 text-sm text-muted-foreground">{quote.attribution}</figcaption></figure> : <p className="mt-6 text-xs text-muted-foreground">{story.demo ? "No testimonial invented. Real photos and quotes each need the artist’s permission before publication." : "No quote published without the artist’s permission."}</p>}
+                </article>
+              );
+            })}
           </div>
         </Block>
 
