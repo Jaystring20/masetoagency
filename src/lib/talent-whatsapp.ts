@@ -1,0 +1,25 @@
+import { z } from "zod";
+
+export const WHATSAPP_NUMBER = "2347089830213";
+
+export const talentTypes = ["Musician", "Comedian / skit maker", "Content creator / influencer", "Actor / model", "Other"] as const;
+
+export const talentSchema = z.object({
+  name: z.string().trim().min(1, "Tell us your name or stage name").max(100),
+  type: z.enum(talentTypes),
+  links: z.string().trim().max(300).optional().default(""),
+  need: z.string().trim().min(1, "Tell us what you need help with").max(1000),
+});
+
+export type TalentEnquiry = z.infer<typeof talentSchema>;
+
+export function buildTalentWhatsAppUrl(data: TalentEnquiry) {
+  const lines = [
+    "Hi Maseto, I'd like to book a Strategy Session (₦50,000).",
+    `Name: ${data.name}`,
+    `I am: ${data.type}`,
+    data.links ? `Links: ${data.links}` : null,
+    `What I need: ${data.need}`,
+  ].filter(Boolean);
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
