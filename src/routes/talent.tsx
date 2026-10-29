@@ -4,6 +4,7 @@ import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import mark from "@/assets/maseto-logo.svg";
 import portrait from "@/assets/maseto-portrait.jpg";
+import wood from "@/assets/maseto-wood.jpg";
 import { buildTalentWhatsAppUrl, talentSchema, talentTypes } from "@/lib/talent-whatsapp";
 import { buildSessionFocus, challenges, focusToText, goals, sessionFocusSchema, type SessionFocus } from "@/lib/session-focus";
 import { talentTracker } from "@/lib/talent-analytics";
@@ -12,16 +13,18 @@ import { TalentAnalyticsConsent } from "@/components/talent-analytics-consent";
 type TalentType = (typeof talentTypes)[number];
 import { approvedPhoto, approvedQuote, canPublishStory, talentCaseStudies } from "@/lib/talent-case-studies";
 
+
 const URL_SELF = "https://masetoagency.lovable.app/talent";
-const TITLE = "For talents | Maseto Agency talent booking & management";
-const DESC = "Musicians, comedians, creators, actors and models: book a ₦50,000 Strategy Session with Maseto and leave with a written plan for your next move.";
+const TITLE = "You're putting in the work. Why isn't it paying yet? | Maseto Agency";
+const DESC = "For musicians, comedians, creators, actors and models in Nigeria who are tired of guessing. One session with Maseto, one written plan for your next 90 days.";
+const REASSURE = "Replies on WhatsApp within 24 hours · Online or in Lagos";
 
 export const Route = createFileRoute("/talent")({
   head: () => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESC },
-      { property: "og:title", content: TITLE },
+      { property: "og:title", content: "You're putting in the work. Why isn't it paying yet?" },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { property: "og:url", content: URL_SELF },
@@ -32,34 +35,33 @@ export const Route = createFileRoute("/talent")({
   component: TalentPage,
 });
 
-const pains = [
-  ["You drop, and nothing happens.", "The work is good. It just lands in silence because there was no plan behind it."],
-  ["You're doing everything alone.", "Creating, posting, chasing shows, answering DMs. The talent gets the least of your time."],
-  ["Bookings come, money doesn't.", "Late payments, no contracts, fees you agreed to because nobody negotiated for you."],
-  ["Brands scroll past you.", "Your numbers are fine, but your page doesn't tell a brand why you're worth paying."],
-  ["You can't tell what's working.", "You're busy every week, but you can't say what moved anything."],
+const mirror = [
+  "“I drop a song and it dies in a week.”",
+  "“I get booked, but the money never makes sense.”",
+  "“I'm doing my own promo, bookings and DMs.”",
+  "“Brands follow me, but nobody pays me.”",
 ];
 
-const changes = [
-  ["A plan you can follow", "What to release, post and push, week by week, and why."],
-  ["Content that fits you", "Concepts, shoots and short-form content built around who you are, not trends you copy."],
-  ["The right rooms and creators", "Clubs, campuses, radio, sets, and creators whose audiences actually show up."],
-  ["Bookings and brand deals, handled", "We pitch, negotiate and put it in writing, so you get paid properly."],
-  ["Management when you're ready", "Long-term artist management through City Plug Management."],
+const costs = [
+  ["Promo money spent on the wrong things", "Boosts, blogs and features that bring views, not fans or bookings."],
+  ["Shows you underpriced", "No contract, no negotiation, late payment. You take what's offered."],
+  ["Months you can't get back", "Busy every week, but nothing you can point to that moved."],
 ];
 
-const forWho = [
-  ["Musicians", "Singles, EPs and rollouts that turn listeners into fans."],
-  ["Comedians & skit makers", "From viral clips to paid shows, collaborations and brand work."],
-  ["Content creators & influencers", "A clearer brand, better deals and fewer one-off jobs."],
-  ["Actors & models", "Positioning, portfolio direction and getting in front of the right people."],
+const steps = [
+  ["Book the session", "60–90 minutes with Maseto, online or in Lagos. We go through your work, pages and current moves."],
+  ["Get your written plan", "What to release, post and push for the next 90 days, and why. Yours to keep."],
+  ["Run it, or run it with us", "Do it yourself, or pick a package and we handle bookings, brand deals, content and the right rooms."],
 ];
+
+const forWho = ["Musicians", "Comedians & skit makers", "Creators & influencers", "Actors & models"];
 
 const faqs = [
-  ["Why pay ₦50,000 before working together?", "The session is real work: we audit what you have and send a written plan you keep either way. If you sign a package within 14 days, the fee counts toward it."],
-  ["I'm just starting. Is this for me?", "Yes, if you're serious. Starting with a plan saves you from spending money on the wrong things."],
-  ["Do I need to be in Lagos?", "No. Sessions can happen online. Some offline moves, like club and campus runs, are Lagos-based."],
-  ["What happens after the session?", "You get your action plan. You can run it yourself, or pick a package and we run it with you."],
+  ["Why pay ₦50,000 before working together?", "Because the session is real work. We audit what you have and send a written plan you keep either way. If you sign a package within 14 days, the ₦50,000 comes off it."],
+  ["Am I too small for this?", "No. If you're serious, starting with a plan stops you spending money on the wrong things. Small is when it matters most."],
+  ["What if I don't sign after?", "You still leave with your plan. No pressure, no follow-up spam."],
+  ["Do I need to be in Lagos?", "No. Sessions happen online. Some offline moves, like club and campus runs, are Lagos-based."],
+  ["Is this only for musicians?", "No. Comedians, skit makers, creators, influencers, actors and models too."],
 ];
 
 function useReveal() {
@@ -73,8 +75,39 @@ function useReveal() {
   }, []);
 }
 
+/** Phone-only bottom bar: shows after the opening, hides while the booking form is on screen. */
+function useStickyCta() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const hero = document.getElementById("top");
+    const apply = document.getElementById("apply");
+    if (!hero || !apply) return;
+    const state = { hero: true, apply: false };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.target === hero) state.hero = e.isIntersecting; else state.apply = e.isIntersecting; });
+      setShow(!state.hero && !state.apply);
+    });
+    io.observe(hero); io.observe(apply);
+    return () => io.disconnect();
+  }, []);
+  return show;
+}
+
+function Cta({ children = "Get my plan" }: { children?: React.ReactNode }) {
+  return (
+    <div>
+      <Button asChild size="lg" className="h-12 rounded-none px-6 shadow-none">
+        <a href="#apply">{children} <ArrowUpRight /></a>
+      </Button>
+      <p className="mt-3 text-xs text-muted-foreground">{REASSURE}</p>
+    </div>
+  );
+}
+
 function TalentPage() {
   useReveal();
+  const sticky = useStickyCta();
+  useEffect(() => { talentTracker.setSource(new URLSearchParams(window.location.search).get("from")); }, []);
   return (
     <div className="min-h-screen">
       <header className="border-b border-border">
@@ -83,8 +116,8 @@ function TalentPage() {
             <img src={mark} alt="" className="h-8 w-8 object-contain" />
             <span className="display whitespace-nowrap text-xl">MASETO AGENCY</span>
           </Link>
-          <Button asChild variant="outline" className="rounded-none border-primary bg-transparent shadow-none hover:bg-primary hover:text-primary-foreground">
-            <a href="#apply">Book a session <ArrowUpRight /></a>
+          <Button asChild variant="outline" className="hidden rounded-none border-primary bg-transparent shadow-none hover:bg-primary hover:text-primary-foreground sm:inline-flex">
+            <a href="#apply">Get my plan <ArrowUpRight /></a>
           </Button>
         </div>
       </header>
@@ -92,57 +125,63 @@ function TalentPage() {
       <TalentAnalyticsConsent />
 
       <main>
-        <section className="page-width grid gap-12 py-16 md:grid-cols-[1.2fr_0.8fr] md:items-center md:py-24">
+        <section id="top" className="page-width grid gap-10 py-12 md:grid-cols-[1.2fr_0.8fr] md:items-center md:py-24">
           <div>
-            <p className="label-mono text-primary">For artists & talents</p>
-            <h1 className="display mt-5 text-5xl leading-[0.95] sm:text-7xl">Your talent is ready. <span className="text-primary">Is your team?</span></h1>
+            <p className="label-mono text-primary">{forWho.join(" · ")}</p>
+            <h1 className="display mt-5 text-5xl leading-[0.95] sm:text-7xl">You're putting in the work. <span className="text-primary">Why isn't it paying yet?</span></h1>
             <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-muted-foreground">
-              Talent gets you noticed. Planning, positioning and the right people keep you booked. Start with one session and a written plan.
+              For talents in Nigeria who are tired of guessing. One session with Maseto, one written plan for your next 90 days.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-              <Button asChild size="lg" className="h-12 rounded-none px-5 shadow-none">
-                <a href="#apply">Book your Strategy Session, ₦50,000 <ArrowUpRight /></a>
-              </Button>
-              <a href="#offer" className="text-sm underline decoration-border underline-offset-8 hover:decoration-foreground">What you get</a>
-            </div>
+            <div className="mt-8"><Cta /></div>
           </div>
           <img src={portrait} alt="Maseto, founder of Maseto Agency" className="photo aspect-[4/5] w-full max-w-sm object-cover md:justify-self-end" fetchPriority="high" />
         </section>
 
-        <Block label="Sound familiar?" title="Talent isn't the problem.">
-          <div className="mt-12 divide-y divide-border border-y border-border">
-            {pains.map(([h, p]) => (
-              <div key={h} className="in-view grid gap-3 py-6 md:grid-cols-[1fr_1.3fr]">
-                <h3 className="text-xl font-medium">{h}</h3>
-                <p className="max-w-[50ch] leading-relaxed text-muted-foreground">{p}</p>
-              </div>
-            ))}
-          </div>
+        <Block label="If this is you" title="Talent isn't the problem.">
+          <ul className="mt-10 divide-y divide-border border-y border-border">
+            {mirror.map((m) => <li key={m} className="in-view py-5 text-xl font-medium sm:text-2xl">{m}</li>)}
+          </ul>
+          <p className="mt-8 max-w-[52ch] leading-relaxed text-muted-foreground">You don't need more talent. You need a plan, the right people, and someone negotiating for you.</p>
         </Block>
 
-        <Block label="With Maseto" title="One team behind your next move.">
-          <div className="mt-12 grid gap-x-16 gap-y-10 sm:grid-cols-2">
-            {changes.map(([h, p]) => (
+        <Block label="What it's costing you" title="Staying stuck isn't free.">
+          <div className="mt-12 grid gap-10 sm:grid-cols-3">
+            {costs.map(([h, p]) => (
               <div key={h} className="in-view border-t border-border pt-6">
                 <h3 className="text-lg font-medium">{h}</h3>
-                <p className="mt-2 max-w-[46ch] leading-relaxed text-muted-foreground">{p}</p>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{p}</p>
               </div>
             ))}
           </div>
         </Block>
 
-        <Block label="Who it's for" title="Not only musicians.">
-          <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {forWho.map(([h, p]) => (
-              <div key={h} className="in-view">
-                <h3 className="font-semibold">{h}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p}</p>
-              </div>
-            ))}
+        <section className="border-t border-border bg-card">
+          <div className="page-width grid gap-10 py-20 md:grid-cols-[0.8fr_1.2fr] md:items-center md:py-24">
+            <img src={wood} alt="Maseto in a wood-panelled room" loading="lazy" className="photo aspect-[4/5] w-full max-w-xs object-cover" />
+            <div className="in-view">
+              <p className="label-mono text-primary">Who you'll be talking to</p>
+              <h2 className="section-heading mt-4">Maseto.</h2>
+              <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">
+                I work inside Lagos culture every week: clubs, campuses, radio, shoots and creators. Through City Plug Management I manage talents long-term, so I know what actually moves a career and what just burns money.
+              </p>
+              <p className="mt-4 text-xs text-muted-foreground">Founder, Maseto Agency · City Plug Management</p>
+            </div>
           </div>
+        </section>
+
+        <Block label="How it works" title="Three steps. No guessing.">
+          <ol className="mt-12 grid gap-10 sm:grid-cols-3">
+            {steps.map(([h, p], i) => (
+              <li key={h} className="in-view border-t border-border pt-6">
+                <p className="display text-4xl text-primary">0{i + 1}</p>
+                <h3 className="mt-3 text-lg font-medium">{h}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{p}</p>
+              </li>
+            ))}
+          </ol>
         </Block>
 
-        <Block label="Case studies" title="Behind the next move.">
+        <Block label="Case studies" title="What a plan can change.">
           <div className="mt-12 space-y-12">
             {talentCaseStudies.filter(canPublishStory).map((story) => {
               const photo = approvedPhoto(story);
@@ -180,21 +219,25 @@ function TalentPage() {
         <section id="offer" className="scroll-mt-4 border-t border-border bg-card">
           <div className="page-width grid gap-12 py-20 md:grid-cols-2 md:py-24">
             <div className="in-view">
-              <p className="label-mono text-primary">The first step</p>
-              <h2 className="section-heading mt-4">Strategy Session</h2>
-              <p className="display mt-6 text-6xl text-primary">₦50,000</p>
-              <p className="mt-2 font-mono text-xs text-muted-foreground">60-90 minutes</p>
+              <p className="label-mono text-primary">What you walk out with</p>
+              <h2 className="section-heading mt-4">The Strategy Session</h2>
+              <ul className="mt-8 space-y-5 text-muted-foreground">
+                <li className="border-t border-border pt-5"><span className="text-foreground">An honest audit</span> of your work, pages and current moves.</li>
+                <li className="border-t border-border pt-5"><span className="text-foreground">A written 90-day plan</span>: what to release, post and push, and why.</li>
+                <li className="border-t border-border pt-5"><span className="text-foreground">Who to work with</span>: the rooms, creators and brands that fit you.</li>
+                <li className="border-t border-border pt-5"><span className="text-foreground">Your next step</span>: booking, a package, or full management, only if it makes sense.</li>
+              </ul>
             </div>
-            <ul className="in-view space-y-5 self-end text-muted-foreground">
-              <li className="border-t border-border pt-5"><span className="text-foreground">Audit</span> of your music or content, pages and current moves.</li>
-              <li className="border-t border-border pt-5"><span className="text-foreground">Written action plan</span> you keep, whatever you decide.</li>
-              <li className="border-t border-border pt-5"><span className="text-foreground">Fee credited</span> toward a package if you sign within 14 days.</li>
-              <li className="border-t border-border pt-5"><span className="text-foreground">Then:</span> talent booking, packages, or full management.</li>
-            </ul>
+            <div className="in-view self-end">
+              <p className="display text-6xl text-primary">₦50,000</p>
+              <p className="mt-2 font-mono text-xs text-muted-foreground">60–90 minutes · online or in Lagos</p>
+              <p className="mt-6 max-w-[40ch] leading-relaxed">If you sign a package within 14 days, the ₦50,000 comes off it. If you don't, you keep the plan.</p>
+              <div className="mt-8"><Cta>Book my session</Cta></div>
+            </div>
           </div>
         </section>
 
-        <Block label="Questions" title="Before you book.">
+        <Block label="Still thinking?" title="Fair questions.">
           <div className="mt-12 divide-y divide-border border-y border-border">
             {faqs.map(([q, a]) => (
               <details key={q} className="group py-5">
@@ -206,14 +249,25 @@ function TalentPage() {
         </Block>
 
         <Apply />
+
+        <section className="border-t border-border">
+          <div className="page-width py-20 text-center md:py-24">
+            <h2 className="section-heading mx-auto max-w-2xl">Your next 90 days can look different.</h2>
+            <div className="mt-8 flex justify-center"><Cta /></div>
+          </div>
+        </section>
       </main>
 
-      <footer className="border-t border-border">
+      <footer className="border-t border-border pb-20 sm:pb-0">
         <div className="page-width flex flex-col gap-3 py-10 text-xs text-muted-foreground sm:flex-row sm:justify-between">
           <Link to="/" className="inline-flex items-center gap-2 hover:text-foreground"><ArrowLeft className="size-3" /> Back to Maseto Agency</Link>
           <span>Artist management through City Plug Management.</span>
         </div>
       </footer>
+
+      <div aria-hidden={!sticky} className={`fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 backdrop-blur transition-transform duration-300 sm:hidden ${sticky ? "translate-y-0" : "translate-y-full"}`}>
+        <Button asChild className="h-12 w-full rounded-none shadow-none"><a href="#apply" tabIndex={sticky ? 0 : -1}>Get my plan <ArrowUpRight /></a></Button>
+      </div>
     </div>
   );
 }
@@ -268,8 +322,8 @@ function FocusBuilder({ type, focus, setFocus }: { type: TalentType; focus: Sess
     <section id="focus" className="scroll-mt-4 border-t border-border">
       <div className="page-width grid gap-14 py-20 md:grid-cols-2 md:py-24">
         <div className="in-view">
-          <p className="eyebrow">Before you book</p>
-          <h2 className="section-heading mt-4">Plan your <span className="text-primary">session.</span></h2>
+          <p className="eyebrow">Step 1 of 2 · optional</p>
+          <h2 className="section-heading mt-4">Tell us where <span className="text-primary">you are.</span></h2>
           <p className="mt-6 max-w-sm leading-relaxed text-muted-foreground">Tell us where you want to go and what's in the way. You'll get a focus for your session straight away.</p>
         </div>
         <div className="space-y-8">
@@ -326,9 +380,10 @@ function ApplyForm({ type, setType, focus }: { type: TalentType; setType: (t: Ta
     <section id="apply" className="scroll-mt-4 border-t border-border">
       <div className="page-width grid gap-14 py-20 md:grid-cols-2 md:py-24">
         <div className="in-view">
-          <h2 className="section-heading">Book your <span className="text-primary">session.</span></h2>
+          <p className="eyebrow">Step 2 of 2</p>
+          <h2 className="section-heading mt-4">Get your <span className="text-primary">plan.</span></h2>
           <p className="mt-6 max-w-sm leading-relaxed text-muted-foreground">
-            Fill this in and WhatsApp opens with your details{focus ? " and session focus" : ""} ready to send. We'll reply to set a time.
+            Fill this in and WhatsApp opens with your details{focus ? " and session focus" : ""} ready to send. We reply within 24 hours to set a time.
           </p>
         </div>
         <form onSubmit={onSubmit} className="space-y-6" noValidate>
