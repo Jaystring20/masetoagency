@@ -300,7 +300,7 @@ function Apply() {
   return (
     <>
       <FocusBuilder type={type} focus={focus} setFocus={setFocus} />
-      <ApplyForm type={type} setType={(t) => { setType(t); setFocus(null); }} focus={focus} />
+      <ApplyForm type={type} setType={(t) => { if (t !== type) { setType(t); setFocus(null); } }} focus={focus} />
     </>
   );
 }
