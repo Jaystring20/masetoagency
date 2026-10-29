@@ -26,7 +26,6 @@ describe("private talent counts", () => {
     const tracker = createTalentTracker(() => { throw new Error("offline"); }, () => "anonymous");
     tracker.setConsent(true); expect(() => tracker.track("talent_booking_submitted")).not.toThrow();
   });
-  });
   it("records the social post source only from a fixed list", () => {
     expect(normalizeSource("Instagram")).toBe("instagram");
     expect(normalizeSource("ig")).toBe("instagram");
