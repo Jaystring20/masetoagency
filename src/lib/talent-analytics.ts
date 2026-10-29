@@ -1,12 +1,26 @@
 export const talentEvents = ["talent_page_view", "talent_planning_started", "talent_booking_submitted", "talent_whatsapp_continue"] as const;
 export type TalentEvent = (typeof talentEvents)[number];
 
+export const talentSources = ["instagram", "tiktok", "x", "whatsapp", "other", "direct"] as const;
+export type TalentSource = (typeof talentSources)[number];
+
+/** Maps a raw ?from= value to a fixed allowlist so no free text reaches analytics. */
+export function normalizeSource(raw: string | null | undefined): TalentSource {
+  if (!raw) return "direct";
+  const v = raw.trim().toLowerCase();
+  if (v === "ig") return "instagram";
+  if (v === "twitter") return "x";
+  return (talentSources as readonly string[]).includes(v) ? (v as TalentSource) : "other";
+}
+
 /** No form data, URL parameters, referrer, IP enrichment, or persistent identity. */
 export function createTalentTracker(send: (payload: object) => void, identity: () => string) {
   let consent = false;
   let anonymousId: string | undefined;
+  let source: TalentSource = "direct";
   const sent = new Set<TalentEvent>();
   return {
+    setSource(raw: string | null | undefined) { source = normalizeSource(raw); },
     setConsent(allowed: boolean) {
       consent = allowed;
       if (!allowed) { anonymousId = undefined; sent.clear(); }
@@ -16,7 +30,7 @@ export function createTalentTracker(send: (payload: object) => void, identity: (
       try {
         anonymousId ??= identity();
         sent.add(event);
-        send({ event, properties: { distinct_id: anonymousId, page: "/talent", $ip: null, $geoip_disable: true, $process_person_profile: false } });
+        send({ event, properties: { distinct_id: anonymousId, page: "/talent", source, $ip: null, $geoip_disable: true, $process_person_profile: false } });
       } catch { /* Analytics must never interrupt planning or booking. */ }
     },
   };
