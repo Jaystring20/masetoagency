@@ -2,10 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, ArrowRight, Menu as MenuIcon, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import mark from "@/assets/maseto-mark.png.asset.json";
-import fullPhoto from "@/assets/maseto-full.jpg.asset.json";
-import portrait from "@/assets/maseto-portrait.jpg.asset.json";
-import woodPhoto from "@/assets/maseto-wood.jpg.asset.json";
+import mark from "@/assets/maseto-mark.png";
+import fullPhoto from "@/assets/maseto-full.jpg";
+import portrait from "@/assets/maseto-portrait.jpg";
+import woodPhoto from "@/assets/maseto-wood.jpg";
+
+const OG_IMAGE = "https://masetoagency.lovable.app/__l5e/assets-v1/2e9b6529-ffcd-4d0b-92ac-9a084f263e9a/maseto-full.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,8 +25,8 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: fullPhoto.url },
-      { name: "twitter:image", content: fullPhoto.url },
+      { property: "og:image", content: OG_IMAGE },
+      { name: "twitter:image", content: OG_IMAGE },
     ],
   }),
   component: Index,
@@ -108,7 +110,7 @@ function Header() {
     <header className="sticky top-0 z-20 border-b border-border bg-background">
       <div className="page-width agency-header grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:h-[72px] sm:justify-between sm:gap-4">
         <a href="#top" className="flex min-w-0 items-center gap-3" aria-label="Maseto Agency home">
-          <img src={mark.url} alt="" className="h-8 w-8 shrink-0 object-contain" />
+          <img src={mark} alt="" className="h-8 w-8 shrink-0 object-contain" />
           <span className="display whitespace-nowrap text-xl sm:text-2xl">MASETO AGENCY</span>
         </a>
         <div className="flex shrink-0 items-center gap-4">
@@ -153,7 +155,7 @@ function Header() {
 function Hero() {
   return (
     <section id="top" className="hero-stage relative isolate overflow-hidden">
-      <img src={fullPhoto.url} alt="Maseto, founder of Maseto Agency, in a red jacket with arms crossed" className="hero-photo absolute inset-y-0 right-0 -z-20 h-full object-cover" fetchPriority="high" />
+      <img src={fullPhoto} alt="Maseto, founder of Maseto Agency, in a red jacket with arms crossed" className="hero-photo absolute inset-y-0 right-0 -z-20 h-full object-cover" fetchPriority="high" />
       <div className="hero-scrim pointer-events-none absolute inset-0 -z-10" />
       <div className="page-width hero-content flex h-full flex-col justify-center">
         <h1 className="hero-name display reveal text-6xl sm:text-7xl lg:text-8xl">MASETO AGENCY</h1>
@@ -188,7 +190,7 @@ function About() {
   return (
     <section id="about" className="scroll-mt-16">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-28 sm:px-8 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-20">
-        <img src={portrait.url} alt="Portrait of Maseto" loading="lazy" className="photo in-view aspect-[4/5] w-full max-w-md object-cover" />
+        <img src={portrait} alt="Portrait of Maseto" loading="lazy" className="photo in-view aspect-[4/5] w-full max-w-md object-cover" />
         <div className="in-view">
           <h2 className="section-heading">Hi, I'm Maseto.</h2>
           <div className="mt-8 max-w-[52ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
@@ -276,7 +278,7 @@ function Contact() {
           <p className="mt-6 max-w-sm leading-relaxed text-muted-foreground">
             Tell us who you are and what you're working on. We'll reply within 24 hours to set up your Strategy Session.
           </p>
-          <img src={woodPhoto.url} alt="Maseto leaning against a wooden wall" loading="lazy" className="photo mt-10 aspect-[16/10] w-full rounded-none object-cover object-[50%_35%]" />
+          <img src={woodPhoto} alt="Maseto leaning against a wooden wall" loading="lazy" className="photo mt-10 aspect-[16/10] w-full rounded-none object-cover object-[50%_35%]" />
           <dl className="mt-8 space-y-2 text-sm">
             <div className="flex gap-3"><dt className="font-semibold">WhatsApp</dt><dd className="text-muted-foreground">+234 708 983 0213</dd></div>
             <div className="flex gap-3"><dt className="font-semibold">Email</dt><dd className="text-muted-foreground">oatahmathew@gmail.com</dd></div>
