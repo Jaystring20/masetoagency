@@ -12,6 +12,9 @@
 - [x] Click-through verify /talent: planner, focus summary, form → WhatsApp message with focus included.
 - [x] Fix: changing talent type in the form no longer clears the session focus when the type is unchanged.
 
+## Talent analytics
+- [x] Add consent-gated planning, valid booking and WhatsApp handoff counts; verify privacy and booking end-to-end.
+
 ## Waiting on the user
 - [ ] Real talents for the proof cards (photo, what was done, result, separate photo + quote permission).
 - [ ] Confirm online sessions and that the ₦50,000 / 60–90 min / 14-day credit terms apply to talents.
