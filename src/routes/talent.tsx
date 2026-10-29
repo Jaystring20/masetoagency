@@ -162,9 +162,9 @@ function TalentPage() {
               <p className="label-mono text-primary">Who you'll be talking to</p>
               <h2 className="section-heading mt-4">Maseto.</h2>
               <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">
-                I work inside Lagos culture every week: clubs, campuses, radio, shoots and creators. Through City Plug Management I manage talents long-term, so I know what actually moves a career and what just burns money.
+                I work inside Lagos culture every week: clubs, campuses, radio, shoots and creators. Through City Plug Management I have managed lots talents long-term, so I know what actually moves a career and what just burns money.
               </p>
-              <p className="mt-4 text-xs text-muted-foreground">Founder, Maseto Agency · City Plug Management</p>
+              <p className="mt-4 text-xs text-muted-foreground">Founder, Maseto Agency · </p>
             </div>
           </div>
         </section>
@@ -261,7 +261,7 @@ function TalentPage() {
       <footer className="border-t border-border pb-20 sm:pb-0">
         <div className="page-width flex flex-col gap-3 py-10 text-xs text-muted-foreground sm:flex-row sm:justify-between">
           <Link to="/" className="inline-flex items-center gap-2 hover:text-foreground"><ArrowLeft className="size-3" /> Back to Maseto Agency</Link>
-          <span>Artist management through City Plug Management.</span>
+          <span>{"\n"}</span>
         </div>
       </footer>
 
