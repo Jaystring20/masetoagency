@@ -91,7 +91,7 @@ function Index() {
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-10 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <span className="display text-lg text-foreground">Maseto Agency</span>
-          <span>Artist management through City Plug Management.</span>
+          <span>Artist management t</span>
           <a className="hover:text-foreground" href="https://instagram.com/mrmaseto" target="_blank" rel="noreferrer">Instagram @mrmaseto</a>
         </div>
       </footer>
