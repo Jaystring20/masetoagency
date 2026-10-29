@@ -208,7 +208,7 @@ function Apply() {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const parsed = talentSchema.safeParse(Object.fromEntries(f));
-    if (!parsed.success) return setError(parsed.error.issues[0].message);
+    if (!parsed.success) return setError(parsed.error.issues[0]?.message ?? "Please check the form");
     setError(null);
     window.open(buildTalentWhatsAppUrl(parsed.data), "_blank", "noopener");
   };
