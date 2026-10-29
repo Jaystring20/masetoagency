@@ -6,6 +6,8 @@ import mark from "@/assets/maseto-logo.svg";
 import portrait from "@/assets/maseto-portrait.jpg";
 import { buildTalentWhatsAppUrl, talentSchema, talentTypes } from "@/lib/talent-whatsapp";
 import { buildSessionFocus, challenges, focusToText, goals, sessionFocusSchema, type SessionFocus } from "@/lib/session-focus";
+import { talentTracker } from "@/lib/talent-analytics";
+import { TalentAnalyticsConsent } from "@/components/talent-analytics-consent";
 
 type TalentType = (typeof talentTypes)[number];
 import { approvedPhoto, approvedQuote, canPublishStory, talentCaseStudies } from "@/lib/talent-case-studies";
@@ -86,6 +88,8 @@ function TalentPage() {
           </Button>
         </div>
       </header>
+
+      <TalentAnalyticsConsent />
 
       <main>
         <section className="page-width grid gap-12 py-16 md:grid-cols-[1.2fr_0.8fr] md:items-center md:py-24">
@@ -252,7 +256,7 @@ function FocusBuilder({ type, focus, setFocus }: { type: TalentType; focus: Sess
   const toggle = (list: string[], set: (v: string[]) => void, max?: number) => (id: string) => {
     setFocus(null);
     if (list.includes(id)) set(list.filter((x) => x !== id));
-    else if (!max || list.length < max) set([...list, id]);
+    else if (!max || list.length < max) { talentTracker.track("talent_planning_started"); set([...list, id]); }
   };
   const build = () => {
     const ok = sessionFocusSchema.safeParse({ goals: g, challenges: c, note });
@@ -273,7 +277,7 @@ function FocusBuilder({ type, focus, setFocus }: { type: TalentType; focus: Sess
           <div className="space-y-3"><p className="text-xs font-semibold">What's in the way</p><Chips label="Challenges" items={challenges} selected={c} onToggle={toggle(c, setC)} /></div>
           <div className="grid gap-2">
             <label htmlFor="f-note" className="text-xs font-semibold">In your own words (optional)</label>
-            <textarea id="f-note" rows={3} maxLength={500} value={note} onChange={(e) => { setNote(e.target.value); setFocus(null); }}
+            <textarea id="f-note" rows={3} maxLength={500} value={note} onChange={(e) => { if (e.target.value.trim()) talentTracker.track("talent_planning_started"); setNote(e.target.value); setFocus(null); }}
               className="w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring" />
           </div>
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
@@ -314,6 +318,8 @@ function ApplyForm({ type, setType, focus }: { type: TalentType; setType: (t: Ta
     const parsed = talentSchema.safeParse(Object.fromEntries(f));
     if (!parsed.success) return setError(parsed.error.issues[0]?.message ?? "Please check the form");
     setError(null);
+    talentTracker.track("talent_booking_submitted");
+    talentTracker.track("talent_whatsapp_continue");
     window.open(buildTalentWhatsAppUrl(parsed.data, focus ? focusToText(focus) : undefined), "_blank", "noopener");
   };
   return (
