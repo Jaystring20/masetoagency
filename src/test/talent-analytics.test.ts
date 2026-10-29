@@ -15,7 +15,7 @@ describe("private talent counts", () => {
     }
     expect(send.mock.calls.map(([payload]) => payload)).toEqual([
       "talent_planning_started", "talent_booking_submitted", "talent_whatsapp_continue",
-    ].map(event => ({ event, properties: { distinct_id: "anonymous", page: "/talent", source: "direct", $ip: null, $geoip_disable: true, $process_person_profile: false } })));
+    ].map(event => ({ event, properties: { distinct_id: "anonymous", page: "/bookings", source: "direct", $ip: null, $geoip_disable: true, $process_person_profile: false } })));
   });
   it("respects Do Not Track and Global Privacy Control", () => {
     expect(privacySignalBlocksTracking({ doNotTrack: "1" })).toBe(true);
