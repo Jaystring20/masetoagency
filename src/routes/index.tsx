@@ -278,8 +278,8 @@ function Contact() {
           </p>
           <img src={woodPhoto.url} alt="Maseto leaning against a wooden wall" loading="lazy" className="photo mt-10 aspect-[16/10] w-full rounded-none object-cover object-[50%_35%]" />
           <dl className="mt-8 space-y-2 text-sm">
-            <div className="flex gap-3"><dt className="font-semibold">WhatsApp</dt><dd className="text-muted-foreground">[Your number]</dd></div>
-            <div className="flex gap-3"><dt className="font-semibold">Email</dt><dd className="text-muted-foreground">[Your email]</dd></div>
+            <div className="flex gap-3"><dt className="font-semibold">WhatsApp</dt><dd className="text-muted-foreground">+234 708 983 0213</dd></div>
+            <div className="flex gap-3"><dt className="font-semibold">Email</dt><dd className="text-muted-foreground">oatahmathew@gmail.com</dd></div>
           </dl>
         </div>
         {sent ? (
