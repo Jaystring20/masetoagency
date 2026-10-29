@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, ArrowRight, Menu as MenuIcon, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -82,6 +82,7 @@ function Index() {
         <Ticker />
         <About />
         <Offer id="artists" label="For artists" title="Release music that actually moves." body="A good song dropped into silence goes nowhere. We plan the rollout online and offline, so your release becomes a moment." items={artists} />
+        <div className="page-width -mt-10 pb-16"><Link to="/talent" className="text-sm underline decoration-primary underline-offset-8">Talent booking & management →</Link></div>
         <Offer id="businesses" label="For businesses" title="Be seen, trusted and chosen." body="Brand management, content, marketing and ads, built around your goals, by one team that sees the whole picture." items={businesses} />
         <Pillars />
         <Steps />
