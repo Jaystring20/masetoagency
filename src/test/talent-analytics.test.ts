@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { createTalentTracker, privacySignalBlocksTracking } from "../lib/talent-analytics";
+import { createTalentTracker, normalizeSource, privacySignalBlocksTracking } from "../lib/talent-analytics";
 
 describe("private talent counts", () => {
   it("sends nothing before consent or after withdrawal", () => {
@@ -15,7 +15,7 @@ describe("private talent counts", () => {
     }
     expect(send.mock.calls.map(([payload]) => payload)).toEqual([
       "talent_planning_started", "talent_booking_submitted", "talent_whatsapp_continue",
-    ].map(event => ({ event, properties: { distinct_id: "anonymous", page: "/talent", $ip: null, $geoip_disable: true, $process_person_profile: false } })));
+    ].map(event => ({ event, properties: { distinct_id: "anonymous", page: "/talent", source: "direct", $ip: null, $geoip_disable: true, $process_person_profile: false } })));
   });
   it("respects Do Not Track and Global Privacy Control", () => {
     expect(privacySignalBlocksTracking({ doNotTrack: "1" })).toBe(true);
@@ -25,5 +25,13 @@ describe("private talent counts", () => {
   it("keeps booking usable when analytics fails", () => {
     const tracker = createTalentTracker(() => { throw new Error("offline"); }, () => "anonymous");
     tracker.setConsent(true); expect(() => tracker.track("talent_booking_submitted")).not.toThrow();
+  });
+  });
+  it("records the social post source only from a fixed list", () => {
+    expect(normalizeSource("Instagram")).toBe("instagram");
+    expect(normalizeSource("ig")).toBe("instagram");
+    expect(normalizeSource("twitter")).toBe("x");
+    expect(normalizeSource("my-name@email.com")).toBe("other");
+    expect(normalizeSource(null)).toBe("direct");
   });
 });
