@@ -196,7 +196,7 @@ function About() {
           <h2 className="section-heading">Hi, I'm Maseto.</h2>
           <div className="mt-8 max-w-[52ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>I started Maseto Agency to help artists and brands in Lagos get the attention their work deserves.</p>
-            <p>We plan the rollout, make the content and bring in the right creators, online and in the rooms where culture happens. Artist management runs through City Plug Management.</p>
+            <p>We plan the rollout, make the content and bring in the right creators, online and in the rooms where culture happens.</p>
           </div>
           <a href="https://instagram.com/mrmaseto" target="_blank" rel="noreferrer" className="mt-8 inline-block text-sm text-foreground underline decoration-primary underline-offset-8">Follow @mrmaseto</a>
         </div>
