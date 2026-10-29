@@ -14,12 +14,12 @@ type TalentType = (typeof talentTypes)[number];
 import { approvedPhoto, approvedQuote, canPublishStory, talentCaseStudies } from "@/lib/talent-case-studies";
 
 
-const URL_SELF = "https://masetoagency.lovable.app/talent";
+const URL_SELF = "https://masetoagency.lovable.app/bookings";
 const TITLE = "You're putting in the work. Why isn't it paying yet? | Maseto Agency";
 const DESC = "For musicians, comedians, creators, actors and models in Nigeria who are tired of guessing. One session with Maseto, one written plan for your next 90 days.";
 const REASSURE = "Replies on WhatsApp within 24 hours · Online or in Lagos";
 
-export const Route = createFileRoute("/talent")({
+export const Route = createFileRoute("/bookings")({
   head: () => ({
     meta: [
       { title: TITLE },
