@@ -1,24 +1,25 @@
 # Hero: "Make them pay attention."
 
 ## What changes
-- **Small line above the headline:** BRAND STRATEGIST | TALENT MANAGER | CREATIVE CONSULTANT, in small spaced capitals, grey, so it reads as a quiet label, not a LinkedIn bio.
-- **Headline (bigger, heavier):** **Make them pay attention.** The word "pay" gets a small white ₦ sign tucked beside it (like a mark, not a price), so the money meaning lands without extra words. If it looks gimmicky on screen, I'll show you a version without it.
+- **Headline (bigger, heavier):** **Make them pay attention.** A small white ₦ sign sits beside "pay" (like a mark, not a price), so the money meaning lands without extra words. If it looks gimmicky, I'll show you a version without it.
 - **Sub-line:** "End-to-end talent management and influencer-led campaigns that turn artists and brands into real demand. I run Maseto Agency and City Plug Management."
+- **About section:** BRAND STRATEGIST | TALENT MANAGER | CREATIVE CONSULTANT goes directly under "Hi, I'm Toby." in small spaced grey capitals.
 - Buttons stay the same. Page title for Google/WhatsApp previews updated to match.
 
 ```text
-BRAND STRATEGIST | TALENT MANAGER | CREATIVE CONSULTANT
-
+HERO
 Make them ₦pay attention.
-
 End-to-end talent management and influencer-led campaigns
 that turn artists and brands into real demand.
-I run Maseto Agency and City Plug Management.
-
 [Book a Strategy Session ->]   Meet Toby ->
+
+ABOUT
+Hi, I'm Toby.
+BRAND STRATEGIST | TALENT MANAGER | CREATIVE CONSULTANT
+I've been a musician since I was four...
 ```
 
 I'll check it on computer and phone screens.
 
 ## Technical details
-- `src/routes/index.tsx`: add `HERO_ROLES` constant rendered as `label-mono` above h1; h1 bumped to `text-6xl sm:text-8xl font-extrabold`; "pay" wrapped with a superscript `₦` span (`align-super text-[0.4em]`, `aria-hidden`); update `HERO_LINE`; update head() title/og:title to "Maseto Agency | Make them pay attention".
+- `src/routes/index.tsx`: h1 to `text-6xl sm:text-8xl font-extrabold`; "pay" preceded by superscript `₦` span (`aria-hidden`); update `HERO_LINE`; add roles `label-mono` line under About h2; head() title/og:title "Maseto Agency | Make them pay attention".
