@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import mark from "@/assets/maseto-logo.svg";
 import { linksCopy as c } from "@/content/links";
-import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
 
 export const Route = createFileRoute("/links")({
   head: () => ({
@@ -20,7 +19,6 @@ export const Route = createFileRoute("/links")({
 });
 
 function LinksPage() {
-  const consult = buildWhatsAppUrl("Hi Maseto, I'd like to book a one-on-one Strategic Consultation.");
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-16">
       <div className="text-center">
@@ -33,7 +31,7 @@ function LinksPage() {
           const external = l.href === "whatsapp";
           return (
             <li key={l.label}>
-              <a href={external ? consult : l.href} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
+              <a href={external ? "/#contact" : l.href}
                 className="flex items-center justify-between gap-4 border border-border px-5 py-4 transition-colors hover:bg-primary hover:text-primary-foreground">
                 <span><span className="block font-medium">{l.label}</span>{l.note && <span className="block text-xs opacity-70">{l.note}</span>}</span>
                 <ArrowUpRight className="size-4 shrink-0" />
