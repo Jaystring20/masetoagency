@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
+import { shareImageMeta } from "@/lib/share-preview";
 import { Button } from "@/components/ui/button";
 import { brandsCopy as c } from "@/content/brands";
 import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/brands")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: URL_SELF },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareImageMeta,
     ],
     links: [{ rel: "canonical", href: URL_SELF }],
   }),

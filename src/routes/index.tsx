@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
 import { SiteHeader } from "@/components/site-header";
 import { workedWith } from "@/content/worked-with";
+import { shareImageMeta } from "@/lib/share-preview";
 const HERO_LINE = "End-to-end talent management and influencer-led campaigns that turn artists and brands into real demand. I run Maseto Agency and City Plug Management.";
 const ROLES = "Brand Strategist | Talent Manager | Creative Consultant";
 
@@ -41,8 +42,6 @@ function WhatIDo() {
 import fullPhoto from "@/assets/maseto-full.jpg";
 import woodPhoto from "@/assets/maseto-wood.jpg";
 
-const OG_IMAGE = "https://masetoagency.lovable.app/__l5e/assets-v1/2e9b6529-ffcd-4d0b-92ac-9a084f263e9a/maseto-full.jpg";
-
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -59,8 +58,7 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: OG_IMAGE },
-      { name: "twitter:image", content: OG_IMAGE },
+      ...shareImageMeta,
     ],
   }),
   component: Index,

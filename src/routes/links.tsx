@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { linksCopy as c } from "@/content/links";
+import { shareImageMeta } from "@/lib/share-preview";
 
 export const Route = createFileRoute("/links")({
   head: () => ({
@@ -10,7 +11,8 @@ export const Route = createFileRoute("/links")({
       { property: "og:title", content: c.title },
       { property: "og:description", content: c.description },
       { property: "og:type", content: "profile" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: "summary_large_image" },
+      ...shareImageMeta,
     ],
     links: [{ rel: "canonical", href: "https://masetoagency.lovable.app/links" }],
   }),
@@ -21,8 +23,7 @@ function LinksPage() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-16">
       <div className="text-center">
-        <p className="text-2xl font-bold tracking-tight">Maseto.</p>
-        <h1 className="display mt-6 text-5xl">{c.name}</h1>
+        <h1 className="display text-5xl">{c.name}.</h1>
         <p className="mt-2 text-sm text-muted-foreground">{c.bio}</p>
       </div>
       <ul className="mt-12 space-y-3">
