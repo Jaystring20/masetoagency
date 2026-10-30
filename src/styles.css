@@ -65,6 +65,21 @@
   filter: grayscale(1) contrast(1.05);
 }
 
+/* Worked-with wall: black and white until a tile is hovered. Phones have no
+   hover, so there the tiles simply stay in colour. */
+.worked-photo {
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.45s ease;
+}
+.worked-tile:hover .worked-photo {
+  filter: none;
+}
+@media (hover: none) {
+  .worked-photo {
+    filter: none;
+  }
+}
+
 @utility in-view {
   opacity: 0;
   transform: translateY(24px);
