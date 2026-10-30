@@ -80,6 +80,40 @@
   }
 }
 
+/* Tile names: the label appears when a tile is hovered so each photo can be
+   identified. Phones have no hover, so there the names simply stay visible. */
+.worked-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.45rem 0.5rem;
+  text-align: center;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.worked-tile:hover .worked-name {
+  opacity: 1;
+}
+.worked-tile--photo .worked-name {
+  background: var(--foreground);
+  color: var(--background);
+}
+.worked-tile--brand .worked-name {
+  background: var(--background);
+  color: var(--foreground);
+}
+@media (hover: none) {
+  .worked-name {
+    opacity: 1;
+  }
+}
+
 @utility in-view {
   opacity: 0;
   transform: translateY(24px);
