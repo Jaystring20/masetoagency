@@ -20,7 +20,7 @@ describe("brand enquiry WhatsApp link", () => {
   it("goes to +234 708 983 0213 with the brand intro and skips empty fields", () => {
     const url = buildWhatsAppUrl("Hi Maseto, I'm enquiring about Brand Services for my business.", [["Name", "Acme"], ["Links", ""]]);
     expect(url.startsWith("https://wa.me/2347089830213?text=")).toBe(true);
-    const text = decodeURIComponent(url.split("text=")[1]);
+    const text = decodeURIComponent(url.split("text=")[1] ?? "");
     expect(text).toBe("Hi Maseto, I'm enquiring about Brand Services for my business.\nName: Acme");
   });
 });
