@@ -290,7 +290,7 @@ function Contact() {
           <div className="grid place-items-center rounded-none border border-border bg-card p-10 text-center md:self-start">
             <div>
               <p className="display text-4xl">Got it.</p>
-              <p className="mt-3 text-sm text-muted-foreground">We'll be in touch within 24 hours.</p>
+              <p className="mt-3 text-sm text-muted-foreground">WhatsApp opened with your details. Press send and we'll reply within 24 hours.</p>
             </div>
           </div>
         ) : (
@@ -302,8 +302,6 @@ function Contact() {
             <div className="grid gap-2">
               <label htmlFor="type" className="text-xs font-semibold">I am</label>
               <select id="type" name="type" className={field}><option>An artist</option><option>A business</option></select>
-            </div>
-            <div className="grid gap-2">
             </div>
             <div className="grid gap-2">
               <label htmlFor="need" className="text-xs font-semibold">What do you need help with?</label>

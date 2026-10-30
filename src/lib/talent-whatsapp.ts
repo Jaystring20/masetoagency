@@ -24,3 +24,9 @@ export function buildTalentWhatsAppUrl(data: TalentEnquiry, focusText?: string) 
   ].filter(Boolean);
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
+
+/** Generic page-specific WhatsApp link: an intro line plus labelled fields; empty fields are skipped. */
+export function buildWhatsAppUrl(intro: string, fields: [string, FormDataEntryValue | string | null | undefined][] = []) {
+  const lines = [intro, ...fields.map(([k, v]) => (typeof v === "string" && v.trim() ? `${k}: ${v.trim()}` : null))].filter(Boolean);
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
