@@ -6,6 +6,7 @@ import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
 import mark from "@/assets/maseto-logo.svg";
 import fullPhoto from "@/assets/maseto-full.jpg";
 import woodPhoto from "@/assets/maseto-wood.jpg";
+import tobyAboutPhoto from "@/assets/toby-about.jpg";
 
 const OG_IMAGE = "https://masetoagency.lovable.app/__l5e/assets-v1/2e9b6529-ffcd-4d0b-92ac-9a084f263e9a/maseto-full.jpg";
 
@@ -194,7 +195,9 @@ function About() {
   return (
     <section id="about" className="scroll-mt-16">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-28 sm:px-8 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-20">
-        <div className="in-view display text-7xl text-muted-foreground sm:text-8xl" aria-hidden="true">LAGOS</div>
+        <div className="in-view">
+          <img src={tobyAboutPhoto} alt="Toby in a black shirt against a wood-panelled wall" loading="lazy" className="photo aspect-[4/5] w-full object-cover object-top" />
+        </div>
         <div className="in-view">
           <p className="label-mono text-muted-foreground">About</p>
           <h2 className="section-heading mt-4">Hi, I'm Toby.</h2>
