@@ -3,8 +3,8 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, ArrowRight, Menu as MenuIcon, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
-const HERO_HEADLINE = "I help brands and artists get talked about.";
-const HERO_LINE = "Brand strategist, talent manager and creative consultant in Lagos. I run Maseto Agency and City Plug Management.";
+const HERO_LINE = "End-to-end talent management and influencer-led campaigns that turn artists and brands into real demand. I run Maseto Agency and City Plug Management.";
+const ROLES = "Brand Strategist | Talent Manager | Creative Consultant";
 
 const offers = [
   { key: "artists", tab: "For Artists", label: "FOR ARTISTS", title: "Rollouts that make songs move", body: "Rollout plans, creative direction, content, PR, branding and influencer campaigns, online and offline. From club tours and radio to the creators who make a sound trend.", cta: "See the artist offer", to: "/artists" },
@@ -186,7 +186,9 @@ function Hero() {
     <section id="top" className="hero-stage relative isolate">
 
       <div className="page-width hero-content flex h-full flex-col justify-center">
-        <h1 className="hero-statement reveal max-w-3xl text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl">{HERO_HEADLINE}</h1>
+        <h1 className="hero-statement reveal max-w-4xl text-6xl font-extrabold leading-[0.98] tracking-tight sm:text-8xl">
+          Make them <span aria-hidden="true" className="mr-1 align-super text-[0.4em] font-bold">₦</span>pay attention.
+        </h1>
         <p className="hero-description reveal mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">{HERO_LINE}</p>
         <div className="hero-actions reveal mt-8 flex flex-wrap items-center gap-6">
           <Button asChild size="lg" className="h-12 rounded-none px-5 shadow-none">
@@ -219,6 +221,7 @@ function About() {
         <div className="in-view">
           <p className="label-mono text-muted-foreground">About</p>
           <h2 className="section-heading mt-4">Hi, I'm Toby.</h2>
+          <p className="label-mono mt-4 tracking-[0.18em] text-muted-foreground">{ROLES}</p>
           <p className="mt-8 max-w-[40ch] text-2xl leading-snug text-foreground">I've been a musician since I was four. I grew up in a gospel-music family playing drums and keys, producing beats and studying music theory. I still think like an artist.</p>
           <div className="mt-6 max-w-[52ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>My path wasn't straight. I started out in medicine, then moved into tech startups, marketing, content and scriptwriting, and finally into talent management, brand building and consulting.</p>
