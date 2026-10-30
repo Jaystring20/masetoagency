@@ -3,7 +3,39 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, ArrowRight, Menu as MenuIcon, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
-import mark from "@/assets/maseto-logo.svg";
+const HERO_HEADLINE = "I help brands and artists get talked about.";
+const HERO_LINE = "Brand strategist, talent manager and creative consultant in Lagos. I run Maseto Agency and City Plug Management.";
+
+const offers = [
+  { key: "artists", tab: "For Artists", label: "FOR ARTISTS", title: "Rollouts that make songs move", body: "Rollout plans, creative direction, content, PR, branding and influencer campaigns, online and offline. From club tours and radio to the creators who make a sound trend.", cta: "See the artist offer", to: "/artists" },
+  { key: "brands", tab: "For Brands", label: "FOR BRANDS", title: "Influencer & UGC marketing", body: "I connect your brand with the right influencers and UGC creators, then handle outreach, negotiation, content approval and reporting. Campaigns that feel real and actually sell.", cta: "See the brand offer", to: "/brands" },
+] as const;
+
+function WhatIDo() {
+  const [active, setActive] = useState<"artists" | "brands">("artists");
+  return (
+    <section id="what" className="scroll-mt-16 border-t border-border">
+      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+        <p className="label-mono text-muted-foreground">WHAT I DO</p>
+        <div role="tablist" aria-label="Services" className="mt-6 hidden w-fit border border-border p-1 text-sm md:flex">
+          {offers.map((o) => (
+            <button key={o.key} role="tab" aria-selected={active === o.key} onClick={() => setActive(o.key)} className={active === o.key ? "bg-primary px-4 py-1.5 text-primary-foreground" : "px-4 py-1.5 text-muted-foreground hover:text-foreground"}>{o.tab}</button>
+          ))}
+        </div>
+        <div className="mt-10 divide-y divide-border md:divide-y-0">
+          {offers.map((o) => (
+            <div key={o.key} role="tabpanel" className={`py-10 first:pt-0 md:py-0 ${active === o.key ? "" : "md:hidden"}`}>
+              <p className="label-mono text-muted-foreground">{o.label}</p>
+              <h2 className="section-heading mt-4 max-w-2xl">{o.title}</h2>
+              <p className="mt-6 max-w-[55ch] text-lg leading-relaxed text-muted-foreground">{o.body}</p>
+              <Link to={o.to} className="mt-8 inline-flex items-center gap-2 font-medium">{o.cta} <ArrowRight className="size-4" /></Link>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 import fullPhoto from "@/assets/maseto-full.jpg";
 import woodPhoto from "@/assets/maseto-wood.jpg";
 
@@ -81,10 +113,7 @@ function Index() {
         <Hero />
         <Ticker />
         <About />
-        <Offer id="artists" label="For artists" title="Release music that actually moves." body="A good song dropped into silence goes nowhere. We plan the rollout online and offline, so your release becomes a moment." items={artists} />
-        <div className="page-width -mt-10 pb-16"><Link to="/artists" className="text-sm underline underline-offset-8">Artist Rollouts: see the full offer →</Link></div>
-        <Offer id="businesses" label="For businesses" title="Be seen, trusted and chosen." body="Brand management, content, marketing and ads, built around your goals, by one team that sees the whole picture." items={businesses} />
-        <div className="page-width -mt-10 pb-16"><Link to="/brands" className="text-sm underline underline-offset-8">Brand Services: see the full offer →</Link></div>
+        <WhatIDo />
         <Pillars />
         <Steps />
         <Contact />
@@ -100,12 +129,9 @@ function Index() {
   );
 }
 
-const navLinks: [string, string][] = [
-  ["About", "#about"],
+const navLinks: [string, "/artists" | "/brands"][] = [
   ["Artists", "/artists"],
   ["Brands", "/brands"],
-  ["Links", "/links"],
-  ["How it works", "#how"],
 ];
 
 function Header() {
@@ -113,14 +139,13 @@ function Header() {
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-background">
       <div className="page-width agency-header grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:h-[72px] sm:justify-between sm:gap-4">
-        <a href="#top" className="flex min-w-0 items-center gap-3" aria-label="Maseto Agency home">
-          <img src={mark} alt="" className="h-8 w-8 shrink-0 object-contain" />
-          <span className="display whitespace-nowrap text-xl sm:text-2xl">MASETO AGENCY</span>
+        <a href="#top" className="flex min-w-0 items-center" aria-label="Maseto home">
+          <span className="text-2xl font-bold tracking-tight">Maseto.</span>
         </a>
         <div className="flex shrink-0 items-center gap-4">
-          <nav aria-label="Main navigation" className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-            {navLinks.map(([label, href]) => (
-              <a key={href} href={href} className="transition-colors hover:text-foreground">{label}</a>
+          <nav aria-label="Main navigation" className="hidden items-center border border-border p-1 text-sm md:flex">
+            {navLinks.map(([label, href], i) => (
+              <Link key={href} to={href} className={i === 0 ? "bg-primary px-4 py-1.5 text-primary-foreground" : "px-4 py-1.5 text-muted-foreground transition-colors hover:text-foreground"}>{label}</Link>
             ))}
           </nav>
           <Button asChild variant="outline" className="nav-session hidden rounded-none border-primary bg-transparent text-foreground shadow-none hover:bg-primary hover:text-primary-foreground sm:inline-flex">
@@ -142,9 +167,9 @@ function Header() {
         <div id="mobile-menu" className="border-t border-border bg-background md:hidden">
           <nav aria-label="Mobile navigation" className="page-width flex flex-col py-1">
             {navLinks.map(([label, href]) => (
-              <a key={href} href={href} onClick={() => setOpen(false)} className="border-b border-border py-4 text-base text-foreground">
+              <Link key={href} to={href} onClick={() => setOpen(false)} className="border-b border-border py-4 text-base text-foreground">
                 {label}
-              </a>
+              </Link>
             ))}
             <a href="#contact" onClick={() => setOpen(false)} className="flex items-center justify-between py-4 text-base font-medium text-primary">
               Book a Strategy Session <ArrowUpRight className="size-4" />
@@ -161,13 +186,8 @@ function Hero() {
     <section id="top" className="hero-stage relative isolate">
 
       <div className="page-width hero-content flex h-full flex-col justify-center">
-        <h1 className="hero-name display reveal text-6xl sm:text-7xl lg:text-8xl">MASETO AGENCY</h1>
-        <p className="hero-statement reveal mt-6 max-w-xl text-4xl font-medium leading-[1.08] sm:text-5xl">
-          Where ideas and brands <span className="text-primary">come to life.</span>
-        </p>
-        <p className="hero-description reveal mt-6 max-w-sm text-base leading-relaxed text-muted-foreground">
-          We build your brand, create the content, and put it in front of the people who matter.
-        </p>
+        <h1 className="hero-statement reveal max-w-3xl text-5xl font-bold leading-[1.02] tracking-tight sm:text-7xl">{HERO_HEADLINE}</h1>
+        <p className="hero-description reveal mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">{HERO_LINE}</p>
         <div className="hero-actions reveal mt-8 flex flex-wrap items-center gap-6">
           <Button asChild size="lg" className="h-12 rounded-none px-5 shadow-none">
             <a href="#contact">Book a Strategy Session <ArrowUpRight /></a>
