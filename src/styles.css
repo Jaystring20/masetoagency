@@ -141,7 +141,7 @@
 }
 .hero-stage { height: min(680px, calc(100svh - 144px)); min-height: 480px; }
 .hero-content { padding-block: 3rem; }
-.hero-statement { max-width: 30rem; }
+.hero-statement { max-width: 52rem; }
 a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 a:focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
 @media (min-width: 1440px) {
@@ -157,7 +157,7 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
 
   .hero-content { padding-block: 0.75rem 1.5rem; }
   .hero-name { font-size: 2.75rem; line-height: 1; }
-  .hero-statement { max-width: 23rem; margin-top: 0.75rem; font-size: 2rem; line-height: 1.12; text-wrap: balance; }
+  .hero-statement { max-width: 23rem; margin-top: 0.75rem; font-size: 3.25rem; line-height: 1; text-wrap: balance; }
   .hero-description { margin-top: 0.75rem; line-height: 1.5; }
   .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.75rem; margin-top: 1rem; }
   .hero-actions > a:first-child { padding-inline: 0.75rem; gap: 0.5rem; font-size: 0.75rem; }
