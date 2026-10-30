@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
 import mark from "@/assets/maseto-logo.svg";
 import fullPhoto from "@/assets/maseto-full.jpg";
+import woodPhoto from "@/assets/maseto-wood.jpg";
 
 const OG_IMAGE = "https://masetoagency.lovable.app/__l5e/assets-v1/2e9b6529-ffcd-4d0b-92ac-9a084f263e9a/maseto-full.jpg";
 
@@ -285,6 +286,7 @@ function Contact() {
             <div className="flex gap-3"><dt className="font-semibold">WhatsApp</dt><dd className="text-muted-foreground">+234 708 983 0213</dd></div>
             <div className="flex gap-3"><dt className="font-semibold">Email</dt><dd className="text-muted-foreground">oatahmathew@gmail.com</dd></div>
           </dl>
+          <img src={woodPhoto} alt="Toby leaning against a wooden wall" loading="lazy" className="photo mt-10 aspect-[16/10] w-full rounded-none object-cover object-[50%_35%]" />
         </div>
         {sent ? (
           <div className="grid place-items-center rounded-none border border-border bg-card p-10 text-center md:self-start">
