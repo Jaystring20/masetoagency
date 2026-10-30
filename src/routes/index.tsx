@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, ArrowRight, Menu as MenuIcon, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
+import { SiteHeader } from "@/components/site-header";
 import { workedWith } from "@/content/worked-with";
 const HERO_LINE = "End-to-end talent management and influencer-led campaigns that turn artists and brands into real demand. I run Maseto Agency and City Plug Management.";
 const ROLES = "Brand Strategist | Talent Manager | Creative Consultant";
@@ -98,7 +99,7 @@ function Index() {
   useReveal();
   return (
     <div className="min-h-screen">
-      <Header />
+      <SiteHeader bookHref="#contact" />
       <main>
         <Hero />
         <Ticker />
@@ -115,58 +116,6 @@ function Index() {
         </div>
       </footer>
     </div>
-  );
-}
-
-const navLinks: [string, "/artists" | "/brands"][] = [
-  ["Artists", "/artists"],
-  ["Brands", "/brands"],
-];
-
-function Header() {
-  const [open, setOpen] = useState(false);
-  return (
-    <header className="sticky top-0 z-20 border-b border-border bg-background">
-      <div className="page-width agency-header grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:h-[72px] sm:justify-between sm:gap-4">
-        <a href="#top" className="flex min-w-0 items-center" aria-label="Maseto home">
-          <span className="text-2xl font-bold tracking-tight">Maseto.</span>
-        </a>
-        <div className="flex shrink-0 items-center gap-4">
-          <nav aria-label="Main navigation" className="hidden items-center border border-border p-1 text-sm md:flex">
-            {navLinks.map(([label, href], i) => (
-              <Link key={href} to={href} className={i === 0 ? "bg-primary px-4 py-1.5 text-primary-foreground" : "px-4 py-1.5 text-muted-foreground transition-colors hover:text-foreground"}>{label}</Link>
-            ))}
-          </nav>
-          <Button asChild variant="outline" className="nav-session hidden rounded-none border-primary bg-transparent text-foreground shadow-none hover:bg-primary hover:text-primary-foreground sm:inline-flex">
-            <a href="#contact">Book a session <ArrowUpRight /></a>
-          </Button>
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            className="inline-flex items-center gap-2 text-sm text-foreground md:hidden"
-          >
-            {open ? <X className="size-4" /> : <MenuIcon className="size-4" />}
-            {open ? "Close" : "Menu"}
-          </button>
-        </div>
-      </div>
-      {open && (
-        <div id="mobile-menu" className="border-t border-border bg-background md:hidden">
-          <nav aria-label="Mobile navigation" className="page-width flex flex-col py-1">
-            {navLinks.map(([label, href]) => (
-              <Link key={href} to={href} onClick={() => setOpen(false)} className="border-b border-border py-4 text-base text-foreground">
-                {label}
-              </Link>
-            ))}
-            <a href="#contact" onClick={() => setOpen(false)} className="flex items-center justify-between py-4 text-base font-medium text-primary">
-              Book a Strategy Session <ArrowUpRight className="size-4" />
-            </a>
-          </nav>
-        </div>
-      )}
-    </header>
   );
 }
 
@@ -250,7 +199,7 @@ function WorkedWith() {
   return (
     <section id="worked-with" className="scroll-mt-16 border-t border-border">
       <div className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-16">
-        <h2 className="section-heading in-view max-w-3xl">Brands, artists and creators I've worked with</h2>
+        <h2 className="section-heading max-w-3xl">Brands, artists and creators I've worked with</h2>
         <ul className="mt-10 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {workedWith.map((entry) => (
             <li key={entry.name} className="in-view bg-background">
