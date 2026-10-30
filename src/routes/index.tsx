@@ -4,8 +4,6 @@ import { ArrowUpRight, ArrowRight, Menu as MenuIcon, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import mark from "@/assets/maseto-logo.svg";
 import fullPhoto from "@/assets/maseto-full.jpg";
-import portrait from "@/assets/maseto-portrait.jpg";
-import woodPhoto from "@/assets/maseto-wood.jpg";
 
 const OG_IMAGE = "https://masetoagency.lovable.app/__l5e/assets-v1/2e9b6529-ffcd-4d0b-92ac-9a084f263e9a/maseto-full.jpg";
 
@@ -82,7 +80,7 @@ function Index() {
         <Ticker />
         <About />
         <Offer id="artists" label="For artists" title="Release music that actually moves." body="A good song dropped into silence goes nowhere. We plan the rollout online and offline, so your release becomes a moment." items={artists} />
-        <div className="page-width -mt-10 pb-16"><Link to="/bookings" className="text-sm underline decoration-primary underline-offset-8">Talent booking & management →</Link></div>
+        <div className="page-width -mt-10 pb-16"><Link to="/artists" className="text-sm underline underline-offset-8">Artist Rollouts: see the full offer →</Link></div>
         <Offer id="businesses" label="For businesses" title="Be seen, trusted and chosen." body="Brand management, content, marketing and ads, built around your goals, by one team that sees the whole picture." items={businesses} />
         <Pillars />
         <Steps />
@@ -156,7 +154,7 @@ function Header() {
 function Hero() {
   return (
     <section id="top" className="hero-stage relative isolate overflow-hidden">
-      <img src={fullPhoto} alt="Maseto, founder of Maseto Agency, in a red jacket with arms crossed" className="hero-photo absolute inset-y-0 right-0 -z-20 h-full object-cover" fetchPriority="high" />
+      <img src={fullPhoto} alt="Maseto, founder of Maseto Agency, with arms crossed" className="photo hero-photo absolute inset-y-0 right-0 -z-20 h-full object-cover" fetchPriority="high" />
       <div className="hero-scrim pointer-events-none absolute inset-0 -z-10" />
       <div className="page-width hero-content flex h-full flex-col justify-center">
         <h1 className="hero-name display reveal text-6xl sm:text-7xl lg:text-8xl">MASETO AGENCY</h1>
@@ -191,7 +189,7 @@ function About() {
   return (
     <section id="about" className="scroll-mt-16">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-28 sm:px-8 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-20">
-        <img src={portrait} alt="Portrait of Maseto" loading="lazy" className="photo in-view aspect-[4/5] w-full max-w-md object-cover" />
+        <div className="in-view display text-7xl text-muted-foreground sm:text-8xl" aria-hidden="true">LAGOS</div>
         <div className="in-view">
           <h2 className="section-heading">Hi, I'm Maseto.</h2>
           <div className="mt-8 max-w-[52ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
@@ -279,7 +277,6 @@ function Contact() {
           <p className="mt-6 max-w-sm leading-relaxed text-muted-foreground">
             Tell us who you are and what you're working on. We'll reply within 24 hours to set up your Strategy Session.
           </p>
-          <img src={woodPhoto} alt="Maseto leaning against a wooden wall" loading="lazy" className="photo mt-10 aspect-[16/10] w-full rounded-none object-cover object-[50%_35%]" />
           <dl className="mt-8 space-y-2 text-sm">
             <div className="flex gap-3"><dt className="font-semibold">WhatsApp</dt><dd className="text-muted-foreground">+234 708 983 0213</dd></div>
             <div className="flex gap-3"><dt className="font-semibold">Email</dt><dd className="text-muted-foreground">oatahmathew@gmail.com</dd></div>

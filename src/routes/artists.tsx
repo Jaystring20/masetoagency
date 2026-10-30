@@ -3,7 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import mark from "@/assets/maseto-logo.svg";
-import portrait from "@/assets/maseto-portrait.jpg";
+import portrait from "@/assets/maseto-full.jpg";
 import wood from "@/assets/maseto-wood.jpg";
 import { buildTalentWhatsAppUrl, talentSchema, talentTypes } from "@/lib/talent-whatsapp";
 import { buildSessionFocus, challenges, focusToText, goals, sessionFocusSchema, type SessionFocus } from "@/lib/session-focus";
@@ -14,12 +14,12 @@ type TalentType = (typeof talentTypes)[number];
 import { approvedPhoto, approvedQuote, canPublishStory, talentCaseStudies } from "@/lib/talent-case-studies";
 
 
-const URL_SELF = "https://masetoagency.lovable.app/bookings";
+const URL_SELF = "https://masetoagency.lovable.app/artists";
 const TITLE = "You're putting in the work. Why isn't it paying yet? | Maseto Agency";
 const DESC = "For musicians, comedians, creators, actors and models in Nigeria who are tired of guessing. One session with Maseto, one written plan for your next 90 days.";
 const REASSURE = "Replies on WhatsApp within 24 hours · Online or in Lagos";
 
-export const Route = createFileRoute("/bookings")({
+export const Route = createFileRoute("/artists")({
   head: () => ({
     meta: [
       { title: TITLE },

@@ -30,7 +30,7 @@ export function createTalentTracker(send: (payload: object) => void, identity: (
       try {
         anonymousId ??= identity();
         sent.add(event);
-        send({ event, properties: { distinct_id: anonymousId, page: "/bookings", source, $ip: null, $geoip_disable: true, $process_person_profile: false } });
+        send({ event, properties: { distinct_id: anonymousId, page: "/artists", source, $ip: null, $geoip_disable: true, $process_person_profile: false } });
       } catch { /* Analytics must never interrupt planning or booking. */ }
     },
   };
