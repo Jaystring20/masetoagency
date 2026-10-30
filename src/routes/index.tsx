@@ -195,7 +195,7 @@ function About() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-28 sm:px-8 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-20">
         <div className="in-view display text-7xl text-muted-foreground sm:text-8xl" aria-hidden="true">LAGOS</div>
         <div className="in-view">
-          <h2 className="section-heading">Hi, I'm Maseto.</h2>
+          <h2 className="section-heading">Hi, I'm Toby.</h2>
           <div className="mt-8 max-w-[52ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>I started Maseto Agency to help artists and brands in Lagos get the attention their work deserves.</p>
             <p>We plan the rollout, make the content and bring in the right creators, online and in the rooms where culture happens.</p>
