@@ -6,7 +6,7 @@ export const linksCopy = {
   bio: "Founder, Maseto Agency · Lagos",
   links: [
     { label: "For Artists", note: "Rollout planning & influencer marketing", href: "/artists" },
-    { label: "For Brands", note: "Branding, influencers & campaigns", href: "/brands" },
+    { label: "For Brands", note: "Book Influencers and Campaigns", href: "/brands" },
     { label: "About Me / Website", note: "Maseto Agency", href: "/" },
     { label: "Strategic Consultation", note: "Book a one-on-one on WhatsApp", href: "whatsapp" },
     { label: "Courses", note: "", href: "" },
