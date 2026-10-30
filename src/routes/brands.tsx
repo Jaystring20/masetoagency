@@ -67,14 +67,14 @@ function BrandsPage() {
         </div>
       </header>
       <main>
-        <section className="page-width py-20 md:py-32">
+        <section className="page-width py-16 md:py-24">
           <p className="label-mono text-muted-foreground">{c.eyebrow}</p>
           <h1 className="display mt-5 max-w-4xl text-5xl leading-[0.95] sm:text-7xl">{c.headline}</h1>
           <p className="mt-8 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">{c.intro}</p>
           <div className="mt-10"><Cta /></div>
         </section>
         <section className="border-t border-border">
-          <div className="page-width grid gap-x-16 gap-y-10 py-20 sm:grid-cols-2">
+          <div className="page-width grid gap-x-16 gap-y-10 py-16 sm:grid-cols-2">
             {c.services.map(([h, p]) => (
               <div key={h} className="border-t border-border pt-6">
                 <h2 className="text-xl font-medium">{h}</h2>
@@ -84,7 +84,7 @@ function BrandsPage() {
           </div>
         </section>
         <section className="border-t border-border">
-          <div className="page-width py-20">
+          <div className="page-width py-16">
             <h2 className="section-heading">{c.stepsTitle}</h2>
             <ol className="mt-12 grid gap-10 md:grid-cols-3">
               {c.steps.map(([h, p], i) => (
@@ -98,7 +98,7 @@ function BrandsPage() {
           </div>
         </section>
         <section id="enquire" className="scroll-mt-4 border-t border-border">
-          <div className="page-width py-20">
+          <div className="page-width py-16">
             <h2 className="section-heading">{c.closing}</h2>
             <p className="mt-6 max-w-[52ch] text-muted-foreground">{c.reassure}</p>
             <div className="mt-10"><BrandForm /></div>

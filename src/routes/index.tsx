@@ -15,7 +15,7 @@ function WhatIDo() {
   const [active, setActive] = useState<"artists" | "brands">("artists");
   return (
     <section id="what" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-16">
         <p className="label-mono text-muted-foreground">WHAT I DO</p>
         <div role="tablist" aria-label="Services" className="mt-6 hidden w-fit border border-border p-1 text-sm md:flex">
           {offers.map((o) => (
@@ -214,7 +214,7 @@ function Ticker() {
 function About() {
   return (
     <section id="about" className="scroll-mt-16">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-28 sm:px-8 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-20">
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 pb-10 pt-16 sm:px-8 sm:pb-12 sm:pt-20 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-20">
         <div className="in-view">
           <img src={fullPhoto} alt="Toby, founder of Maseto Agency, with arms crossed" loading="lazy" className="photo aspect-[4/5] w-full object-cover object-top" />
         </div>
@@ -238,13 +238,13 @@ function About() {
 function Offer({ id, label, title, body, items }: { id: string; label?: string; title: ReactNode; body: string; items: string[][] }) {
   return (
     <section id={id} className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-16">
         <div className="in-view max-w-3xl">
           {label && <p className="label-mono text-primary">{label}</p>}
           <h2 className="section-heading mt-4">{title}</h2>
           <p className="mt-6 max-w-[55ch] leading-relaxed text-muted-foreground">{body}</p>
         </div>
-        <div className={id === "businesses" ? "mt-14 divide-y divide-border" : "mt-14 grid gap-x-16 gap-y-10 sm:grid-cols-2"}>
+        <div className={id === "businesses" ? "mt-10 divide-y divide-border" : "mt-10 grid gap-x-16 gap-y-10 sm:grid-cols-2"}>
           {items.map(([h, p]) => (
             <div key={h} className={id === "businesses" ? "in-view grid gap-4 py-7 md:grid-cols-[1fr_1.4fr]" : "in-view border-t border-border pt-6"}>
               <h3 className="text-xl font-medium">{h}</h3>
@@ -260,11 +260,11 @@ function Offer({ id, label, title, body, items }: { id: string; label?: string; 
 function Pillars() {
   return (
     <section className="border-t border-border bg-card">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 sm:pb-12 sm:pt-20">
         <h2 className="section-heading in-view max-w-3xl">
           Strategy, creative and content <span className="text-primary">from one team.</span>
         </h2>
-        <div className="mt-16 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="mt-12 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           {pillars.map(([h, p]) => (
             <div key={h} className="in-view">
               <h3 className="font-semibold">{h}</h3>
@@ -280,9 +280,9 @@ function Pillars() {
 function Steps() {
   return (
     <section id="how" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-16">
         <h2 className="section-heading in-view">Start small. Grow with us.</h2>
-        <div className="mt-14 grid gap-10 md:grid-cols-3">
+        <div className="mt-10 grid gap-10 md:grid-cols-3">
           {steps.map(([h, meta, p], i) => (
             <div key={h} className="in-view border-t border-border pt-6">
               <span className="font-mono text-sm text-primary">{i + 1}</span>
@@ -303,7 +303,7 @@ function Contact() {
   const field = "w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring";
   return (
     <section id="contact" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 md:grid-cols-2">
+      <div className="mx-auto grid max-w-7xl gap-14 px-5 pb-10 pt-14 sm:px-8 sm:pb-12 sm:pt-16 md:grid-cols-2">
         <div className="in-view">
           <h2 className="section-heading">Ready to <span className="text-primary">move?</span></h2>
           <p className="mt-6 max-w-sm leading-relaxed text-muted-foreground">
