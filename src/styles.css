@@ -142,6 +142,21 @@
 .hero-stage { height: min(680px, calc(100svh - 144px)); min-height: 480px; }
 .hero-content { padding-block: 3rem; }
 .hero-statement { max-width: 52rem; }
+
+/* "p" drawn like a currency mark: one vertical stroke through the letter, in the current ink. */
+.pay-p { position: relative; display: inline-block; }
+.pay-p::after {
+  content: "";
+  position: absolute;
+  left: 55%;
+  top: -0.06em;
+  bottom: -0.06em;
+  width: 0.055em;
+  min-width: 2px;
+  background: currentColor;
+  transform: translateX(-50%);
+  border-radius: 999px;
+}
 a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 a:focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
 @media (min-width: 1440px) {
