@@ -260,7 +260,7 @@ function Offer({ id, label, title, body, items }: { id: string; label?: string; 
 function Pillars() {
   return (
     <section className="border-t border-border bg-card">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+      <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 sm:pb-12 sm:pt-20">
         <h2 className="section-heading in-view max-w-3xl">
           Strategy, creative and content <span className="text-primary">from one team.</span>
         </h2>
