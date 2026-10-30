@@ -173,7 +173,7 @@ function Hero() {
           <Button asChild size="lg" className="h-12 rounded-none px-5 shadow-none">
             <a href="#contact">Book a Strategy Session <ArrowUpRight /></a>
           </Button>
-          <a href="#about" className="group inline-flex items-center gap-2 text-sm underline decoration-border underline-offset-8 hover:decoration-foreground">Meet Maseto <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></a>
+          <a href="#about" className="group inline-flex items-center gap-2 text-sm underline decoration-border underline-offset-8 hover:decoration-foreground">Meet Toby <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></a>
         </div>
       </div>
     </section>
@@ -196,10 +196,12 @@ function About() {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-28 sm:px-8 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-20">
         <div className="in-view display text-7xl text-muted-foreground sm:text-8xl" aria-hidden="true">LAGOS</div>
         <div className="in-view">
-          <h2 className="section-heading">Hi, I'm Toby.</h2>
-          <div className="mt-8 max-w-[52ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
-            <p>I started Maseto Agency to help artists and brands in Lagos get the attention their work deserves.</p>
-            <p>We plan the rollout, make the content and bring in the right creators, online and in the rooms where culture happens.</p>
+          <p className="label-mono text-muted-foreground">About</p>
+          <h2 className="section-heading mt-4">Hi, I'm Toby.</h2>
+          <p className="mt-8 max-w-[40ch] text-2xl leading-snug text-foreground">I've been a musician since I was four. I grew up in a gospel-music family playing drums and keys, producing beats and studying music theory. I still think like an artist.</p>
+          <div className="mt-6 max-w-[52ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <p>My path wasn't straight. I started out in medicine, then moved into tech startups, marketing, content and scriptwriting, and finally into talent management, brand building and consulting.</p>
+            <p>Today I manage talent through City Plug Management and run Maseto Agency, where I help brands and artists build audiences that care. I also have a strong grounding in Nigerian entertainment law and contracts, so the deals behind the work are done properly.</p>
           </div>
           <a href="https://instagram.com/mrmaseto" target="_blank" rel="noreferrer" className="mt-8 inline-block text-sm text-foreground underline decoration-primary underline-offset-8">Follow @mrmaseto</a>
         </div>
