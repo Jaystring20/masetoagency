@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import mark from "@/assets/maseto-logo.svg";
 import { linksCopy as c } from "@/content/links";
 
 export const Route = createFileRoute("/links")({
@@ -22,7 +21,7 @@ function LinksPage() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-16">
       <div className="text-center">
-        <img src={mark} alt="" className="mx-auto h-14 w-14" />
+        <p className="text-2xl font-bold tracking-tight">Maseto.</p>
         <h1 className="display mt-6 text-5xl">{c.name}</h1>
         <p className="mt-2 text-sm text-muted-foreground">{c.bio}</p>
       </div>

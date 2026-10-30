@@ -95,11 +95,10 @@
 }
 
 @utility display {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-weight: 800;
-  text-transform: uppercase;
-  line-height: 0.9;
-  letter-spacing: 0;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
 }
 
 @utility label-mono {
@@ -143,19 +142,6 @@
 .hero-content { padding-block: 3rem; }
 .hero-statement { max-width: 52rem; }
 
-/* "p" drawn like a currency mark: one vertical stroke through the letter, in the current ink. */
-.pay-p { position: relative; display: inline-block; }
-.pay-p::after {
-  content: "";
-  position: absolute;
-  left: 58%;
-  top: 0.06em;
-  height: 0.2em;
-  width: 0.09em;
-  min-width: 2px;
-  background: currentColor;
-  transform: translateX(-50%);
-}
 a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 a:focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
 @media (min-width: 1440px) {

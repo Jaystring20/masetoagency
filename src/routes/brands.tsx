@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import mark from "@/assets/maseto-logo.svg";
 import { brandsCopy as c } from "@/content/brands";
 import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
 
@@ -62,8 +61,7 @@ function BrandsPage() {
       <header className="border-b border-border">
         <div className="page-width flex h-16 items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-3" aria-label="Maseto Agency home">
-            <img src={mark} alt="" className="h-8 w-8 object-contain" />
-            <span className="display whitespace-nowrap text-xl">MASETO AGENCY</span>
+            <span className="text-2xl font-bold tracking-tight">Maseto.</span>
           </Link>
           <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" /> Back</Link>
         </div>
