@@ -202,9 +202,13 @@ function WorkedWith() {
         <h2 className="section-heading max-w-3xl">Brands, artists and creators I've worked with</h2>
         <ul className="mt-10 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
           {workedWith.map((entry) => (
-            <li key={entry.name} className="in-view bg-background">
+            <li key={entry.name} className={`worked-tile in-view ${entry.kind === "brand" ? "bg-foreground" : "bg-background"}`}>
               {entry.image ? (
-                <img src={entry.image} alt={entry.name} loading="lazy" className="photo aspect-square w-full object-cover" />
+                entry.kind === "brand" ? (
+                  <img src={entry.image} alt={entry.name} loading="lazy" className="worked-photo aspect-square w-full object-contain p-7 sm:p-9" />
+                ) : (
+                  <img src={entry.image} alt={entry.name} loading="lazy" className="worked-photo aspect-square w-full object-cover object-top" />
+                )
               ) : (
                 <div className="flex aspect-square items-center justify-center px-4 text-center">
                   <span className="text-lg font-semibold leading-tight">{entry.name}</span>
