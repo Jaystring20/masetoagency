@@ -148,14 +148,13 @@
 .pay-p::after {
   content: "";
   position: absolute;
-  left: 55%;
-  top: -0.06em;
-  bottom: -0.06em;
-  width: 0.055em;
+  left: 58%;
+  top: 0.06em;
+  height: 0.2em;
+  width: 0.09em;
   min-width: 2px;
   background: currentColor;
   transform: translateX(-50%);
-  border-radius: 999px;
 }
 a, button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 a:focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; }
