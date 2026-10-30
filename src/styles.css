@@ -149,9 +149,9 @@
   content: "";
   position: absolute;
   left: 58%;
-  top: 0.12em;
-  height: 0.16em;
-  width: 0.07em;
+  top: 0.06em;
+  height: 0.2em;
+  width: 0.09em;
   min-width: 2px;
   background: currentColor;
   transform: translateX(-50%);
