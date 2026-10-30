@@ -19,3 +19,8 @@
 - [ ] Real talents for the proof cards (photo, what was done, result, separate photo + quote permission).
 - [ ] Confirm online sessions and that the ₦50,000 / 60–90 min / 14-day credit terms apply to talents.
 - [ ] Push to GitHub so Vercel picks up the bundled-image fix.
+
+## Black & white rework
+- [x] Black/white palette, white logo, /artists, /brands, /links, old links redirect.
+- [ ] New black-and-white portrait (waiting on user).
+- [ ] Course and resource links (waiting on user).
