@@ -222,10 +222,11 @@ function About() {
           <p className="label-mono text-muted-foreground">About</p>
           <h2 className="section-heading mt-4">Hi, I'm Toby.</h2>
           <p className="label-mono mt-4 tracking-[0.18em] text-muted-foreground">{ROLES}</p>
-          <p className="mt-8 max-w-[40ch] text-2xl leading-snug text-foreground">I've been a musician since I was four. I grew up in a gospel-music family playing drums and keys, producing beats and studying music theory. I still think like an artist.</p>
+          <p className="mt-8 max-w-[40ch] text-2xl leading-snug text-foreground">Most people just chase viral moments. My job is turning attention into real fans, real brand deals, and staying power.</p>
           <div className="mt-6 max-w-[52ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
-            <p>My path wasn't straight. I started out in medicine, then moved into tech startups, marketing, content and scriptwriting, and finally into talent management, brand building and consulting.</p>
-            <p>Today I manage talent through City Plug Management and run Maseto Agency, where I help brands and artists build audiences that care. I also have a strong grounding in Nigerian entertainment law and contracts, so the deals behind the work are done properly.</p>
+            <p>Alongside my work heading talent operations at City Plug Management, managing talents like Peller, Jarvis, and Jo Blaq, I founded Maseto Agency to give artists and businesses a dedicated team behind their growth.</p>
+            <p>Over the last two years, I've worked with top creators and influencers like Mummy Wa, Miss Techy, Gilmore, Folagbde Banks (Mama Deola) and Regina Daniels, and executed rollouts for brands like LG and PUBG Mobile.</p>
+            <p>Whether it's planning a song rollout, getting the right influencers on board, or locking down contracts so the money is protected, I handle the whole process end to end.</p>
           </div>
           <a href="https://instagram.com/mrmaseto" target="_blank" rel="noreferrer" className="mt-8 inline-block text-sm text-foreground underline decoration-primary underline-offset-8">Follow @mrmaseto</a>
         </div>
