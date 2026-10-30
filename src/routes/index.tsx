@@ -222,7 +222,7 @@ function About() {
           <p className="label-mono text-muted-foreground">About</p>
           <h2 className="section-heading mt-4">Hi, I'm Toby.</h2>
           <p className="label-mono mt-4 tracking-[0.18em] text-muted-foreground">{ROLES}</p>
-          <p className="mt-8 max-w-[40ch] text-2xl leading-snug text-foreground">Most people just chase viral moments. My job is turning attention into real fans, real brand deals, and staying power.</p>
+          <p className="mt-8 max-w-[40ch] text-2xl leading-snug text-foreground">Most people just chase viral moments. My job is turning attention into real fans and real brand deals.</p>
           <div className="mt-6 max-w-[52ch] space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p>Alongside my work heading talent operations at City Plug Management, managing talents like Peller, Jarvis, and Jo Blaq, I founded Maseto Agency to give artists and businesses a dedicated team behind their growth.</p>
             <p>Over the last two years, I've worked with top creators and influencers like Mummy Wa, Miss Techy, Gilmore, Folagbde Banks (Mama Deola) and Regina Daniels, and executed rollouts for brands like LG and PUBG Mobile.</p>
