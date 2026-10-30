@@ -6,7 +6,6 @@ import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
 import mark from "@/assets/maseto-logo.svg";
 import fullPhoto from "@/assets/maseto-full.jpg";
 import woodPhoto from "@/assets/maseto-wood.jpg";
-import tobyAboutPhoto from "@/assets/toby-about.jpg";
 
 const OG_IMAGE = "https://masetoagency.lovable.app/__l5e/assets-v1/2e9b6529-ffcd-4d0b-92ac-9a084f263e9a/maseto-full.jpg";
 
@@ -159,9 +158,8 @@ function Header() {
 
 function Hero() {
   return (
-    <section id="top" className="hero-stage relative isolate overflow-hidden">
-      <img src={fullPhoto} alt="Maseto, founder of Maseto Agency, with arms crossed" className="photo hero-photo absolute inset-y-0 right-0 -z-20 h-full object-cover" fetchPriority="high" />
-      <div className="hero-scrim pointer-events-none absolute inset-0 -z-10" />
+    <section id="top" className="hero-stage relative isolate">
+
       <div className="page-width hero-content flex h-full flex-col justify-center">
         <h1 className="hero-name display reveal text-6xl sm:text-7xl lg:text-8xl">MASETO AGENCY</h1>
         <p className="hero-statement reveal mt-6 max-w-xl text-4xl font-medium leading-[1.08] sm:text-5xl">
@@ -196,7 +194,7 @@ function About() {
     <section id="about" className="scroll-mt-16">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-28 sm:px-8 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-20">
         <div className="in-view">
-          <img src={tobyAboutPhoto} alt="Toby in a black shirt against a wood-panelled wall" loading="lazy" className="photo aspect-[4/5] w-full object-cover object-top" />
+          <img src={fullPhoto} alt="Toby, founder of Maseto Agency, with arms crossed" loading="lazy" className="photo aspect-[4/5] w-full object-cover object-top" />
         </div>
         <div className="in-view">
           <p className="label-mono text-muted-foreground">About</p>
