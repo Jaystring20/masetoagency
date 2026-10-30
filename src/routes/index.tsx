@@ -187,7 +187,7 @@ function Hero() {
 
       <div className="page-width hero-content flex h-full flex-col justify-center">
         <h1 className="hero-statement reveal max-w-4xl text-6xl font-extrabold leading-[0.98] tracking-tight sm:text-8xl">
-          Make them <span aria-hidden="true" className="mr-1 align-super text-[0.4em] font-bold">₦</span>pay attention.
+          Make them <span className="pay-p">p</span>ay attention.
         </h1>
         <p className="hero-description reveal mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">{HERO_LINE}</p>
         <div className="hero-actions reveal mt-8 flex flex-wrap items-center gap-6">
