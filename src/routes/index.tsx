@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, ArrowRight, Menu as MenuIcon, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
+import { workedWith } from "@/content/worked-with";
 const HERO_LINE = "End-to-end talent management and influencer-led campaigns that turn artists and brands into real demand. I run Maseto Agency and City Plug Management.";
 const ROLES = "Brand Strategist | Talent Manager | Creative Consultant";
 
@@ -44,16 +45,16 @@ const OG_IMAGE = "https://masetoagency.lovable.app/__l5e/assets-v1/2e9b6529-ffcd
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Maseto Agency | Where ideas and brands come to life" },
+      { title: "Maseto Agency | Make them pay attention" },
       {
         name: "description",
         content:
           "Maseto Agency, founded by Maseto in Lagos: rollouts, content, influencer campaigns, PR and real-world moves for artists and brands.",
       },
-      { property: "og:title", content: "Maseto Agency | Where ideas and brands come to life" },
+      { property: "og:title", content: "Maseto Agency | Make them pay attention" },
       {
         property: "og:description",
-        content: "Strategy, creative and content from one team, led by Maseto. Artists and businesses, Lagos.",
+        content: "End-to-end talent management and influencer-led campaigns that turn artists and brands into real demand. Lagos.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -80,17 +81,6 @@ const businesses = [
   ["Advertising", "Meta and TikTok ads with creatives that stop the scroll, plus clear reporting on what your money did."],
 ];
 
-const pillars = [
-  ["Creator access", "We work with some of Africa's biggest creators, and we know what makes audiences pay attention."],
-  ["Online and offline", "Feeds and timelines, plus clubs, campuses, radio and the rooms where Lagos culture actually happens."],
-  ["Done properly", "Clear agreements, clear credits and clear reporting. You always know what you're paying for."],
-];
-
-const steps = [
-  ["Strategy Session", "₦50,000 / 60-90 min", "We audit your brand, content and next moves, then send you a written action plan."],
-  ["Pick your package", "Release, Content, Marketing, Ads", "Choose the retainer that fixes what we found. Sign within 14 days and your session fee counts toward it."],
-  ["Full brand management", "Monthly / 3-month minimum", "Content, marketing, ads and PR together, run by one team that knows your brand inside out."],
-];
 
 function useReveal() {
   useEffect(() => {
@@ -113,9 +103,8 @@ function Index() {
         <Hero />
         <Ticker />
         <About />
+        <WorkedWith />
         <WhatIDo />
-        <Pillars />
-        <Steps />
         <Contact />
       </main>
       <footer className="border-t border-border">
@@ -257,45 +246,30 @@ function Offer({ id, label, title, body, items }: { id: string; label?: string; 
   );
 }
 
-function Pillars() {
+function WorkedWith() {
   return (
-    <section className="border-t border-border bg-card">
-      <div className="mx-auto max-w-7xl px-5 pb-10 pt-16 sm:px-8 sm:pb-12 sm:pt-20">
-        <h2 className="section-heading in-view max-w-3xl">
-          Strategy, creative and content <span className="text-primary">from one team.</span>
-        </h2>
-        <div className="mt-12 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
-          {pillars.map(([h, p]) => (
-            <div key={h} className="in-view">
-              <h3 className="font-semibold">{h}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p}</p>
-            </div>
+    <section id="worked-with" className="scroll-mt-16 border-t border-border">
+      <div className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-16">
+        <h2 className="section-heading in-view max-w-3xl">Brands, artists and creators I've worked with</h2>
+        <ul className="mt-10 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          {workedWith.map((entry) => (
+            <li key={entry.name} className="in-view bg-background">
+              {entry.image ? (
+                <img src={entry.image} alt={entry.name} loading="lazy" className="photo aspect-square w-full object-cover" />
+              ) : (
+                <div className="flex aspect-square items-center justify-center px-4 text-center">
+                  <span className="text-lg font-semibold leading-tight">{entry.name}</span>
+                </div>
+              )}
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
 }
 
-function Steps() {
-  return (
-    <section id="how" className="scroll-mt-16 border-t border-border">
-      <div className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-16">
-        <h2 className="section-heading in-view">Start small. Grow with us.</h2>
-        <div className="mt-10 grid gap-10 md:grid-cols-3">
-          {steps.map(([h, meta, p], i) => (
-            <div key={h} className="in-view border-t border-border pt-6">
-              <span className="font-mono text-sm text-primary">{i + 1}</span>
-              <h3 className="mt-6 text-lg font-semibold">{h}</h3>
-              <p className="mt-2 font-mono text-xs text-primary">{meta}</p>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{p}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+
 
 function Contact() {
   const [sent, setSent] = useState(false);
