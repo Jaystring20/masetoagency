@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site-header";
+import { shareImageMeta } from "@/lib/share-preview";
 import { buildTalentWhatsAppUrl, talentSchema, talentTypes } from "@/lib/talent-whatsapp";
 import { talentTracker } from "@/lib/talent-analytics";
 import { TalentAnalyticsConsent } from "@/components/talent-analytics-consent";
@@ -28,6 +29,7 @@ export const Route = createFileRoute("/artists")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: URL_SELF },
       { name: "twitter:card", content: "summary_large_image" },
+      ...shareImageMeta,
     ],
     links: [{ rel: "canonical", href: URL_SELF }],
   }),
