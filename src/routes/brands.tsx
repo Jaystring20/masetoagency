@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, ArrowLeft } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { brandsCopy as c } from "@/content/brands";
 import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
@@ -58,14 +59,7 @@ function BrandForm() {
 function BrandsPage() {
   return (
     <div className="min-h-screen">
-      <header className="border-b border-border">
-        <div className="page-width flex h-16 items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-3" aria-label="Maseto Agency home">
-            <span className="text-2xl font-bold tracking-tight">Maseto.</span>
-          </Link>
-          <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" /> Back</Link>
-        </div>
-      </header>
+      <SiteHeader bookHref="#enquire" bookLabel="Enquire" />
       <main>
         <section className="page-width py-16 md:py-24">
           <p className="label-mono text-muted-foreground">{c.eyebrow}</p>
