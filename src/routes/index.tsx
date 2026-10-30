@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowUpRight, ArrowRight, Menu as MenuIcon, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
 import mark from "@/assets/maseto-logo.svg";
 import fullPhoto from "@/assets/maseto-full.jpg";
 
@@ -82,6 +83,7 @@ function Index() {
         <Offer id="artists" label="For artists" title="Release music that actually moves." body="A good song dropped into silence goes nowhere. We plan the rollout online and offline, so your release becomes a moment." items={artists} />
         <div className="page-width -mt-10 pb-16"><Link to="/artists" className="text-sm underline underline-offset-8">Artist Rollouts: see the full offer →</Link></div>
         <Offer id="businesses" label="For businesses" title="Be seen, trusted and chosen." body="Brand management, content, marketing and ads, built around your goals, by one team that sees the whole picture." items={businesses} />
+        <div className="page-width -mt-10 pb-16"><Link to="/brands" className="text-sm underline underline-offset-8">Brand Services: see the full offer →</Link></div>
         <Pillars />
         <Steps />
         <Contact />
@@ -89,7 +91,7 @@ function Index() {
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-10 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <span className="display text-lg text-foreground">Maseto Agency</span>
-          <span>Artist management t</span>
+          <a className="hover:text-foreground" href="/links">All links</a>
           <a className="hover:text-foreground" href="https://instagram.com/mrmaseto" target="_blank" rel="noreferrer">Instagram @mrmaseto</a>
         </div>
       </footer>
@@ -99,7 +101,9 @@ function Index() {
 
 const navLinks: [string, string][] = [
   ["About", "#about"],
-  ["Services", "#artists"],
+  ["Artists", "/artists"],
+  ["Brands", "/brands"],
+  ["Links", "/links"],
   ["How it works", "#how"],
 ];
 
@@ -267,7 +271,7 @@ function Steps() {
 
 function Contact() {
   const [sent, setSent] = useState(false);
-  const onSubmit = (e: FormEvent) => { e.preventDefault(); setSent(true); };
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); const d = new FormData(e.currentTarget); window.open(buildWhatsAppUrl("Hi Maseto, I'd like to book a Strategy Session.", [["Name", d.get("name")], ["I am", d.get("type")], ["What I need", d.get("need")]]), "_blank", "noopener"); setSent(true); };
   const field = "w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring";
   return (
     <section id="contact" className="scroll-mt-16 border-t border-border">
@@ -293,19 +297,17 @@ function Contact() {
           <form onSubmit={onSubmit} className="in-view space-y-6 md:self-start">
             <div className="grid gap-2">
               <label htmlFor="name" className="text-xs font-semibold">Your name or brand</label>
-              <input id="name" required className={field} placeholder="Artist or business name" />
+              <input id="name" name="name" maxLength={100} required className={field} placeholder="Artist or business name" />
             </div>
             <div className="grid gap-2">
               <label htmlFor="type" className="text-xs font-semibold">I am</label>
-              <select id="type" className={field}><option>An artist</option><option>A business</option></select>
+              <select id="type" name="type" className={field}><option>An artist</option><option>A business</option></select>
             </div>
             <div className="grid gap-2">
-              <label htmlFor="wa" className="text-xs font-semibold">WhatsApp number</label>
-              <input id="wa" type="tel" required className={field} placeholder="+234" />
             </div>
             <div className="grid gap-2">
               <label htmlFor="need" className="text-xs font-semibold">What do you need help with?</label>
-              <textarea id="need" rows={4} className={field} placeholder="A release next month, more customers, an influencer campaign..." />
+              <textarea id="need" name="need" maxLength={1000} rows={4} className={field} placeholder="A release next month, more customers, an influencer campaign..." />
             </div>
             <Button type="submit" className="h-12 w-full rounded-none shadow-none">
               Book a Strategy Session <ArrowUpRight />
