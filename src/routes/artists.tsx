@@ -273,7 +273,7 @@ function TalentPage() {
 function Block({ label, title, children }: { label: string; title: string; children: React.ReactNode }) {
   return (
     <section className="border-t border-border">
-      <div className="page-width py-20 md:py-24">
+      <div className="page-width py-16 md:py-20">
         <div className="in-view max-w-3xl">
           <p className="label-mono text-primary">{label}</p>
           <h2 className="section-heading mt-4">{title}</h2>
