@@ -123,7 +123,7 @@ function TalentPage() {
       <TalentAnalyticsConsent />
 
       <main>
-        <section id="top" className="page-width grid gap-10 py-12 md:grid-cols-[1.2fr_0.8fr] md:items-center md:py-24">
+        <section id="top" className="page-width grid gap-10 py-12 md:grid-cols-[1.2fr_0.8fr] md:items-center md:py-20">
           <div>
             <p className="label-mono text-primary">{forWho.join(" · ")}</p>
             <h1 className="display mt-5 text-5xl leading-[0.95] sm:text-7xl">You're putting in the work. <span className="text-primary">Why isn't it paying yet?</span></h1>
