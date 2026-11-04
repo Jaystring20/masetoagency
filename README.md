@@ -4,7 +4,7 @@ Portfolio and booking site for Maseto Agency: the homepage, `/artists`, `/brands
 
 Built with TanStack Start (React 19, Vite, Tailwind CSS 4, shadcn/ui). Developed directly in this repository; there is no hosted editor.
 
-- **Live site:** https://masetoagency.lovable.app (the public address is set in `src/lib/site.ts`)
+- **Live site:** https://masetoagency.vercel.app (deployed on Vercel; the public address is set in `src/lib/site.ts`)
 
 ## Local development
 
@@ -39,7 +39,7 @@ Copy the values you need into `.env` (already present for the PostHog project). 
 
 ## Deployment
 
-The default build target is Cloudflare Workers (`cloudflare-module` preset). To deploy elsewhere, set `NITRO_PRESET` at build time, for example `vercel`, `netlify` or `node-server`, then deploy the output per that host's documentation.
+Hosted on Vercel: every commit to GitHub triggers a build and deploy. Nitro detects the Vercel build environment automatically. Outside Vercel, the default build target is Cloudflare Workers; set `NITRO_PRESET` to choose another target (for example `netlify` or `node-server`).
 
 When the custom domain changes, update `SITE_URL` in `src/lib/site.ts`. Canonical links, Open Graph tags and share images all use it.
 
