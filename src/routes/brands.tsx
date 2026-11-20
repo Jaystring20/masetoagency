@@ -7,6 +7,7 @@ import { SITE_URL } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { brandsCopy as c } from "@/content/brands";
 import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
+import tobyPhoto from "@/assets/toby-about.jpg";
 
 const URL_SELF = `${SITE_URL}/brands`;
 
@@ -42,17 +43,28 @@ function Cta() {
 
 function BrandForm() {
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const field =
     "w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring";
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
+    const name = String(d.get("name") ?? "").trim();
+    const business = String(d.get("business") ?? "").trim();
+    const goal = String(d.get("need") ?? "").trim();
+    if (!name || !business || !goal) {
+      setError("Please fill in your name, your brand and what you want to happen.");
+      return;
+    }
+    setError(null);
     window.open(
       buildWhatsAppUrl(c.whatsappIntro, [
-        ["Name", d.get("name")],
-        ["Business", d.get("business")],
+        ["Name", name],
+        ["Business", business],
         ["Links", d.get("links")],
-        ["What we need", d.get("need")],
+        ["Campaign date", d.get("date")],
+        ["Budget", d.get("budget")],
+        ["What we need", goal],
       ]),
       "_blank",
       "noopener",
@@ -62,22 +74,22 @@ function BrandForm() {
   if (sent)
     return (
       <p className="text-sm text-muted-foreground">
-        WhatsApp opened with your details. Press send and we'll reply within 24 hours.
+        Your message is ready in WhatsApp. Press send and we'll reply within 24 hours.
       </p>
     );
   return (
-    <form onSubmit={onSubmit} className="max-w-xl space-y-6">
+    <form onSubmit={onSubmit} className="max-w-xl space-y-6" noValidate>
       <div className="grid gap-2">
         <label htmlFor="b-name" className="text-xs font-semibold">
           Your name
         </label>
-        <input id="b-name" name="name" required maxLength={100} className={field} />
+        <input id="b-name" name="name" maxLength={100} className={field} />
       </div>
       <div className="grid gap-2">
         <label htmlFor="b-business" className="text-xs font-semibold">
           Business or brand
         </label>
-        <input id="b-business" name="business" required maxLength={100} className={field} />
+        <input id="b-business" name="business" maxLength={100} className={field} />
       </div>
       <div className="grid gap-2">
         <label htmlFor="b-links" className="text-xs font-semibold">
@@ -86,19 +98,47 @@ function BrandForm() {
         <input id="b-links" name="links" maxLength={300} className={field} />
       </div>
       <div className="grid gap-2">
+        <label htmlFor="b-date" className="text-xs font-semibold">
+          When is the campaign?
+        </label>
+        <input
+          id="b-date"
+          name="date"
+          maxLength={100}
+          className={field}
+          placeholder="For example, December 2026"
+        />
+      </div>
+      <div className="grid gap-2">
+        <label htmlFor="b-budget" className="text-xs font-semibold">
+          Your budget
+        </label>
+        <input
+          id="b-budget"
+          name="budget"
+          maxLength={100}
+          className={field}
+          placeholder="A range is fine"
+        />
+      </div>
+      <div className="grid gap-2">
         <label htmlFor="b-need" className="text-xs font-semibold">
-          What do you need help with?
+          What do you want to happen?
         </label>
         <textarea
           id="b-need"
           name="need"
-          required
           rows={4}
           maxLength={1000}
           className={field}
-          placeholder="A launch, influencer campaign, branding..."
+          placeholder="A launch, more sales, more people knowing your name..."
         />
       </div>
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
       <Button type="submit" className="h-12 w-full rounded-none shadow-none">
         Continue on WhatsApp <ArrowUpRight />
       </Button>
@@ -123,16 +163,61 @@ function BrandsPage() {
             <Cta />
           </div>
         </section>
+
         <section className="border-t border-border">
-          <div className="page-width grid gap-x-16 gap-y-10 py-16 sm:grid-cols-2">
-            {c.services.map(([h, p]) => (
-              <div key={h} className="border-t border-border pt-6">
-                <h2 className="text-xl font-medium">{h}</h2>
-                <p className="mt-3 max-w-[48ch] leading-relaxed text-muted-foreground">{p}</p>
-              </div>
-            ))}
+          <div className="page-width grid gap-12 py-16 md:grid-cols-[1fr_1.2fr] md:gap-20">
+            <div>
+              <p className="text-lg leading-relaxed">{c.problemsIntro}</p>
+            </div>
+            <ul className="space-y-5">
+              {c.problems.map((p) => (
+                <li key={p} className="border-t border-border pt-5 text-lg">
+                  {p}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
+
+        <section className="border-t border-border">
+          <div className="page-width py-16">
+            <p className="label-mono text-muted-foreground">{c.servicesTitle}</p>
+            <div className="mt-10 grid gap-x-16 gap-y-10 sm:grid-cols-2">
+              {c.services.map(([h, p]) => (
+                <div key={h} className="border-t border-border pt-6">
+                  <h2 className="text-xl font-medium">{h}</h2>
+                  <p className="mt-3 max-w-[48ch] leading-relaxed text-muted-foreground">{p}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-border">
+          <div className="page-width grid items-center gap-12 py-16 md:grid-cols-2 md:gap-20">
+            <img
+              src={tobyPhoto}
+              alt="Toby, founder of Maseto Agency"
+              loading="lazy"
+              className="aspect-[4/5] w-full object-cover"
+            />
+            <div>
+              <h2 className="section-heading">{c.toby.heading}</h2>
+              <p className="mt-6 max-w-[52ch] leading-relaxed text-muted-foreground">
+                {c.toby.body}
+              </p>
+              <a
+                href={c.toby.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-8 inline-flex items-center gap-2 font-medium"
+              >
+                {c.toby.follow} <ArrowUpRight className="size-4" />
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section className="border-t border-border">
           <div className="page-width py-16">
             <h2 className="section-heading">{c.stepsTitle}</h2>
@@ -147,6 +232,16 @@ function BrandsPage() {
             </ol>
           </div>
         </section>
+
+        <section className="border-t border-border">
+          <div className="page-width py-16">
+            <p className="display max-w-3xl text-4xl leading-[1.05] sm:text-5xl">
+              {c.result.title}
+            </p>
+            <p className="mt-4 max-w-[52ch] text-lg text-muted-foreground">{c.result.body}</p>
+          </div>
+        </section>
+
         <section id="enquire" className="scroll-mt-4 border-t border-border">
           <div className="page-width py-16">
             <h2 className="section-heading">{c.closing}</h2>
