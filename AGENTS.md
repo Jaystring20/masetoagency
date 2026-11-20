@@ -1,4 +1,5 @@
 ## Frontend conventions
+
 - Keep the portfolio sections in the index route and use shared semantic CSS tokens and the existing Button component for controls; this preserves consistent theming and interaction behavior.
 - Use unframed founder photography, open service layouts and CSS-only restrained transitions; this keeps the portfolio lightweight and avoids decorative UI taking precedence over the agency.
 - Keep talent case studies in a typed content module with independent story, outcome, photo and quote publication checks; this prevents unapproved media or unverified real results from rendering.

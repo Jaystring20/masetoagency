@@ -1,4 +1,8 @@
-export const talentEvents = ["talent_page_view", "talent_booking_submitted", "talent_whatsapp_continue"] as const;
+export const talentEvents = [
+  "talent_page_view",
+  "talent_booking_submitted",
+  "talent_whatsapp_continue",
+] as const;
 export type TalentEvent = (typeof talentEvents)[number];
 
 export const talentSources = ["instagram", "tiktok", "x", "whatsapp", "other", "direct"] as const;
@@ -20,34 +24,64 @@ export function createTalentTracker(send: (payload: object) => void, identity: (
   let source: TalentSource = "direct";
   const sent = new Set<TalentEvent>();
   return {
-    setSource(raw: string | null | undefined) { source = normalizeSource(raw); },
+    setSource(raw: string | null | undefined) {
+      source = normalizeSource(raw);
+    },
     setConsent(allowed: boolean) {
       consent = allowed;
-      if (!allowed) { anonymousId = undefined; sent.clear(); }
+      if (!allowed) {
+        anonymousId = undefined;
+        sent.clear();
+      }
     },
     track(event: TalentEvent) {
       if (!consent || !talentEvents.includes(event) || sent.has(event)) return;
       try {
         anonymousId ??= identity();
         sent.add(event);
-        send({ event, properties: { distinct_id: anonymousId, page: "/artists", source, $ip: null, $geoip_disable: true, $process_person_profile: false } });
-      } catch { /* Analytics must never interrupt planning or booking. */ }
+        send({
+          event,
+          properties: {
+            distinct_id: anonymousId,
+            page: "/artists",
+            source,
+            $ip: null,
+            $geoip_disable: true,
+            $process_person_profile: false,
+          },
+        });
+      } catch {
+        /* Analytics must never interrupt planning or booking. */
+      }
     },
   };
 }
 
-export function privacySignalBlocksTracking(signal: { doNotTrack?: string | null; globalPrivacyControl?: boolean }) {
-  return signal.doNotTrack === "1" || signal.doNotTrack === "yes" || signal.globalPrivacyControl === true;
+export function privacySignalBlocksTracking(signal: {
+  doNotTrack?: string | null;
+  globalPrivacyControl?: boolean;
+}) {
+  return (
+    signal.doNotTrack === "1" || signal.doNotTrack === "yes" || signal.globalPrivacyControl === true
+  );
 }
 
-export const talentTracker = createTalentTracker((payload) => {
-  const token = import.meta.env['VITE_POSTHOG_API_KEY'];
-  if (!token) return;
-  const region = import.meta.env['VITE_POSTHOG_REGION'] || "eu";
-  const host = region === "us" ? "https://us.i.posthog.com" : "https://eu.i.posthog.com";
-  void fetch(`${host}/capture/`, {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ api_key: token, ...payload }),
-    credentials: "omit", referrerPolicy: "no-referrer", keepalive: true,
-  }).catch(() => { /* Blockers and network errors do not affect the form. */ });
-}, () => crypto.randomUUID());
+export const talentTracker = createTalentTracker(
+  (payload) => {
+    const token = import.meta.env["VITE_POSTHOG_API_KEY"];
+    if (!token) return;
+    const region = import.meta.env["VITE_POSTHOG_REGION"] || "eu";
+    const host = region === "us" ? "https://us.i.posthog.com" : "https://eu.i.posthog.com";
+    void fetch(`${host}/capture/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ api_key: token, ...payload }),
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      keepalive: true,
+    }).catch(() => {
+      /* Blockers and network errors do not affect the form. */
+    });
+  },
+  () => crypto.randomUUID(),
+);

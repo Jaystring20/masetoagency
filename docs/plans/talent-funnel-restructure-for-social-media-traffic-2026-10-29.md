@@ -3,6 +3,7 @@
 Visitors arrive cold from an Instagram/TikTok/X post, on a phone, with a few seconds of attention. The page has to hook them on the first screen, make them feel seen, earn belief, then make booking feel small and safe. Same dark minimal look; no new decoration.
 
 ## What's wrong today
+
 - Opening line ("Your talent is ready. Is your team?") is clever but abstract; it doesn't name a moment the talent has lived.
 - The ₦50,000 price shows in the first button, before any value is built. Cold visitors bounce on price first.
 - "Who it's for" comes after the promise; social visitors need to know "is this for me?" immediately.
@@ -27,6 +28,7 @@ Visitors arrive cold from an Instagram/TikTok/X post, on a phone, with a few sec
 ```
 
 ## Copy direction (drafts, for you to approve)
+
 - Hook headline: "You're putting in the work. Why isn't it paying yet?" Sub: "For musicians, comedians, creators, actors and models in Nigeria who are tired of guessing. One session with Maseto, one written plan for your next 90 days."
 - Tag line above headline naming the audience so they self-identify in one glance.
 - Button: "Get my plan" (price revealed in the Offer section, not the first button).
@@ -37,6 +39,7 @@ Visitors arrive cold from an Instagram/TikTok/X post, on a phone, with a few sec
 - Tone: plain, Nigerian-English friendly, confident, no hype words ("unlock", "elevate", "game-changer").
 
 ## Conversion details
+
 - Sticky bottom "Get my plan" bar on phones, appears after the opening, hides when the form is on screen.
 - Small reassurance under every button: "Replies on WhatsApp within 24 hours · Online or in Lagos".
 - Optional honest scarcity only if true (e.g. "X sessions a week") — you'll confirm the number or we leave it out.
@@ -44,11 +47,13 @@ Visitors arrive cold from an Instagram/TikTok/X post, on a phone, with a few sec
 - Share preview (title, description, image) rewritten to match the new hook.
 
 ## What I need from you
+
 - Your short bio / why you started (for the Guide section).
 - Confirm reply time (24 hours?) and online sessions.
 - Real weekly session limit, or none.
 
 ## Technical notes
+
 - Changes stay in `src/routes/talent.tsx` copy/sections; planner logic, WhatsApp builder, case-study module and analytics allowlist reused. Add a `source` property (fixed allowlist: instagram, tiktok, x, whatsapp, other) to analytics and its test.
 - Sticky bar via IntersectionObserver on hero and #apply; CSS-only transition.
 - Update head() title/description/og to the new hook.

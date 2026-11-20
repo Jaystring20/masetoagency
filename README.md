@@ -17,14 +17,14 @@ bun run dev        # http://localhost:3000
 
 ## Scripts
 
-| Command | What it does |
-| --- | --- |
-| `bun run dev` | Start the dev server with hot reload |
-| `bun run build` | Production build (Nitro output in `.output/`) |
-| `bun run preview` | Serve the production build locally |
-| `bun run test` | Run the unit tests (Vitest) |
-| `bun run lint` | ESLint, including Prettier formatting rules |
-| `bun run format` | Auto-format the codebase with Prettier |
+| Command           | What it does                                  |
+| ----------------- | --------------------------------------------- |
+| `bun run dev`     | Start the dev server with hot reload          |
+| `bun run build`   | Production build (Nitro output in `.output/`) |
+| `bun run preview` | Serve the production build locally            |
+| `bun run test`    | Run the unit tests (Vitest)                   |
+| `bun run lint`    | ESLint, including Prettier formatting rules   |
+| `bun run format`  | Auto-format the codebase with Prettier        |
 
 Type-check with `npx tsc --noEmit`.
 
@@ -32,10 +32,10 @@ Type-check with `npx tsc --noEmit`.
 
 Copy the values you need into `.env` (already present for the PostHog project). Only `VITE_`-prefixed variables reach the browser.
 
-| Variable | Purpose |
-| --- | --- |
+| Variable               | Purpose                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------- |
 | `VITE_POSTHOG_API_KEY` | Public PostHog project key for consent-gated booking analytics. Leave empty to disable analytics. |
-| `VITE_POSTHOG_REGION` | `eu` (default) or `us` |
+| `VITE_POSTHOG_REGION`  | `eu` (default) or `us`                                                                            |
 
 ## Deployment
 
