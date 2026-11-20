@@ -257,7 +257,7 @@ function BrandsPage() {
           <Link to="/" className="hover:text-foreground">
             Back to Maseto Agency
           </Link>
-          <Link to="/links" className="hover:text-foreground">
+          <Link to="/masetoagency" className="hover:text-foreground">
             All links
           </Link>
         </div>

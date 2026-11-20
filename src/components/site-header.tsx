@@ -9,21 +9,18 @@ const navLinks: [string, "/portfolio" | "/artists" | "/brands"][] = [
   ["Brands", "/brands"],
 ];
 
-/** Shared top bar: Maseto. wordmark, Portfolio | Artists | Brands nav (current page highlighted; Artists on home), and a booking button. */
+/** Shared top bar: Maseto. wordmark, Portfolio | Artists | Brands nav (current section highlighted; none on home), and a booking button. */
 export function SiteHeader({
   bookHref,
-  bookLabel = "Book a session",
+  bookLabel = "Book a free call",
 }: {
   bookHref: string;
   bookLabel?: string;
 }) {
   const [open, setOpen] = useState(false);
   const path = useLocation({ select: (l) => l.pathname });
-  const active = path.startsWith("/brands")
-    ? "/brands"
-    : path.startsWith("/portfolio")
-      ? "/portfolio"
-      : "/artists";
+  // Highlight only the section you're in; the homepage highlights nothing.
+  const active = navLinks.find(([, href]) => path.startsWith(href))?.[1];
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-background">
       <div className="page-width agency-header grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:h-[72px] sm:justify-between sm:gap-4">

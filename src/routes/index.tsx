@@ -86,7 +86,7 @@ function Index() {
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-10 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <span className="display text-lg text-foreground">Maseto Agency</span>
-          <Link className="hover:text-foreground" to="/links">
+          <Link className="hover:text-foreground" to="/masetoagency">
             All links
           </Link>
           <span className="flex gap-5">
