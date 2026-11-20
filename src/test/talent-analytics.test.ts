@@ -4,17 +4,17 @@ import { createTalentTracker, normalizeSource, privacySignalBlocksTracking } fro
 describe("private talent counts", () => {
   it("sends nothing before consent or after withdrawal", () => {
     const send = vi.fn(); const tracker = createTalentTracker(send, () => "anonymous");
-    tracker.track("talent_planning_started"); expect(send).not.toHaveBeenCalled();
+    tracker.track("talent_whatsapp_continue"); expect(send).not.toHaveBeenCalled();
     tracker.setConsent(true); tracker.track("talent_page_view"); expect(send).toHaveBeenCalledTimes(1);
     tracker.setConsent(false); tracker.track("talent_booking_submitted"); expect(send).toHaveBeenCalledTimes(1);
   });
   it("counts each funnel step once and transmits only allowlisted anonymous fields", () => {
     const send = vi.fn(); const tracker = createTalentTracker(send, () => "anonymous"); tracker.setConsent(true);
-    for (const event of ["talent_planning_started", "talent_booking_submitted", "talent_whatsapp_continue"] as const) {
+    for (const event of ["talent_page_view", "talent_booking_submitted", "talent_whatsapp_continue"] as const) {
       tracker.track(event); tracker.track(event);
     }
     expect(send.mock.calls.map(([payload]) => payload)).toEqual([
-      "talent_planning_started", "talent_booking_submitted", "talent_whatsapp_continue",
+      "talent_page_view", "talent_booking_submitted", "talent_whatsapp_continue",
     ].map(event => ({ event, properties: { distinct_id: "anonymous", page: "/artists", source: "direct", $ip: null, $geoip_disable: true, $process_person_profile: false } })));
   });
   it("respects Do Not Track and Global Privacy Control", () => {

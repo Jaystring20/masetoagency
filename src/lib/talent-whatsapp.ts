@@ -21,7 +21,7 @@ export const talentSchema = z.object({
 
 export type TalentEnquiry = z.infer<typeof talentSchema>;
 
-export function buildTalentWhatsAppUrl(data: z.input<typeof talentSchema>, focusText?: string) {
+export function buildTalentWhatsAppUrl(data: z.input<typeof talentSchema>) {
   const lines = [
     "Hi Maseto, I'd like to book a free call.",
     `Name: ${data.name}`,
@@ -30,7 +30,6 @@ export function buildTalentWhatsAppUrl(data: z.input<typeof talentSchema>, focus
     data.release ? `Release: ${data.release}` : null,
     data.budget ? `Budget: ${data.budget}` : null,
     `What I need: ${data.need}`,
-    focusText ? `\nSession focus\n${focusText}` : null,
   ].filter(Boolean);
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
 }

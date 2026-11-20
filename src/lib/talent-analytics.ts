@@ -1,4 +1,4 @@
-export const talentEvents = ["talent_page_view", "talent_planning_started", "talent_booking_submitted", "talent_whatsapp_continue"] as const;
+export const talentEvents = ["talent_page_view", "talent_booking_submitted", "talent_whatsapp_continue"] as const;
 export type TalentEvent = (typeof talentEvents)[number];
 
 export const talentSources = ["instagram", "tiktok", "x", "whatsapp", "other", "direct"] as const;
