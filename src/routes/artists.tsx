@@ -9,18 +9,69 @@ import { buildTalentWhatsAppUrl, talentSchema, talentTypes } from "@/lib/talent-
 import { talentTracker } from "@/lib/talent-analytics";
 import { TalentAnalyticsConsent } from "@/components/talent-analytics-consent";
 
-type TalentType = (typeof talentTypes)[number];
-
 // Edit the Artists page wording here.
-const HEADLINE = "Your song deserves a real rollout.";
-const INTRO =
-  "Rollout plans, creative direction, content, PR, branding and influencer campaigns, online and offline, built around your release.";
-const PRICE = "₦30,000";
+const HEADLINE = "Got a good song nobody's hearing?";
+const INTRO = "In 30 days, we put it in front of the right fans, creators and press.";
+const REASSURE = "We reply on WhatsApp within 24 hours.";
+// The plan session price, credited against a package. Offer prices stay hidden until confirmed.
+const SESSION_PRICE = "₦30,000";
+const CTA = "Book a free call";
 const URL_SELF = `${SITE_URL}/artists`;
 const TITLE = `${HEADLINE} | Maseto Agency`;
 const DESC =
-  "Artist rollouts by Maseto: release planning, influencer campaigns and management for artists in Nigeria. Book a Strategy Session on WhatsApp.";
-const REASSURE = "Replies on WhatsApp within 24 hours · Online or in Lagos";
+  "The 30-Day Rollout and Artist Brand Management by Maseto Agency: your song in front of the right fans, creators and press. Book a free call on WhatsApp.";
+
+const EMPATHY = "We know how it hurts to put everything into a song and hear silence.";
+const problems = [
+  "You drop on Friday. By Monday, it's gone.",
+  "You paid an influencer. Nothing changed.",
+  "Blogs posted you. Nobody talked about it.",
+];
+
+const steps: { title: string; body: string; note?: string }[] = [
+  {
+    title: "Book a free call",
+    body: "20 minutes. Send your song and release date, and we'll tell you honestly what it needs.",
+  },
+  {
+    title: "Get your plan",
+    body: "A 60–90 minute session, online or in Lagos. You leave with a written 30-day plan you keep.",
+    note: `${SESSION_PRICE}, taken off any package you sign within 14 days.`,
+  },
+  { title: "We roll it out", body: "Run the plan yourself, or let us run it with you." },
+];
+
+const offers = [
+  {
+    label: "Start here",
+    title: "30-Day Rollout",
+    body: "Thirty days around your release. We handle the content, creators, ads and press, plus clubs, campuses and radio.",
+    gets: [
+      "A clear plan, so you stop guessing",
+      "Your song in front of creators your fans already watch",
+      "Your story on blogs, radio and TV",
+      "Every naira of your budget doing a job",
+      "Time to focus on the music",
+    ],
+    closing: "Your next release won't drop into silence.",
+  },
+  {
+    label: "Monthly",
+    title: "Artist Brand Management",
+    body: "We keep people talking about you between releases.",
+    gets: [
+      "One look, one voice, one story everywhere",
+      "Every release grows your name",
+      "You're ready when brands, shows and press call",
+      "A monthly plan and check-in",
+    ],
+    closing: "Every release starts where the last one ended.",
+  },
+];
+
+const PROMISE =
+  "We don't promise streams or chart positions. We promise the plan, the people and the work, on time.";
+const RESULT = "Become the artist people are talking about.";
 
 export const Route = createFileRoute("/artists")({
   head: () => ({
@@ -39,20 +90,15 @@ export const Route = createFileRoute("/artists")({
   component: TalentPage,
 });
 
-const steps = [
-  [
-    "Book the session",
-    "60–90 minutes with Maseto, online or in Lagos. We go through your work, pages and current moves.",
-  ],
-  [
-    "Get your written plan",
-    "What to release, post and push for the next 90 days, and why. Yours to keep.",
-  ],
-  [
-    "Run it, or run it with us",
-    "Do it yourself, or pick a package and we handle bookings, brand deals, content and the right rooms.",
-  ],
-];
+function Cta() {
+  return (
+    <Button asChild size="lg" className="h-12 rounded-none px-6 shadow-none">
+      <a href="#apply">
+        {CTA} <ArrowUpRight />
+      </a>
+    </Button>
+  );
+}
 
 function TalentPage() {
   useEffect(() => {
@@ -60,39 +106,78 @@ function TalentPage() {
   }, []);
   return (
     <div className="min-h-screen">
-      <SiteHeader bookHref="#apply" bookLabel="Book my session" />
+      <SiteHeader bookHref="#apply" bookLabel={CTA} />
       <TalentAnalyticsConsent />
       <main>
-        <section id="top" className="page-width py-16 text-center md:py-24">
-          <h1 className="display mx-auto max-w-4xl text-5xl leading-[0.95] sm:text-7xl">
-            {HEADLINE}
-          </h1>
-          <p className="mx-auto mt-8 max-w-[46ch] text-lg leading-relaxed text-muted-foreground">
-            {INTRO}
-          </p>
-          <div className="mt-10 flex flex-col items-center">
-            <Button asChild size="lg" className="h-12 rounded-none px-6 shadow-none">
-              <a href="#apply">
-                Book my session <ArrowUpRight />
-              </a>
-            </Button>
+        <section id="top" className="page-width py-16 md:py-24">
+          <p className="label-mono text-muted-foreground">For artists</p>
+          <h1 className="display mt-5 max-w-4xl text-5xl leading-[0.95] sm:text-7xl">{HEADLINE}</h1>
+          <p className="mt-8 max-w-[46ch] text-lg leading-relaxed text-muted-foreground">{INTRO}</p>
+          <div className="mt-10">
+            <Cta />
             <p className="mt-3 text-xs text-muted-foreground">{REASSURE}</p>
           </div>
         </section>
 
         <section className="border-t border-border">
+          <div className="page-width grid gap-12 py-16 md:grid-cols-[1fr_1.2fr] md:gap-20">
+            <p className="text-lg leading-relaxed">{EMPATHY}</p>
+            <ul className="space-y-5">
+              {problems.map((p) => (
+                <li key={p} className="border-t border-border pt-5 text-lg">
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="border-t border-border">
           <div className="page-width py-16 md:py-20">
-            <p className="label-mono text-muted-foreground">How it works</p>
-            <h2 className="section-heading mt-4">Three steps. No guessing.</h2>
+            <h2 className="section-heading">Three steps.</h2>
             <ol className="mt-12 grid gap-10 sm:grid-cols-3">
-              {steps.map(([h, p], i) => (
-                <li key={h} className="border-t border-border pt-6">
+              {steps.map((s, i) => (
+                <li key={s.title} className="border-t border-border pt-6">
                   <p className="display text-4xl">0{i + 1}</p>
-                  <h3 className="mt-3 text-lg font-medium">{h}</h3>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">{p}</p>
+                  <h3 className="mt-3 text-lg font-medium">{s.title}</h3>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">{s.body}</p>
+                  {s.note && (
+                    <p className="mt-3 font-mono text-xs text-muted-foreground">{s.note}</p>
+                  )}
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section className="border-t border-border">
+          <div className="page-width grid gap-16 py-16 md:grid-cols-2 md:py-20">
+            {offers.map((o) => (
+              <article key={o.title} className="border-t border-border pt-6">
+                <p className="label-mono text-muted-foreground">{o.label}</p>
+                <h2 className="section-heading mt-4">{o.title}</h2>
+                <p className="mt-6 max-w-[48ch] leading-relaxed text-muted-foreground">{o.body}</p>
+                <p className="label-mono mt-8 text-muted-foreground">What you get</p>
+                <ul className="mt-4 divide-y divide-border border-y border-border">
+                  {o.gets.map((g) => (
+                    <li key={g} className="py-3">
+                      {g}
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-6 font-medium">{o.closing}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="border-t border-border">
+          <div className="page-width py-16">
+            <p className="max-w-[60ch] text-lg leading-relaxed text-muted-foreground">{PROMISE}</p>
+            <p className="display mt-10 max-w-3xl text-4xl leading-[1.05] sm:text-5xl">{RESULT}</p>
+            <div className="mt-8">
+              <Cta />
+            </div>
           </div>
         </section>
 
@@ -114,98 +199,113 @@ function TalentPage() {
 }
 
 function ApplyForm() {
-  const [type, setType] = useState<TalentType>(talentTypes[0]);
   const [error, setError] = useState<string | null>(null);
+  const [sentUrl, setSentUrl] = useState<string | null>(null);
   const field =
     "w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring";
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const parsed = talentSchema.safeParse(Object.fromEntries(f));
-    if (!parsed.success)
-      return setError(parsed.error.issues[0]?.message ?? "Please check the form");
+    const parsed = talentSchema.safeParse(Object.fromEntries(new FormData(e.currentTarget)));
+    if (!parsed.success) {
+      setError("Please fill in your name, what you do and what you need help with.");
+      return;
+    }
     setError(null);
     talentTracker.track("talent_booking_submitted");
     talentTracker.track("talent_whatsapp_continue");
-    window.open(buildTalentWhatsAppUrl(parsed.data, undefined), "_blank", "noopener");
+    const url = buildTalentWhatsAppUrl(parsed.data);
+    setSentUrl(url);
+    window.open(url, "_blank", "noopener");
   };
   return (
     <section id="apply" className="scroll-mt-4 border-t border-border">
       <div className="page-width grid gap-14 py-16 md:grid-cols-2 md:py-20">
         <div>
-          <p className="label-mono text-muted-foreground">Book my session</p>
-          <h2 className="section-heading mt-4">The Strategy Session</h2>
-          <p className="display mt-8 text-6xl">{PRICE}</p>
-          <p className="mt-2 font-mono text-xs text-muted-foreground">
-            60–90 minutes · online or in Lagos
-          </p>
+          <h2 className="section-heading">{CTA}.</h2>
           <p className="mt-6 max-w-sm leading-relaxed text-muted-foreground">
-            You leave with a written 90-day plan. If you sign a package within 14 days, the {PRICE}{" "}
-            comes off it.
+            Fill this in and WhatsApp opens with your details ready to send.
           </p>
-          <p className="mt-4 max-w-sm leading-relaxed text-muted-foreground">
-            Fill this in and WhatsApp opens with your details ready to send. We reply within 24
-            hours to set a time.
-          </p>
+          <p className="mt-4 text-xs text-muted-foreground">{REASSURE}</p>
         </div>
-        <form onSubmit={onSubmit} className="space-y-6" noValidate>
-          <div className="grid gap-2">
-            <label htmlFor="t-name" className="text-xs font-semibold">
-              Name or stage name
-            </label>
-            <input id="t-name" name="name" maxLength={100} required className={field} />
-          </div>
-          <div className="grid gap-2">
-            <label htmlFor="t-type" className="text-xs font-semibold">
-              I am a
-            </label>
-            <select
-              id="t-type"
-              name="type"
-              value={type}
-              onChange={(e) => setType(e.target.value as TalentType)}
-              className={field}
+        {sentUrl ? (
+          <div className="border border-border p-8 md:self-start">
+            <p className="display text-3xl">Your message is ready.</p>
+            <a
+              href={sentUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 font-medium"
             >
-              {talentTypes.map((t) => (
-                <option key={t}>{t}</option>
-              ))}
-            </select>
+              Open WhatsApp to send it <ArrowUpRight className="size-4" />
+            </a>
           </div>
-          <div className="grid gap-2">
-            <label htmlFor="t-links" className="text-xs font-semibold">
-              Links (Instagram, TikTok, music)
-            </label>
-            <input
-              id="t-links"
-              name="links"
-              maxLength={300}
-              className={field}
-              placeholder="@yourhandle"
-            />
-          </div>
-          <div className="grid gap-2">
-            <label htmlFor="t-need" className="text-xs font-semibold">
-              What do you need help with?
-            </label>
-            <textarea
-              id="t-need"
-              name="need"
-              rows={4}
-              maxLength={1000}
-              required
-              className={field}
-              placeholder="A release next month, more bookings, brand deals..."
-            />
-          </div>
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
-          )}
-          <Button type="submit" className="h-12 w-full rounded-none shadow-none">
-            Continue on WhatsApp <ArrowUpRight />
-          </Button>
-        </form>
+        ) : (
+          <form onSubmit={onSubmit} className="space-y-6" noValidate>
+            <div className="grid gap-2">
+              <label htmlFor="t-name" className="text-xs font-semibold">
+                Name or stage name
+              </label>
+              <input id="t-name" name="name" maxLength={100} className={field} />
+            </div>
+            <div className="grid gap-2">
+              <label htmlFor="t-type" className="text-xs font-semibold">
+                I am a
+              </label>
+              <select id="t-type" name="type" defaultValue="" className={field}>
+                <option value="" disabled>
+                  Choose one
+                </option>
+                {talentTypes.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+            </div>
+            <div className="grid gap-2">
+              <label htmlFor="t-links" className="text-xs font-semibold">
+                Link to your music or page
+              </label>
+              <input
+                id="t-links"
+                name="links"
+                maxLength={300}
+                className={field}
+                placeholder="@yourhandle"
+              />
+            </div>
+            <div className="grid gap-2">
+              <label htmlFor="t-release" className="text-xs font-semibold">
+                When are you releasing?
+              </label>
+              <input id="t-release" name="release" maxLength={100} className={field} />
+            </div>
+            <div className="grid gap-2">
+              <label htmlFor="t-budget" className="text-xs font-semibold">
+                Your budget
+              </label>
+              <input
+                id="t-budget"
+                name="budget"
+                maxLength={100}
+                className={field}
+                placeholder="A range is fine"
+              />
+            </div>
+            <div className="grid gap-2">
+              <label htmlFor="t-need" className="text-xs font-semibold">
+                What do you need help with?
+              </label>
+              <textarea id="t-need" name="need" rows={4} maxLength={1000} className={field} />
+            </div>
+            {error && (
+              <p role="alert" className="text-sm text-destructive">
+                {error}
+              </p>
+            )}
+            <Button type="submit" className="h-12 w-full rounded-none shadow-none">
+              Continue on WhatsApp <ArrowUpRight />
+            </Button>
+          </form>
+        )}
       </div>
     </section>
   );
