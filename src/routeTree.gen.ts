@@ -14,6 +14,9 @@ import { Route as ArtistsRouteImport } from './routes/artists'
 import { Route as BookingsRouteImport } from './routes/bookings'
 import { Route as BrandsRouteImport } from './routes/brands'
 import { Route as LinksRouteImport } from './routes/links'
+import { Route as MasetoagencyRouteImport } from './routes/masetoagency'
+import { Route as MrmasetoRouteImport } from './routes/mrmaseto'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as TalentRouteImport } from './routes/talent'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +44,21 @@ const LinksRoute = LinksRouteImport.update({
   path: '/links',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MasetoagencyRoute = MasetoagencyRouteImport.update({
+  id: '/masetoagency',
+  path: '/masetoagency',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MrmasetoRoute = MrmasetoRouteImport.update({
+  id: '/mrmaseto',
+  path: '/mrmaseto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TalentRoute = TalentRouteImport.update({
   id: '/talent',
   path: '/talent',
@@ -53,6 +71,9 @@ export interface FileRoutesByFullPath {
   '/bookings': typeof BookingsRoute
   '/brands': typeof BrandsRoute
   '/links': typeof LinksRoute
+  '/masetoagency': typeof MasetoagencyRoute
+  '/mrmaseto': typeof MrmasetoRoute
+  '/portfolio': typeof PortfolioRoute
   '/talent': typeof TalentRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +82,9 @@ export interface FileRoutesByTo {
   '/bookings': typeof BookingsRoute
   '/brands': typeof BrandsRoute
   '/links': typeof LinksRoute
+  '/masetoagency': typeof MasetoagencyRoute
+  '/mrmaseto': typeof MrmasetoRoute
+  '/portfolio': typeof PortfolioRoute
   '/talent': typeof TalentRoute
 }
 export interface FileRoutesById {
@@ -70,13 +94,34 @@ export interface FileRoutesById {
   '/bookings': typeof BookingsRoute
   '/brands': typeof BrandsRoute
   '/links': typeof LinksRoute
+  '/masetoagency': typeof MasetoagencyRoute
+  '/mrmaseto': typeof MrmasetoRoute
+  '/portfolio': typeof PortfolioRoute
   '/talent': typeof TalentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/artists' | '/bookings' | '/brands' | '/links' | '/talent'
+  fullPaths:
+    | '/'
+    | '/artists'
+    | '/bookings'
+    | '/brands'
+    | '/links'
+    | '/masetoagency'
+    | '/mrmaseto'
+    | '/portfolio'
+    | '/talent'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/artists' | '/bookings' | '/brands' | '/links' | '/talent'
+  to:
+    | '/'
+    | '/artists'
+    | '/bookings'
+    | '/brands'
+    | '/links'
+    | '/masetoagency'
+    | '/mrmaseto'
+    | '/portfolio'
+    | '/talent'
   id:
     | '__root__'
     | '/'
@@ -84,6 +129,9 @@ export interface FileRouteTypes {
     | '/bookings'
     | '/brands'
     | '/links'
+    | '/masetoagency'
+    | '/mrmaseto'
+    | '/portfolio'
     | '/talent'
   fileRoutesById: FileRoutesById
 }
@@ -93,6 +141,9 @@ export interface RootRouteChildren {
   BookingsRoute: typeof BookingsRoute
   BrandsRoute: typeof BrandsRoute
   LinksRoute: typeof LinksRoute
+  MasetoagencyRoute: typeof MasetoagencyRoute
+  MrmasetoRoute: typeof MrmasetoRoute
+  PortfolioRoute: typeof PortfolioRoute
   TalentRoute: typeof TalentRoute
 }
 
@@ -133,6 +184,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LinksRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/masetoagency': {
+      id: '/masetoagency'
+      path: '/masetoagency'
+      fullPath: '/masetoagency'
+      preLoaderRoute: typeof MasetoagencyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mrmaseto': {
+      id: '/mrmaseto'
+      path: '/mrmaseto'
+      fullPath: '/mrmaseto'
+      preLoaderRoute: typeof MrmasetoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/talent': {
       id: '/talent'
       path: '/talent'
@@ -149,6 +221,9 @@ const rootRouteChildren: RootRouteChildren = {
   BookingsRoute: BookingsRoute,
   BrandsRoute: BrandsRoute,
   LinksRoute: LinksRoute,
+  MasetoagencyRoute: MasetoagencyRoute,
+  MrmasetoRoute: MrmasetoRoute,
+  PortfolioRoute: PortfolioRoute,
   TalentRoute: TalentRoute,
 }
 export const routeTree = rootRouteImport
