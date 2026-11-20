@@ -10,6 +10,6 @@ export const shareImageMeta = [
   { property: "og:image:height", content: "630" },
   {
     property: "og:image:alt",
-    content: "Maseto. Make them pay attention. — the Maseto Agency homepage.",
+    content: "Maseto. We get people talking about you. — the Maseto Agency homepage.",
   },
 ];
