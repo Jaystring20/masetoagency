@@ -49,7 +49,7 @@ function PortfolioPage() {
                 className="border-t border-border py-10 first:border-t-0 sm:[&:nth-child(2)]:border-t-0"
               >
                 <Slideshow slides={card.slides} label={card.title} />
-                <p className="label-mono mt-6 inline-block border border-border px-2 py-1 text-muted-foreground">
+                <p className="label-mono mt-6 inline-block bg-foreground px-2.5 py-1 font-semibold text-background">
                   {card.tag}
                 </p>
                 <h2 className="display mt-4 text-3xl leading-[1.05] sm:text-4xl">{card.title}</h2>

@@ -9,6 +9,18 @@ import { buildTalentWhatsAppUrl, talentSchema, talentTypes } from "@/lib/talent-
 import { talentTracker } from "@/lib/talent-analytics";
 import { checkRequired } from "@/lib/form";
 import { TalentAnalyticsConsent } from "@/components/talent-analytics-consent";
+import { Slideshow } from "@/components/slideshow";
+import type { PortfolioSlide } from "@/content/portfolio";
+import joBlaq from "@/assets/worked-jo-blaq.webp";
+import peller from "@/assets/worked-peller.webp";
+import jarvis from "@/assets/worked-jarvis.webp";
+
+// Hero proof: talent Toby has worked with (already public on the homepage).
+const heroSlides: PortfolioSlide[] = [
+  { src: joBlaq, name: "Jo Blaq", kind: "photo" },
+  { src: peller, name: "Peller", kind: "photo" },
+  { src: jarvis, name: "Jarvis", kind: "photo" },
+];
 
 // Edit the Artists page wording here.
 const HEADLINE = "Got a good song nobody's hearing?";
@@ -37,7 +49,7 @@ const steps: { title: string; body: string; note?: string }[] = [
   {
     title: "Get your plan",
     body: "A 60–90 minute session, online or in Lagos. You leave with a written 30-day plan you keep.",
-    note: `${SESSION_PRICE}, taken off any package you sign within 14 days.`,
+    note: "taken off any package you sign within 14 days.",
   },
   { title: "We roll it out", body: "Run the plan yourself, or let us run it with you." },
 ];
@@ -101,7 +113,20 @@ function Cta() {
   );
 }
 
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return isDesktop;
+}
+
 function TalentPage() {
+  const isDesktop = useIsDesktop();
   useEffect(() => {
     talentTracker.setSource(new URLSearchParams(window.location.search).get("from"));
   }, []);
@@ -110,14 +135,39 @@ function TalentPage() {
       <SiteHeader bookHref="#apply" bookLabel={CTA} />
       <TalentAnalyticsConsent />
       <main id="main">
-        <section id="top" className="page-width py-16 md:py-24">
-          <p className="label-mono text-muted-foreground">For artists</p>
-          <h1 className="display mt-5 max-w-4xl text-5xl leading-[0.95] sm:text-7xl">{HEADLINE}</h1>
-          <p className="mt-8 max-w-[46ch] text-lg leading-relaxed text-muted-foreground">{INTRO}</p>
-          <div className="mt-10">
-            <Cta />
-            <p className="mt-3 text-xs text-muted-foreground">{REASSURE}</p>
+        <section
+          id="top"
+          className="page-width grid items-center gap-12 py-16 md:grid-cols-[1.2fr_0.8fr] md:py-24"
+        >
+          <div>
+            <p className="label-mono text-muted-foreground">For artists</p>
+            <h1 className="display mt-5 max-w-4xl text-5xl leading-[0.95] sm:text-7xl">
+              {HEADLINE}
+            </h1>
+            <p className="mt-8 max-w-[46ch] text-lg leading-relaxed text-muted-foreground">
+              {INTRO}
+            </p>
+            <div className="mt-10">
+              <Cta />
+              <p className="mt-3 text-xs text-muted-foreground">{REASSURE}</p>
+            </div>
           </div>
+          {/* Desktop only: the slideshow mounts once the screen is wide enough, so phones
+              never download it. The frame is reserved first, so nothing shifts. */}
+          <figure className="hidden md:block">
+            <div className="aspect-[4/5] border border-border bg-card">
+              {isDesktop && (
+                <Slideshow
+                  slides={heroSlides}
+                  label="Talent we've worked with"
+                  aspect="aspect-[4/5] -m-px"
+                />
+              )}
+            </div>
+            <figcaption className="label-mono mt-3 text-muted-foreground">
+              Talent we've worked with
+            </figcaption>
+          </figure>
         </section>
 
         <section className="border-t border-border">
@@ -143,7 +193,10 @@ function TalentPage() {
                   <h3 className="mt-3 text-lg font-medium">{s.title}</h3>
                   <p className="mt-2 leading-relaxed text-muted-foreground">{s.body}</p>
                   {s.note && (
-                    <p className="mt-3 font-mono text-xs text-muted-foreground">{s.note}</p>
+                    <p className="mt-3 text-sm text-muted-foreground">
+                      <span className="font-semibold text-foreground">{SESSION_PRICE}</span>,{" "}
+                      {s.note}
+                    </p>
                   )}
                 </li>
               ))}
@@ -152,21 +205,30 @@ function TalentPage() {
         </section>
 
         <section className="border-t border-border">
-          <div className="page-width grid gap-16 py-16 md:grid-cols-2 md:py-20">
+          <div className="page-width grid gap-6 py-16 md:grid-cols-2 md:gap-8 md:py-20">
             {offers.map((o) => (
-              <article key={o.title} className="border-t border-border pt-6">
-                <p className="label-mono text-muted-foreground">{o.label}</p>
-                <h2 className="section-heading mt-4">{o.title}</h2>
-                <p className="mt-6 max-w-[48ch] leading-relaxed text-muted-foreground">{o.body}</p>
-                <p className="label-mono mt-8 text-muted-foreground">What you get</p>
-                <ul className="mt-4 divide-y divide-border border-y border-border">
+              <article
+                key={o.title}
+                className="flex flex-col border border-foreground/25 p-6 sm:p-8"
+              >
+                <p className="label-mono self-start bg-foreground px-2.5 py-1 font-semibold text-background">
+                  {o.label}
+                </p>
+                <h2 className="display mt-5 text-3xl leading-[1.05] sm:text-4xl">{o.title}</h2>
+                <p className="mt-4 max-w-[48ch] leading-relaxed text-muted-foreground">{o.body}</p>
+                <h3 className="mt-7 font-semibold">What you get</h3>
+                <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed marker:text-muted-foreground">
                   {o.gets.map((g) => (
-                    <li key={g} className="py-3">
-                      {g}
-                    </li>
+                    <li key={g}>{g}</li>
                   ))}
                 </ul>
-                <p className="mt-6 font-medium">{o.closing}</p>
+                <p className="mt-6 font-semibold">{o.closing}</p>
+                <a
+                  href="#apply"
+                  className="mt-auto inline-flex items-center gap-2 self-start pt-8 text-sm font-medium underline decoration-border underline-offset-8 hover:decoration-foreground"
+                >
+                  {CTA} <ArrowUpRight className="size-4" />
+                </a>
               </article>
             ))}
           </div>

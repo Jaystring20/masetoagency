@@ -9,7 +9,19 @@ const INTERVAL_MS = 4000;
  * focus or the pause button, and never auto-plays for reduced-motion users.
  * A single slide renders as a plain image with no controls.
  */
-export function Slideshow({ slides, label }: { slides: PortfolioSlide[]; label: string }) {
+export function Slideshow({
+  slides,
+  label,
+  aspect = "aspect-[4/3]",
+  eager = true,
+}: {
+  slides: PortfolioSlide[];
+  label: string;
+  /** Tailwind aspect-ratio class for the frame. */
+  aspect?: string;
+  /** Load the first slide eagerly; turn off when the slideshow may be hidden. */
+  eager?: boolean;
+}) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -41,7 +53,7 @@ export function Slideshow({ slides, label }: { slides: PortfolioSlide[]; label: 
       role={many ? "region" : undefined}
       aria-roledescription={many ? "carousel" : undefined}
       aria-label={many ? label : undefined}
-      className="relative aspect-[4/3] overflow-hidden border border-border bg-card"
+      className={`relative ${aspect} overflow-hidden border border-border bg-card`}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={() => setHovered(true)}
@@ -60,7 +72,7 @@ export function Slideshow({ slides, label }: { slides: PortfolioSlide[]; label: 
           <img
             src={s.src}
             alt={s.name}
-            loading={i === 0 ? "eager" : "lazy"}
+            loading={i === 0 && eager ? "eager" : "lazy"}
             decoding="async"
             className={
               s.kind === "logo"
