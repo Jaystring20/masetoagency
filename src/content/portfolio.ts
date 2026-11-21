@@ -1,8 +1,8 @@
 // Portfolio cards. Only work whose details are already public or agreed by the client.
 // Held back until verified: the "top 10 song in Nigeria" result (needs dated evidence and Toby's approval).
-import peller from "@/assets/worked-peller.jpg";
-import regina from "@/assets/worked-regina.jpg";
-import lg from "@/assets/worked-lg.png";
+import peller from "@/assets/worked-peller.webp";
+import regina from "@/assets/worked-regina.webp";
+import lg from "@/assets/worked-lg.webp";
 
 export const portfolioCopy = {
   title: "Our work | Maseto Agency",
