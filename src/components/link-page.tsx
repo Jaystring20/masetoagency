@@ -1,61 +1,46 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import type { LinkPageConfig } from "@/content/link-pages";
-import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
 
 export function LinkPage({ config: c }: { config: LinkPageConfig }) {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-16">
       <div className="text-center">
-        <h1 className="display text-5xl">{c.name}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">{c.bio}</p>
+        <h1 className="display text-5xl">
+          {c.handle}
+          <span className="text-muted-foreground">.</span>
+        </h1>
+        <p className="mt-3 text-sm text-muted-foreground">{c.hint}</p>
       </div>
-      <ul className="mt-12 space-y-3">
-        {c.links.map((l) => {
-          const href = l.href === "whatsapp" ? buildWhatsAppUrl(c.whatsappIntro) : l.href;
-          const external = l.href === "whatsapp";
-          const className =
-            "flex items-center justify-between gap-4 border border-border px-5 py-4 transition-colors hover:bg-primary hover:text-primary-foreground";
-          const body = (
-            <>
+      <ul className="mt-10 space-y-3">
+        {c.links.map((l, i) => (
+          <li key={l.label}>
+            <a
+              href={l.href}
+              className={`flex items-center justify-between gap-4 border px-5 py-4 transition-colors ${
+                i === 0
+                  ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90"
+                  : "border-border hover:bg-primary hover:text-primary-foreground"
+              }`}
+            >
               <span>
                 <span className="block font-medium">{l.label}</span>
-                {l.note && <span className="block text-xs opacity-70">{l.note}</span>}
+                <span className="block text-xs opacity-70">{l.note}</span>
               </span>
               <ArrowUpRight className="size-4 shrink-0" />
-            </>
-          );
-          return (
-            <li key={l.label}>
-              {external || href.startsWith("http") ? (
-                <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-                  {body}
-                </a>
-              ) : (
-                <Link to={href} className={className}>
-                  {body}
-                </Link>
-              )}
-            </li>
-          );
-        })}
+            </a>
+          </li>
+        ))}
       </ul>
-      <p className="mt-8 text-center text-sm text-muted-foreground">
-        <Link
-          to={c.secondary.href}
-          className="underline decoration-border underline-offset-8 hover:text-foreground"
+      <div className="mt-10 flex justify-center">
+        <a
+          href={c.instagram.url}
+          target="_blank"
+          rel="noreferrer"
+          className="border border-border px-4 py-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
         >
-          {c.secondary.label}
-        </Link>
-      </p>
-      <a
-        href={c.instagram.url}
-        target="_blank"
-        rel="noreferrer"
-        className="mt-auto pt-16 text-center text-xs text-muted-foreground hover:text-foreground"
-      >
-        Instagram {c.instagram.handle}
-      </a>
+          Instagram {c.instagram.handle}
+        </a>
+      </div>
     </main>
   );
 }

@@ -1,59 +1,68 @@
 // Link-in-bio pages. /masetoagency is for the @masetoagency bio (artists first);
-// /mrmaseto is for the @mrmaseto bio (brands first). Empty href entries stay hidden.
+// /mrmaseto is for the @mrmaseto bio (brands first). The first link is the highlighted one.
 export type LinkPageConfig = {
-  path: "/masetoagency" | "/mrmaseto";
   title: string;
   description: string;
-  name: string;
-  bio: string;
-  whatsappIntro: string;
-  links: { label: string; note: string; href: string; external?: boolean }[];
-  secondary: { label: string; href: string };
+  handle: string;
+  hint: string;
+  links: { label: string; note: string; href: string }[];
   instagram: { handle: string; url: string };
 };
 
-const whatsappHref = "whatsapp";
-
 export const artistLinkPage: LinkPageConfig = {
-  path: "/masetoagency",
-  title: "Maseto | Links",
+  title: "masetoagency | Links",
   description:
-    "Maseto Agency for artists: rollouts, creative direction and influencer campaigns. Talk to us on WhatsApp.",
-  name: "Maseto.",
-  bio: "Founder, Maseto Agency · Lagos",
-  whatsappIntro: "Hi Maseto, I'm an artist and I'd like to talk about my music.",
+    "Maseto Agency for artists: the 30-Day Rollout and Artist Brand Management. Book a free call.",
+  handle: "masetoagency",
+  hint: "Got a good song nobody's hearing?",
   links: [
-    { label: "Talk to us on WhatsApp", note: "Replies within 24 hours", href: whatsappHref },
+    { label: "Book a free call", note: "For artists with a song ready", href: "/artists#apply" },
     {
-      label: "For artists",
-      note: "Rollouts, creative direction and influencer campaigns",
+      label: "The 30-Day Rollout",
+      note: "Get your song in front of the right fans, creators and press",
+      href: "/artists",
+    },
+    {
+      label: "Artist Brand Management",
+      note: "Keep people talking between releases",
       href: "/artists",
     },
     { label: "Our work", note: "Artists, creators and brands we've helped", href: "/portfolio" },
-    { label: "Maseto Agency website", note: "Full site", href: "/" },
+    { label: "Website", note: "Maseto Agency", href: "/" },
+    {
+      label: "Are you a brand?",
+      note: "Influencer consulting, booking and creative strategy",
+      href: "/brands",
+    },
   ],
-  secondary: { label: "Are you a brand?", href: "/brands" },
   instagram: { handle: "@masetoagency", url: "https://instagram.com/masetoagency" },
 };
 
 export const brandLinkPage: LinkPageConfig = {
-  path: "/mrmaseto",
-  title: "Maseto | Links",
+  title: "mrmaseto | Links",
   description:
-    "Maseto for brands: influencer consulting, booking and creative strategy. Talk to us on WhatsApp.",
-  name: "Maseto.",
-  bio: "Founder, Maseto Agency · Lagos",
-  whatsappIntro: "Hi Maseto, I'm enquiring about Brand Services for my business.",
+    "Maseto for brands: influencer consulting, booking and creative strategy. Tell me your goal on WhatsApp.",
+  handle: "mrmaseto",
+  hint: "Influencer consulting, booking and creative strategy for brands",
   links: [
-    { label: "Tell me your goal on WhatsApp", note: "Replies within 24 hours", href: whatsappHref },
+    { label: "Work with me", note: "Tell me your goal on WhatsApp", href: "/brands#enquire" },
     {
-      label: "For brands",
-      note: "Influencer consulting, booking and creative strategy",
+      label: "Influencer consulting",
+      note: "Who to work with, what to pay, how to brief them",
       href: "/brands",
     },
-    { label: "Our work", note: "Creators and brands I've worked with", href: "/portfolio" },
-    { label: "Maseto Agency website", note: "Full site", href: "/" },
+    {
+      label: "Influencer booking",
+      note: "We book the creators and manage everything",
+      href: "/brands",
+    },
+    {
+      label: "Creative strategy",
+      note: "A campaign idea people actually want to share",
+      href: "/brands",
+    },
+    { label: "My work", note: "Creators and brands I've worked with", href: "/portfolio" },
+    { label: "Are you an artist?", note: "Maseto Agency's 30-Day Rollout", href: "/artists" },
   ],
-  secondary: { label: "Are you an artist?", href: "/artists" },
   instagram: { handle: "@mrmaseto", url: "https://instagram.com/mrmaseto" },
 };
