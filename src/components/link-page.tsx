@@ -4,12 +4,22 @@ import type { LinkPageConfig } from "@/content/link-pages";
 export function LinkPage({ config: c }: { config: LinkPageConfig }) {
   return (
     <main id="main" className="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-16">
-      <div className="text-center">
-        <h1 className="display text-5xl">
+      <div className="flex flex-col items-center text-center">
+        <img
+          src={c.avatar.src}
+          alt={c.avatar.alt}
+          width={88}
+          height={88}
+          className={`size-22 object-cover ${c.avatar.kind === "photo" ? "photo" : "border border-border"}`}
+        />
+        <h1 className="display mt-5 text-5xl">
           {c.handle}
           <span className="text-muted-foreground">.</span>
         </h1>
-        <p className="mt-3 text-sm text-muted-foreground">{c.hint}</p>
+        <p className="label-mono mt-3 text-muted-foreground">
+          {c.name} · {c.bio}
+        </p>
+        <p className="mt-4 text-sm text-muted-foreground">{c.hint}</p>
       </div>
       <ul className="mt-10 space-y-3">
         {c.links.map((l, i) => (

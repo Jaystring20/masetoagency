@@ -1,19 +1,29 @@
 // Link-in-bio pages. /masetoagency is for the @masetoagency bio (artists first);
-// /mrmaseto is for the @mrmaseto bio (brands first). The first link is the highlighted one.
+// /mrmaseto is for the @mrmaseto bio (brands first). They are separate identities:
+// the agency (aperture mark) and Toby himself (his photo). The first link is highlighted.
+import tobyAvatar from "@/assets/toby-avatar.webp";
+
 export type LinkPageConfig = {
   title: string;
   description: string;
   handle: string;
+  /** Who this page is: the agency or Toby. */
+  name: string;
+  bio: string;
+  avatar: { src: string; alt: string; kind: "logo" | "photo" };
   hint: string;
   links: { label: string; note: string; href: string }[];
   instagram: { handle: string; url: string };
 };
 
 export const artistLinkPage: LinkPageConfig = {
-  title: "masetoagency | Links",
+  title: "Maseto Agency | Links",
   description:
     "Maseto Agency for artists: the 30-Day Rollout and Artist Brand Management. Book a free call.",
   handle: "masetoagency",
+  name: "Maseto Agency",
+  bio: "360 creative agency · Lagos",
+  avatar: { src: "/icons/icon-192.png", alt: "Maseto Agency logo", kind: "logo" },
   hint: "Got a good song nobody's hearing?",
   links: [
     { label: "Book a free call", note: "For artists with a song ready", href: "/artists#apply" },
@@ -39,10 +49,13 @@ export const artistLinkPage: LinkPageConfig = {
 };
 
 export const brandLinkPage: LinkPageConfig = {
-  title: "mrmaseto | Links",
+  title: "Mr Maseto | Links",
   description:
-    "Maseto for brands: influencer consulting, booking and creative strategy. Tell me your goal on WhatsApp.",
+    "Toby (Mr Maseto): influencer consulting, booking and creative strategy for brands. Tell me your goal on WhatsApp.",
   handle: "mrmaseto",
+  name: "Toby",
+  bio: "Brand strategist & talent manager",
+  avatar: { src: tobyAvatar, alt: "Toby, Mr Maseto", kind: "photo" },
   hint: "Influencer consulting, booking and creative strategy for brands",
   links: [
     { label: "Work with me", note: "Tell me your goal on WhatsApp", href: "/brands#enquire" },
