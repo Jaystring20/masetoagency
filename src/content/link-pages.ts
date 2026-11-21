@@ -51,30 +51,20 @@ export const artistLinkPage: LinkPageConfig = {
 export const brandLinkPage: LinkPageConfig = {
   title: "Mr Maseto | Links",
   description:
-    "Toby (Mr Maseto): influencer consulting, booking and creative strategy for brands. Tell me your goal on WhatsApp.",
+    "Toby (Mr Maseto): influencer management for brands, from consulting to booking. Tell me your goal on WhatsApp.",
   handle: "mrmaseto",
   name: "Toby",
   bio: "Brand strategist & talent manager",
   avatar: { src: tobyAvatar, alt: "Toby, Mr Maseto", kind: "photo" },
-  hint: "Influencer consulting, booking and creative strategy for brands",
+  hint: "Influencer management for brands: consulting, booking or both",
   links: [
     { label: "Work with me", note: "Tell me your goal on WhatsApp", href: "/brands#enquire" },
     {
-      label: "Influencer consulting",
-      note: "Who to work with, what to pay, how to brief them",
+      label: "Influencer management",
+      note: "Consulting, booking or both: who to work with and what to pay, then we book and manage them",
       href: "/brands",
     },
-    {
-      label: "Influencer booking",
-      note: "We book the creators and manage everything",
-      href: "/brands",
-    },
-    {
-      label: "Creative strategy",
-      note: "A campaign idea people actually want to share",
-      href: "/brands",
-    },
-    { label: "My work", note: "Creators and brands I've worked with", href: "/portfolio" },
+    { label: "My website", note: "Maseto Agency", href: "/" },
     { label: "Are you an artist?", note: "Maseto Agency's 30-Day Rollout", href: "/artists" },
   ],
   instagram: { handle: "@mrmaseto", url: "https://instagram.com/mrmaseto" },
