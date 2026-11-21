@@ -164,7 +164,7 @@ function BrandForm() {
 function BrandsPage() {
   return (
     <div className="min-h-screen">
-      <SiteHeader bookHref="#enquire" bookLabel="Enquire" />
+      <SiteHeader bookHref="#enquire" bookLabel="Enquire" bookShort="Enquire" />
       <main id="main">
         <section className="page-width py-16 md:py-24">
           <p className="label-mono text-muted-foreground">{c.eyebrow}</p>

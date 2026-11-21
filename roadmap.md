@@ -9,6 +9,7 @@
 - [x] Consent-gated booking analytics (page view, booking submitted, WhatsApp handoff).
 - [x] Share preview image recaptured for the new homepage.
 - [x] Portfolio follows the reference cards, with slideshows for multi-name cards.
+- [x] Installable app (PWA) with an app-style bottom tab bar on phones.
 
 ## Waiting on Toby
 

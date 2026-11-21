@@ -77,7 +77,11 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: "Maseto" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "black" },
       { name: "theme-color", content: "#0e0e11" },
       { title: "Maseto Agency" },
       {
@@ -104,6 +108,8 @@ export const Route = createRootRoute({
         crossOrigin: "anonymous",
       },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -132,7 +138,16 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function useServiceWorker() {
+  useEffect(() => {
+    // Production only: a service worker during development would serve stale code.
+    if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+  }, []);
+}
+
 function RootComponent() {
+  useServiceWorker();
   // Required: nested routes render here. Removing <Outlet /> breaks all child routes.
   return <Outlet />;
 }
