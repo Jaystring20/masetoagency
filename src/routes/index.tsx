@@ -3,11 +3,12 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
+import { checkRequired } from "@/lib/form";
 import { SiteHeader } from "@/components/site-header";
 import { workedWith } from "@/content/worked-with";
 import { shareImageMeta } from "@/lib/share-preview";
-import fullPhoto from "@/assets/maseto-full.jpg";
-import woodPhoto from "@/assets/maseto-wood.jpg";
+import fullPhoto from "@/assets/maseto-full.webp";
+import woodPhoto from "@/assets/maseto-wood.webp";
 
 // Edit the homepage wording here.
 const HEADLINE = "We get people talking about you.";
@@ -76,7 +77,7 @@ function Index() {
   return (
     <div className="min-h-screen">
       <SiteHeader bookHref="#contact" bookLabel={CTA} />
-      <main>
+      <main id="main">
         <Hero />
         <TwoWays />
         <About />
@@ -86,12 +87,12 @@ function Index() {
       <footer className="border-t border-border">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-10 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <span className="display text-lg text-foreground">Maseto Agency</span>
-          <Link className="hover:text-foreground" to="/masetoagency">
+          <Link className="inline-block py-2 hover:text-foreground" to="/masetoagency">
             All links
           </Link>
           <span className="flex gap-5">
             <a
-              className="hover:text-foreground"
+              className="inline-block py-2 hover:text-foreground"
               href="https://instagram.com/masetoagency"
               target="_blank"
               rel="noreferrer"
@@ -99,7 +100,7 @@ function Index() {
               Instagram @masetoagency
             </a>
             <a
-              className="hover:text-foreground"
+              className="inline-block py-2 hover:text-foreground"
               href="https://instagram.com/mrmaseto"
               target="_blank"
               rel="noreferrer"
@@ -138,11 +139,19 @@ function Hero() {
             </Link>
           </div>
         </div>
-        <img
-          src={fullPhoto}
-          alt="Toby, founder of Maseto Agency, with arms crossed"
-          className="photo reveal hidden aspect-[4/5] w-full object-cover object-top md:block"
-        />
+        {/* Shown from md up; phones get a 1x1 placeholder so the photo isn't downloaded. */}
+        <picture className="hidden md:block">
+          <source media="(min-width: 768px)" srcSet={fullPhoto} />
+          <img
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Toby, founder of Maseto Agency, with arms crossed"
+            width={960}
+            height={1772}
+            fetchPriority="high"
+            decoding="async"
+            className="photo reveal aspect-[4/5] w-full object-cover object-top"
+          />
+        </picture>
       </div>
     </section>
   );
@@ -150,7 +159,7 @@ function Hero() {
 
 function TwoWays() {
   return (
-    <section id="what" className="scroll-mt-16 border-t border-border">
+    <section id="what" className="scroll-mt-20 border-t border-border">
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-14 sm:px-8 sm:pb-12 sm:pt-16">
         <h2 className="section-heading">Two ways we help</h2>
         <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-16">
@@ -172,7 +181,7 @@ function TwoWays() {
 
 function About() {
   return (
-    <section id="about" className="scroll-mt-16 border-t border-border">
+    <section id="about" className="scroll-mt-20 border-t border-border">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 pb-10 pt-16 sm:px-8 sm:pb-12 sm:pt-20 md:grid-cols-[0.9fr_1.1fr] md:items-center md:gap-20">
         <div className="in-view">
           <img
@@ -211,7 +220,7 @@ function About() {
 
 function WorkedWith() {
   return (
-    <section id="worked-with" className="scroll-mt-16 border-t border-border">
+    <section id="worked-with" className="scroll-mt-20 border-t border-border">
       <div className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-16">
         <h2 className="section-heading max-w-3xl">People I've worked with</h2>
         <ul className="mt-10 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
@@ -261,7 +270,7 @@ function Contact() {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const text = (k: string) => String(d.get(k) ?? "").trim();
-    if (!text("name") || !text("type") || !text("need")) {
+    if (!checkRequired(e.currentTarget, ["name", "type", "need"])) {
       setError("Please fill in your name, who you are and what you need help with.");
       return;
     }
@@ -280,7 +289,7 @@ function Contact() {
   const field =
     "w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring";
   return (
-    <section id="contact" className="scroll-mt-16 border-t border-border">
+    <section id="contact" className="scroll-mt-20 border-t border-border">
       <div className="mx-auto grid max-w-7xl gap-14 px-5 pb-10 pt-14 sm:px-8 sm:pb-12 sm:pt-16 md:grid-cols-2">
         <div className="in-view">
           <h2 className="section-heading">{CTA}.</h2>
@@ -316,7 +325,14 @@ function Contact() {
               <label htmlFor="name" className="text-xs font-semibold">
                 Your name or brand
               </label>
-              <input id="name" name="name" maxLength={100} className={field} />
+              <input
+                id="name"
+                name="name"
+                autoComplete="name"
+                maxLength={100}
+                className={field}
+                aria-describedby="contact-error"
+              />
             </div>
             <div className="grid gap-2">
               <label htmlFor="type" className="text-xs font-semibold">
@@ -332,19 +348,21 @@ function Contact() {
             </div>
             <div className="grid gap-2">
               <label htmlFor="links" className="text-xs font-semibold">
-                Link to your music or page
+                Link to your music or page{" "}
+                <span className="font-normal text-muted-foreground">(optional)</span>
               </label>
               <input id="links" name="links" maxLength={300} className={field} />
             </div>
             <div className="grid gap-2">
               <label htmlFor="date" className="text-xs font-semibold">
-                When is your release or campaign?
+                When is your release or campaign?{" "}
+                <span className="font-normal text-muted-foreground">(optional)</span>
               </label>
               <input id="date" name="date" maxLength={100} className={field} />
             </div>
             <div className="grid gap-2">
               <label htmlFor="budget" className="text-xs font-semibold">
-                Your budget
+                Your budget <span className="font-normal text-muted-foreground">(optional)</span>
               </label>
               <input
                 id="budget"
@@ -361,7 +379,7 @@ function Contact() {
               <textarea id="need" name="need" maxLength={1000} rows={4} className={field} />
             </div>
             {error && (
-              <p role="alert" className="text-sm text-destructive">
+              <p id="contact-error" role="alert" className="text-sm text-destructive">
                 {error}
               </p>
             )}

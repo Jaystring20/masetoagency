@@ -9,7 +9,6 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-  --font-display: "Big Shoulders Display", "Impact", sans-serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --color-background: var(--background);
@@ -174,7 +173,7 @@
 
 @utility label-mono {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   letter-spacing: 0;
   text-transform: uppercase;
 }
@@ -234,6 +233,32 @@ textarea {
 a:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 5px;
+}
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+/* 16px form text on phones: smaller text makes iOS Safari zoom in on focus. */
+@media (max-width: 639px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 @media (max-width: 767px) {
   .page-width {

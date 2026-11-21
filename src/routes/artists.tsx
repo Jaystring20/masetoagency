@@ -7,6 +7,7 @@ import { shareImageMeta } from "@/lib/share-preview";
 import { SITE_URL } from "@/lib/site";
 import { buildTalentWhatsAppUrl, talentSchema, talentTypes } from "@/lib/talent-whatsapp";
 import { talentTracker } from "@/lib/talent-analytics";
+import { checkRequired } from "@/lib/form";
 import { TalentAnalyticsConsent } from "@/components/talent-analytics-consent";
 
 // Edit the Artists page wording here.
@@ -108,7 +109,7 @@ function TalentPage() {
     <div className="min-h-screen">
       <SiteHeader bookHref="#apply" bookLabel={CTA} />
       <TalentAnalyticsConsent />
-      <main>
+      <main id="main">
         <section id="top" className="page-width py-16 md:py-24">
           <p className="label-mono text-muted-foreground">For artists</p>
           <h1 className="display mt-5 max-w-4xl text-5xl leading-[0.95] sm:text-7xl">{HEADLINE}</h1>
@@ -186,10 +187,10 @@ function TalentPage() {
 
       <footer className="border-t border-border">
         <div className="page-width flex justify-between py-8 text-xs text-muted-foreground">
-          <Link to="/" className="hover:text-foreground">
+          <Link to="/" className="inline-block py-2 hover:text-foreground">
             Back to Maseto Agency
           </Link>
-          <Link to="/masetoagency" className="hover:text-foreground">
+          <Link to="/masetoagency" className="inline-block py-2 hover:text-foreground">
             All links
           </Link>
         </div>
@@ -205,8 +206,9 @@ function ApplyForm() {
     "w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring";
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const ok = checkRequired(e.currentTarget, ["name", "type", "need"]);
     const parsed = talentSchema.safeParse(Object.fromEntries(new FormData(e.currentTarget)));
-    if (!parsed.success) {
+    if (!ok || !parsed.success) {
       setError("Please fill in your name, what you do and what you need help with.");
       return;
     }
@@ -218,7 +220,7 @@ function ApplyForm() {
     window.open(url, "_blank", "noopener");
   };
   return (
-    <section id="apply" className="scroll-mt-4 border-t border-border">
+    <section id="apply" className="scroll-mt-20 border-t border-border">
       <div className="page-width grid gap-14 py-16 md:grid-cols-2 md:py-20">
         <div>
           <h2 className="section-heading">{CTA}.</h2>
@@ -245,7 +247,14 @@ function ApplyForm() {
               <label htmlFor="t-name" className="text-xs font-semibold">
                 Name or stage name
               </label>
-              <input id="t-name" name="name" maxLength={100} className={field} />
+              <input
+                id="t-name"
+                name="name"
+                autoComplete="name"
+                maxLength={100}
+                className={field}
+                aria-describedby="apply-error"
+              />
             </div>
             <div className="grid gap-2">
               <label htmlFor="t-type" className="text-xs font-semibold">
@@ -262,7 +271,8 @@ function ApplyForm() {
             </div>
             <div className="grid gap-2">
               <label htmlFor="t-links" className="text-xs font-semibold">
-                Link to your music or page
+                Link to your music or page{" "}
+                <span className="font-normal text-muted-foreground">(optional)</span>
               </label>
               <input
                 id="t-links"
@@ -274,13 +284,14 @@ function ApplyForm() {
             </div>
             <div className="grid gap-2">
               <label htmlFor="t-release" className="text-xs font-semibold">
-                When are you releasing?
+                When are you releasing?{" "}
+                <span className="font-normal text-muted-foreground">(optional)</span>
               </label>
               <input id="t-release" name="release" maxLength={100} className={field} />
             </div>
             <div className="grid gap-2">
               <label htmlFor="t-budget" className="text-xs font-semibold">
-                Your budget
+                Your budget <span className="font-normal text-muted-foreground">(optional)</span>
               </label>
               <input
                 id="t-budget"
@@ -297,7 +308,7 @@ function ApplyForm() {
               <textarea id="t-need" name="need" rows={4} maxLength={1000} className={field} />
             </div>
             {error && (
-              <p role="alert" className="text-sm text-destructive">
+              <p id="apply-error" role="alert" className="text-sm text-destructive">
                 {error}
               </p>
             )}

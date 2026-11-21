@@ -7,7 +7,8 @@ import { SITE_URL } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { brandsCopy as c } from "@/content/brands";
 import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
-import tobyPhoto from "@/assets/toby-about.jpg";
+import { checkRequired } from "@/lib/form";
+import tobyPhoto from "@/assets/maseto-wood.webp";
 
 const URL_SELF = `${SITE_URL}/brands`;
 
@@ -52,7 +53,7 @@ function BrandForm() {
     const name = String(d.get("name") ?? "").trim();
     const business = String(d.get("business") ?? "").trim();
     const goal = String(d.get("need") ?? "").trim();
-    if (!name || !business || !goal) {
+    if (!checkRequired(e.currentTarget, ["name", "business", "need"])) {
       setError("Please fill in your name, your brand and what you want to happen.");
       return;
     }
@@ -78,28 +79,42 @@ function BrandForm() {
       </p>
     );
   return (
-    <form onSubmit={onSubmit} className="max-w-xl space-y-6" noValidate>
+    <form onSubmit={onSubmit} className="space-y-6" noValidate>
       <div className="grid gap-2">
         <label htmlFor="b-name" className="text-xs font-semibold">
           Your name
         </label>
-        <input id="b-name" name="name" maxLength={100} className={field} />
+        <input
+          id="b-name"
+          name="name"
+          autoComplete="name"
+          maxLength={100}
+          className={field}
+          aria-describedby="enquire-error"
+        />
       </div>
       <div className="grid gap-2">
         <label htmlFor="b-business" className="text-xs font-semibold">
           Business or brand
         </label>
-        <input id="b-business" name="business" maxLength={100} className={field} />
+        <input
+          id="b-business"
+          name="business"
+          autoComplete="organization"
+          maxLength={100}
+          className={field}
+        />
       </div>
       <div className="grid gap-2">
         <label htmlFor="b-links" className="text-xs font-semibold">
-          Website or Instagram (optional)
+          Website or Instagram <span className="font-normal text-muted-foreground">(optional)</span>
         </label>
         <input id="b-links" name="links" maxLength={300} className={field} />
       </div>
       <div className="grid gap-2">
         <label htmlFor="b-date" className="text-xs font-semibold">
-          When is the campaign?
+          When is the campaign?{" "}
+          <span className="font-normal text-muted-foreground">(optional)</span>
         </label>
         <input
           id="b-date"
@@ -111,7 +126,7 @@ function BrandForm() {
       </div>
       <div className="grid gap-2">
         <label htmlFor="b-budget" className="text-xs font-semibold">
-          Your budget
+          Your budget <span className="font-normal text-muted-foreground">(optional)</span>
         </label>
         <input
           id="b-budget"
@@ -135,7 +150,7 @@ function BrandForm() {
         />
       </div>
       {error && (
-        <p role="alert" className="text-sm text-destructive">
+        <p id="enquire-error" role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}
@@ -150,7 +165,7 @@ function BrandsPage() {
   return (
     <div className="min-h-screen">
       <SiteHeader bookHref="#enquire" bookLabel="Enquire" />
-      <main>
+      <main id="main">
         <section className="page-width py-16 md:py-24">
           <p className="label-mono text-muted-foreground">{c.eyebrow}</p>
           <h1 className="display mt-5 max-w-4xl text-5xl leading-[0.95] sm:text-7xl">
@@ -199,7 +214,7 @@ function BrandsPage() {
               src={tobyPhoto}
               alt="Toby, founder of Maseto Agency"
               loading="lazy"
-              className="aspect-[4/5] w-full object-cover"
+              className="photo aspect-[4/5] w-full object-cover object-[50%_35%]"
             />
             <div>
               <h2 className="section-heading">{c.toby.heading}</h2>
@@ -242,22 +257,22 @@ function BrandsPage() {
           </div>
         </section>
 
-        <section id="enquire" className="scroll-mt-4 border-t border-border">
-          <div className="page-width py-16">
-            <h2 className="section-heading">{c.closing}</h2>
-            <p className="mt-6 max-w-[52ch] text-muted-foreground">{c.reassure}</p>
-            <div className="mt-10">
-              <BrandForm />
+        <section id="enquire" className="scroll-mt-20 border-t border-border">
+          <div className="page-width grid gap-14 py-16 md:grid-cols-2 md:py-20">
+            <div>
+              <h2 className="section-heading">{c.closing}</h2>
+              <p className="mt-6 max-w-sm leading-relaxed text-muted-foreground">{c.reassure}</p>
             </div>
+            <BrandForm />
           </div>
         </section>
       </main>
       <footer className="border-t border-border">
         <div className="page-width flex justify-between py-8 text-xs text-muted-foreground">
-          <Link to="/" className="hover:text-foreground">
+          <Link to="/" className="inline-block py-2 hover:text-foreground">
             Back to Maseto Agency
           </Link>
-          <Link to="/masetoagency" className="hover:text-foreground">
+          <Link to="/masetoagency" className="inline-block py-2 hover:text-foreground">
             All links
           </Link>
         </div>

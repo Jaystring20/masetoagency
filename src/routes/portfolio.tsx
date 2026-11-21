@@ -30,7 +30,7 @@ function PortfolioPage() {
   return (
     <div className="min-h-screen">
       <SiteHeader bookHref="#contact" bookLabel="Enquire" />
-      <main>
+      <main id="main">
         <section className="page-width py-16 md:py-24">
           <p className="label-mono text-muted-foreground">{c.eyebrow}</p>
           <h1 className="display mt-5 max-w-4xl text-5xl leading-[0.95] sm:text-7xl">
@@ -59,7 +59,7 @@ function PortfolioPage() {
           </ul>
         </section>
 
-        <section id="contact" className="scroll-mt-4 border-t border-border">
+        <section id="contact" className="scroll-mt-20 border-t border-border">
           <div className="page-width flex flex-col items-start gap-6 py-16 md:flex-row md:items-center md:justify-between">
             <h2 className="section-heading">{c.closing}</h2>
             <Button asChild size="lg" className="h-12 rounded-none px-5 shadow-none">
@@ -72,10 +72,10 @@ function PortfolioPage() {
       </main>
       <footer className="border-t border-border">
         <div className="page-width flex justify-between py-8 text-xs text-muted-foreground">
-          <Link to="/" className="hover:text-foreground">
+          <Link to="/" className="inline-block py-2 hover:text-foreground">
             Back to Maseto Agency
           </Link>
-          <Link to="/masetoagency" className="hover:text-foreground">
+          <Link to="/masetoagency" className="inline-block py-2 hover:text-foreground">
             All links
           </Link>
         </div>

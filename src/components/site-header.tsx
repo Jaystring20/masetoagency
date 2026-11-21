@@ -50,7 +50,7 @@ export function SiteHeader({
           <Button
             asChild
             variant="outline"
-            className="nav-session hidden rounded-none border-primary bg-transparent text-foreground shadow-none hover:bg-primary hover:text-primary-foreground sm:inline-flex"
+            className="nav-session inline-flex rounded-none border-primary bg-transparent text-foreground shadow-none hover:bg-primary hover:text-primary-foreground"
           >
             <a href={bookHref}>
               {bookLabel} <ArrowUpRight />
@@ -61,10 +61,11 @@ export function SiteHeader({
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="inline-flex items-center gap-2 text-sm text-foreground md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            className="-mr-2 inline-flex min-h-11 min-w-11 items-center justify-center gap-2 px-2 text-sm text-foreground md:hidden"
           >
             {open ? <X className="size-4" /> : <MenuIcon className="size-4" />}
-            {open ? "Close" : "Menu"}
+            <span className="max-[359px]:hidden">{open ? "Close" : "Menu"}</span>
           </button>
         </div>
       </div>

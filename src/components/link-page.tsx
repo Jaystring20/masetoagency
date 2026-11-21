@@ -3,7 +3,7 @@ import type { LinkPageConfig } from "@/content/link-pages";
 
 export function LinkPage({ config: c }: { config: LinkPageConfig }) {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-16">
+    <main id="main" className="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-16">
       <div className="text-center">
         <h1 className="display text-5xl">
           {c.handle}
