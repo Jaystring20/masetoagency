@@ -42,7 +42,7 @@ export function TalentAnalyticsConsent() {
             ? "Your browser privacy preference is respected. Optional analytics are off."
             : choice
               ? `Optional analytics ${choice === "allowed" ? "on" : "off"}.`
-              : "Allow anonymous planning and booking counts? No tracking cookies, recordings or personal answers. Only your privacy choice is saved on this device."}
+              : "Allow anonymous booking counts? No tracking cookies, recordings or personal answers. Only your privacy choice is saved on this device."}
         </p>
         {!blocked &&
           (choice ? (
