@@ -113,14 +113,12 @@
   }
 }
 
+/* Scroll-in: a short upward slide only. Content is never hidden, so it shows
+   before the script runs and even if it never does. */
 @utility in-view {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.5s ease-out,
-    transform 0.5s ease-out;
+  transform: translateY(16px);
+  transition: transform 0.5s ease-out;
   &.is-in {
-    opacity: 1;
     transform: none;
   }
 }
@@ -136,7 +134,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .in-view {
-    opacity: 1;
     transform: none;
     transition: none;
   }
@@ -182,10 +179,11 @@
   animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Hero entrance moves but never starts invisible, so the page counts as
+   loaded as soon as it paints. */
 @keyframes rise {
   from {
-    opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(12px);
   }
 }
 
