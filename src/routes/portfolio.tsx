@@ -4,7 +4,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { shareImageMeta } from "@/lib/share-preview";
 import { SITE_URL } from "@/lib/site";
-import { buildWhatsAppUrl } from "@/lib/talent-whatsapp";
+import { Slideshow } from "@/components/slideshow";
 import { portfolioCards, portfolioCopy as c } from "@/content/portfolio";
 
 const URL_SELF = `${SITE_URL}/portfolio`;
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/portfolio")({
 function PortfolioPage() {
   return (
     <div className="min-h-screen">
-      <SiteHeader bookHref="#contact" bookLabel="Enquire" />
+      <SiteHeader bookHref="/#contact" />
       <main id="main">
         <section className="page-width py-16 md:py-24">
           <p className="label-mono text-muted-foreground">{c.eyebrow}</p>
@@ -42,18 +42,26 @@ function PortfolioPage() {
         </section>
 
         <section className="border-t border-border">
-          <ul className="page-width grid gap-x-10 gap-y-14 py-16 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="page-width grid py-16 sm:grid-cols-2 sm:gap-x-10 md:gap-x-16">
             {portfolioCards.map((card) => (
-              <li key={card.title} className="group">
-                <img
-                  src={card.image}
-                  alt={card.alt}
-                  loading="lazy"
-                  className="aspect-[4/5] w-full object-cover grayscale transition duration-500 group-hover:grayscale-0"
-                />
-                <p className="label-mono mt-5 text-muted-foreground">{card.tag}</p>
-                <h2 className="mt-2 text-xl font-medium">{card.title}</h2>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{card.line}</p>
+              <li
+                key={card.title}
+                className="border-t border-border py-10 first:border-t-0 sm:[&:nth-child(2)]:border-t-0"
+              >
+                <Slideshow slides={card.slides} label={card.title} />
+                <p className="label-mono mt-6 inline-block border border-border px-2 py-1 text-muted-foreground">
+                  {card.tag}
+                </p>
+                <h2 className="display mt-4 text-3xl leading-[1.05] sm:text-4xl">{card.title}</h2>
+                <p className="mt-3 max-w-[48ch] leading-relaxed text-muted-foreground">
+                  {card.line}
+                </p>
+                {card.detail && (
+                  <p className="mt-3 text-sm">
+                    <span className="font-semibold">{card.detail.label}:</span>{" "}
+                    <span className="text-muted-foreground">{card.detail.value}</span>
+                  </p>
+                )}
               </li>
             ))}
           </ul>
@@ -63,7 +71,7 @@ function PortfolioPage() {
           <div className="page-width flex flex-col items-start gap-6 py-16 md:flex-row md:items-center md:justify-between">
             <h2 className="section-heading">{c.closing}</h2>
             <Button asChild size="lg" className="h-12 rounded-none px-5 shadow-none">
-              <a href={buildWhatsAppUrl(c.whatsappIntro)} target="_blank" rel="noopener noreferrer">
+              <a href={c.ctaHref}>
                 {c.cta} <ArrowUpRight />
               </a>
             </Button>
