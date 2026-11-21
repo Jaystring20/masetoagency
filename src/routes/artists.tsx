@@ -9,23 +9,17 @@ import { buildTalentWhatsAppUrl, talentSchema, talentTypes } from "@/lib/talent-
 import { talentTracker } from "@/lib/talent-analytics";
 import { checkRequired } from "@/lib/form";
 import { TalentAnalyticsConsent } from "@/components/talent-analytics-consent";
-import { Slideshow } from "@/components/slideshow";
-import type { PortfolioSlide } from "@/content/portfolio";
-import joBlaq from "@/assets/worked-jo-blaq.webp";
-import peller from "@/assets/worked-peller.webp";
-import jarvis from "@/assets/worked-jarvis.webp";
-
-// Hero proof: talent Toby has worked with (already public on the homepage).
-const heroSlides: PortfolioSlide[] = [
-  { src: joBlaq, name: "Jo Blaq", kind: "photo" },
-  { src: peller, name: "Peller", kind: "photo" },
-  { src: jarvis, name: "Jarvis", kind: "photo" },
-];
 
 // Edit the Artists page wording here.
 const HEADLINE = "Got a good song nobody's hearing?";
 const INTRO = "In 30 days, we put it in front of the right fans, creators and press.";
 const REASSURE = "We reply on WhatsApp within 24 hours.";
+// Hero facts: taken from the three steps below, so they stay in sync with the offer.
+const heroFacts: [string, string][] = [
+  ["20 min", "Free first call"],
+  ["30 days", "Written plan you keep"],
+  ["Online", "or in Lagos"],
+];
 // The plan session price, credited against a package. Offer prices stay hidden until confirmed.
 const SESSION_PRICE = "₦30,000";
 const CTA = "Book a free call";
@@ -113,20 +107,7 @@ function Cta() {
   );
 }
 
-function useIsDesktop() {
-  const [isDesktop, setIsDesktop] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const update = () => setIsDesktop(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-  return isDesktop;
-}
-
 function TalentPage() {
-  const isDesktop = useIsDesktop();
   useEffect(() => {
     talentTracker.setSource(new URLSearchParams(window.location.search).get("from"));
   }, []);
@@ -135,39 +116,35 @@ function TalentPage() {
       <SiteHeader bookHref="#apply" bookLabel={CTA} />
       <TalentAnalyticsConsent />
       <main id="main">
-        <section
-          id="top"
-          className="page-width grid items-center gap-12 py-16 md:grid-cols-[1.2fr_0.8fr] md:py-24"
-        >
-          <div>
-            <p className="label-mono text-muted-foreground">For artists</p>
-            <h1 className="display mt-5 max-w-4xl text-5xl leading-[0.95] sm:text-7xl">
-              {HEADLINE}
-            </h1>
-            <p className="mt-8 max-w-[46ch] text-lg leading-relaxed text-muted-foreground">
-              {INTRO}
-            </p>
-            <div className="mt-10">
-              <Cta />
-              <p className="mt-3 text-xs text-muted-foreground">{REASSURE}</p>
+        <section id="top" className="page-width py-16 md:py-24">
+          <p className="label-mono text-muted-foreground">For artists</p>
+          <h1 className="display mt-5 max-w-5xl text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
+            {HEADLINE}
+          </h1>
+          <div className="mt-10 grid gap-12 md:mt-14 lg:grid-cols-2 lg:items-end lg:gap-16">
+            <div>
+              <p className="max-w-[40ch] text-lg leading-relaxed text-muted-foreground">{INTRO}</p>
+              <div className="mt-8">
+                <Cta />
+                <p className="mt-3 text-xs text-muted-foreground">{REASSURE}</p>
+              </div>
             </div>
+            <dl className="grid grid-cols-3 border-t border-border">
+              {heroFacts.map(([value, label]) => (
+                <div
+                  key={value}
+                  className="border-l border-border pt-5 pl-3 min-[360px]:pl-4 first:border-l-0 first:pl-0 sm:pl-6"
+                >
+                  <dt className="display whitespace-nowrap text-xl min-[360px]:text-2xl sm:text-4xl">
+                    {value}
+                  </dt>
+                  <dd className="mt-2 text-xs leading-snug text-muted-foreground sm:text-sm">
+                    {label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          {/* Desktop only: the slideshow mounts once the screen is wide enough, so phones
-              never download it. The frame is reserved first, so nothing shifts. */}
-          <figure className="hidden md:block">
-            <div className="aspect-[4/5] border border-border bg-card">
-              {isDesktop && (
-                <Slideshow
-                  slides={heroSlides}
-                  label="Talent we've worked with"
-                  aspect="aspect-[4/5] -m-px"
-                />
-              )}
-            </div>
-            <figcaption className="label-mono mt-3 text-muted-foreground">
-              Talent we've worked with
-            </figcaption>
-          </figure>
         </section>
 
         <section className="border-t border-border">
