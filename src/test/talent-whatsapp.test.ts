@@ -30,6 +30,14 @@ describe("talent WhatsApp enquiry", () => {
     expect(text).not.toContain("Links:");
   });
 
+  it("rejects an unknown talent type or a missing need", () => {
+    expect(talentSchema.safeParse({ name: "Ada", type: "", need: "x" }).success).toBe(false);
+    expect(talentSchema.safeParse({ name: "Ada", type: "Musician", need: " " }).success).toBe(
+      false,
+    );
+    expect(talentSchema.safeParse({ name: "Ada", type: "Musician", need: "x" }).success).toBe(true);
+  });
+
   it("rejects an empty name", () => {
     expect(talentSchema.safeParse({ name: " ", type: "Musician", need: "x" }).success).toBe(false);
   });
