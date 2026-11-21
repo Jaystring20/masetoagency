@@ -3,7 +3,7 @@
 export const brandsCopy = {
   title: "Brand Services | Maseto Agency",
   description:
-    "Influencer consulting, booking, creative strategy and clear results for brands in Nigeria. Talk to us on WhatsApp.",
+    "Influencer consulting, booking and clear results for brands in Nigeria. Talk to us on WhatsApp.",
   eyebrow: "For brands",
   headline: "Paying influencers and getting nothing back?",
   intro: "We match your brand with creators whose audiences actually buy.",
@@ -22,7 +22,6 @@ export const brandsCopy = {
       "Influencer booking",
       "We book the creators and handle the talks, the contracts and the deadlines.",
     ],
-    ["Creative strategy", "A campaign idea people actually want to share."],
     ["Results you can see", "A simple report on what worked and where to spend next."],
   ],
   toby: {

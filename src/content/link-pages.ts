@@ -41,7 +41,7 @@ export const artistLinkPage: LinkPageConfig = {
     { label: "Website", note: "Maseto Agency", href: "/" },
     {
       label: "Are you a brand?",
-      note: "Influencer consulting, booking and creative strategy",
+      note: "Influencer consulting and booking",
       href: "/brands",
     },
   ],

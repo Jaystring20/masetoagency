@@ -197,7 +197,7 @@ function BrandsPage() {
         <section className="border-t border-border">
           <div className="page-width py-16">
             <p className="label-mono text-muted-foreground">{c.servicesTitle}</p>
-            <div className="mt-10 grid gap-x-16 gap-y-10 sm:grid-cols-2">
+            <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-3">
               {c.services.map(([h, p]) => (
                 <div key={h} className="border-t border-border pt-6">
                   <h2 className="text-xl font-medium">{h}</h2>

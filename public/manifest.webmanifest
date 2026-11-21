@@ -1,7 +1,7 @@
 {
   "name": "Maseto Agency",
   "short_name": "Maseto",
-  "description": "Song rollouts for artists, and influencer consulting, booking and creative strategy for brands. Lagos.",
+  "description": "Song rollouts for artists, and influencer consulting and booking for brands. Lagos.",
   "id": "/",
   "start_url": "/?source=pwa",
   "scope": "/",

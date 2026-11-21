@@ -26,8 +26,8 @@ const offers = [
   },
   {
     label: "For brands",
-    title: "Influencer consulting, booking and creative strategy",
-    body: "We match your brand with creators whose audiences actually buy, and give you an idea worth sharing.",
+    title: "Influencer consulting and booking",
+    body: "We match your brand with creators whose audiences actually buy, then book them and show you what it achieved.",
     cta: "See the brand offer",
     to: "/brands",
   },
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Maseto Agency in Lagos: song rollouts for artists, and influencer consulting, booking and creative strategy for brands.",
+          "Maseto Agency in Lagos: song rollouts for artists, and influencer consulting and booking for brands.",
       },
       { property: "og:title", content: `Maseto Agency | ${HEADLINE}` },
       { property: "og:description", content: HERO_LINE },
