@@ -7,6 +7,7 @@ import lg from "@/assets/worked-lg.webp";
 import mamaDeola from "@/assets/worked-mama-deola.webp";
 import missTechy from "@/assets/worked-miss-techy.webp";
 import mummyWa from "@/assets/worked-mummy-wa.jpg";
+import onedosh from "@/assets/worked-onedosh.webp";
 import peller from "@/assets/worked-peller.webp";
 import pubg from "@/assets/worked-pubg.webp";
 import regina from "@/assets/worked-regina.webp";
@@ -29,6 +30,11 @@ export type PortfolioSlide = {
   name: string;
   /** Logos sit on a light panel, uncropped; photos fill the frame. */
   kind: "photo" | "logo";
+  /** Shown in the caption after the name, e.g. "Creator" or "Artist". */
+  role?: string;
+  /** Low-resolution photo: shown near its native size over a soft backdrop
+      instead of being stretched to fill the frame. */
+  small?: boolean;
 };
 
 export type PortfolioCard = {
@@ -42,41 +48,35 @@ export type PortfolioCard = {
 
 export const portfolioCards: PortfolioCard[] = [
   {
-    tag: "Music",
-    title: "A top 10 song in Nigeria",
-    line: "At CityPlug, we helped push a song into Nigeria's top 10.",
-    detail: { label: "Artist", value: "Jo Blaq" },
-    slides: [{ src: joBlaq, name: "Jo Blaq", kind: "photo" }],
-  },
-  {
     tag: "Creators",
     title: "Peller, Jarvis and Jo Blaq",
-    line: "Talent management at CityPlug: strategy, brand deals and growth for some of the country's biggest creators.",
+    line: "Talent management: strategy, brand deals and growth, plus a top 10 song in Nigeria for Jo Blaq.",
     slides: [
-      { src: peller, name: "Peller", kind: "photo" },
-      { src: jarvis, name: "Jarvis", kind: "photo" },
-      { src: joBlaq, name: "Jo Blaq", kind: "photo" },
+      { src: peller, name: "Peller", role: "Creator", kind: "photo" },
+      { src: jarvis, name: "Jarvis", role: "Creator", kind: "photo" },
+      { src: joBlaq, name: "Jo Blaq", role: "Artist", kind: "photo" },
     ],
   },
   {
     tag: "Brands",
-    title: "LG and PUBG Mobile",
-    line: "Creator-led campaigns for two global brands in Nigeria.",
+    title: "LG, PUBG Mobile and OneDosh",
+    line: "Creator-led campaigns for brands in Nigeria.",
     slides: [
       { src: lg, name: "LG", kind: "logo" },
       { src: pubg, name: "PUBG Mobile", kind: "logo" },
+      { src: onedosh, name: "OneDosh", kind: "logo" },
     ],
   },
   {
     tag: "Creators",
     title: "Regina Daniels, Mummy Wa, Miss Techy, Gilmore and Folagbde Banks",
-    line: "Creator partnerships and campaigns.",
+    line: "Scripts, partnerships, events & campaigns.",
     slides: [
-      { src: regina, name: "Regina Daniels", kind: "photo" },
-      { src: mummyWa, name: "Mummy Wa", kind: "photo" },
-      { src: missTechy, name: "Miss Techy", kind: "photo" },
-      { src: gilmore, name: "Gilmore", kind: "photo" },
-      { src: mamaDeola, name: "Folagbde Banks", kind: "photo" },
+      { src: regina, name: "Regina Daniels", kind: "photo", small: true },
+      { src: mummyWa, name: "Mummy Wa", kind: "photo", small: true },
+      { src: missTechy, name: "Miss Techy", kind: "photo", small: true },
+      { src: gilmore, name: "Gilmore", kind: "photo", small: true },
+      { src: mamaDeola, name: "Folagbde Banks", kind: "photo", small: true },
     ],
   },
 ];
