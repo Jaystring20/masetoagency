@@ -74,7 +74,7 @@ export const portfolioCards: PortfolioCard[] = [
       { src: regina, name: "Regina Daniels", kind: "photo" },
       { src: mummyWa, name: "Mummy Wa", kind: "photo" },
       { src: missTechy, name: "Miss Techy", kind: "photo" },
-      { src: gilmore, name: "Gilmore", kind: "photo", focus: "50% 72%" },
+      { src: gilmore, name: "Gilmore", kind: "photo" },
       { src: mamaDeola, name: "Folagbde Banks", kind: "photo" },
     ],
   },
