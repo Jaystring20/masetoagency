@@ -60,7 +60,7 @@ export const portfolioCards: PortfolioCard[] = [
   {
     tag: "Brands",
     title: "LG, PUBG Mobile and OneDosh",
-    line: "Creator-led campaigns for brands in Nigeria.",
+    line: "Creator-led campaigns, influencer bookings & brand partnerships.",
     slides: [
       { src: lg, name: "LG", kind: "logo" },
       { src: pubg, name: "PUBG Mobile", kind: "logo" },
