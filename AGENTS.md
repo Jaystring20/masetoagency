@@ -2,6 +2,7 @@
 
 - Keep the homepage sections in the index route and use shared semantic CSS tokens and the existing Button component for controls; this preserves consistent theming and interaction behavior.
 - Keep the dark, minimal look: unframed founder photography, open service layouts and CSS-only restrained transitions, with no decorative motion such as tickers; this keeps the site lightweight and puts the agency first.
+- Layer the dark palette so segments stay distinct: alternate sections between bg-background and bg-surface, and put items that should pop (pain points, offers, portfolio cards) on bg-raised cards with a border. Inputs on a surface band use bg-background so they read as fields.
 - Page copy lives in typed content modules (src/content/*.ts) or top-of-file constants, so wording can change without touching layout.
 - Portfolio cards live in src/content/portfolio.ts and follow the reference card structure (media, tag, title, one line, optional detail). A card naming several people or brands shows all of them in a slideshow (src/components/slideshow.tsx: crossfade, pauses on hover/focus/button, no autoplay with reduced motion). Only list work the client has agreed to show.
 - Talent funnel analytics uses consent-gated direct PostHog capture with a fixed event/property allowlist (page view, booking submitted, WhatsApp continue) and an in-memory identity; prevents form contents, URLs, cookies and persistent visitor identifiers from entering tracking. WhatsApp continuation measures the handoff click, not message delivery.

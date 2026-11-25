@@ -147,12 +147,15 @@ function TalentPage() {
           </div>
         </section>
 
-        <section className="border-t border-border">
-          <div className="page-width grid gap-12 py-16 md:grid-cols-[1fr_1.2fr] md:gap-20">
-            <p className="text-lg leading-relaxed">{EMPATHY}</p>
-            <ul className="space-y-5">
+        <section className="border-t border-border bg-surface">
+          <div className="page-width py-16 md:py-20">
+            <h2 className="display max-w-3xl text-3xl leading-[1.05] sm:text-5xl">{EMPATHY}</h2>
+            <ul className="mt-10 grid gap-3 sm:grid-cols-3">
               {problems.map((p) => (
-                <li key={p} className="border-t border-border pt-5 text-lg">
+                <li
+                  key={p}
+                  className="border border-border bg-raised p-5 text-base leading-relaxed sm:p-6"
+                >
                   {p}
                 </li>
               ))}
@@ -181,12 +184,12 @@ function TalentPage() {
           </div>
         </section>
 
-        <section className="border-t border-border">
+        <section className="border-t border-border bg-surface">
           <div className="page-width grid gap-6 py-16 md:grid-cols-2 md:gap-8 md:py-20">
             {offers.map((o) => (
               <article
                 key={o.title}
-                className="flex flex-col border border-foreground/25 p-6 sm:p-8"
+                className="flex flex-col border border-border bg-raised p-6 sm:p-8"
               >
                 <p className="label-mono self-start bg-foreground px-2.5 py-1 font-semibold text-background">
                   {o.label}
@@ -242,7 +245,7 @@ function ApplyForm() {
   const [error, setError] = useState<string | null>(null);
   const [sentUrl, setSentUrl] = useState<string | null>(null);
   const field =
-    "w-full rounded-none border border-input bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring";
+    "w-full rounded-none border border-input bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-hidden focus:ring-2 focus:ring-ring";
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const ok = checkRequired(e.currentTarget, ["name", "type", "need"]);
@@ -259,7 +262,7 @@ function ApplyForm() {
     window.open(url, "_blank", "noopener");
   };
   return (
-    <section id="apply" className="scroll-mt-20 border-t border-border">
+    <section id="apply" className="scroll-mt-20 border-t border-border bg-surface">
       <div className="page-width grid gap-14 py-16 md:grid-cols-2 md:py-20">
         <div>
           <h2 className="section-heading">{CTA}.</h2>

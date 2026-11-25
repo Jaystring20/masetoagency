@@ -179,14 +179,17 @@ function BrandsPage() {
           </div>
         </section>
 
-        <section className="border-t border-border">
-          <div className="page-width grid gap-12 py-16 md:grid-cols-[1fr_1.2fr] md:gap-20">
-            <div>
-              <p className="text-lg leading-relaxed">{c.problemsIntro}</p>
-            </div>
-            <ul className="space-y-5">
+        <section className="border-t border-border bg-surface">
+          <div className="page-width py-16 md:py-20">
+            <h2 className="display max-w-3xl text-3xl leading-[1.05] sm:text-5xl">
+              {c.problemsIntro}
+            </h2>
+            <ul className="mt-10 grid gap-3 sm:grid-cols-3">
               {c.problems.map((p) => (
-                <li key={p} className="border-t border-border pt-5 text-lg">
+                <li
+                  key={p}
+                  className="border border-border bg-raised p-5 text-base leading-relaxed sm:p-6"
+                >
                   {p}
                 </li>
               ))}
@@ -208,7 +211,7 @@ function BrandsPage() {
           </div>
         </section>
 
-        <section className="border-t border-border">
+        <section className="border-t border-border bg-surface">
           <div className="page-width grid items-center gap-12 py-16 md:grid-cols-2 md:gap-20">
             <img
               src={tobyPhoto}
@@ -248,7 +251,7 @@ function BrandsPage() {
           </div>
         </section>
 
-        <section className="border-t border-border">
+        <section className="border-t border-border bg-surface">
           <div className="page-width py-16">
             <p className="display max-w-3xl text-4xl leading-[1.05] sm:text-5xl">
               {c.result.title}

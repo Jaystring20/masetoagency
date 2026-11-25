@@ -41,12 +41,12 @@ function PortfolioPage() {
           </p>
         </section>
 
-        <section className="border-t border-border">
-          <ul className="page-width grid py-16 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
+        <section className="border-t border-border bg-surface">
+          <ul className="page-width grid gap-4 py-16 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
             {portfolioCards.map((card) => (
               <li
                 key={card.title}
-                className="border-t border-border py-10 first:border-t-0 sm:[&:nth-child(2)]:border-t-0 lg:border-t-0"
+                className="border border-border bg-raised p-4 pb-6 sm:p-5 sm:pb-7"
               >
                 <Slideshow slides={card.slides} label={card.title} />
                 <p className="label-mono mt-6 inline-block bg-foreground px-2.5 py-1 font-semibold text-background">

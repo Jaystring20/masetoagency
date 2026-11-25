@@ -159,16 +159,19 @@ function Hero() {
 
 function TwoWays() {
   return (
-    <section id="what" className="scroll-mt-20 border-t border-border">
+    <section id="what" className="scroll-mt-20 border-t border-border bg-surface">
       <div className="mx-auto max-w-7xl px-5 pb-10 pt-14 sm:px-8 sm:pb-12 sm:pt-16">
         <h2 className="section-heading">Two ways we help</h2>
-        <div className="mt-10 grid gap-12 md:grid-cols-2 md:gap-16">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-6">
           {offers.map((o) => (
-            <div key={o.label} className="in-view border-t border-border pt-6">
+            <div
+              key={o.label}
+              className="in-view flex flex-col border border-border bg-raised p-6 sm:p-8"
+            >
               <p className="label-mono text-muted-foreground">{o.label}</p>
               <h3 className="mt-4 text-2xl font-medium">{o.title}</h3>
               <p className="mt-4 max-w-[52ch] leading-relaxed text-muted-foreground">{o.body}</p>
-              <Link to={o.to} className="mt-6 inline-flex items-center gap-2 font-medium">
+              <Link to={o.to} className="mt-auto inline-flex items-center gap-2 pt-6 font-medium">
                 {o.cta} <ArrowRight className="size-4" />
               </Link>
             </div>
@@ -220,7 +223,7 @@ function About() {
 
 function WorkedWith() {
   return (
-    <section id="worked-with" className="scroll-mt-20 border-t border-border">
+    <section id="worked-with" className="scroll-mt-20 border-t border-border bg-surface">
       <div className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-16">
         <h2 className="section-heading max-w-3xl">People I've worked with</h2>
         <div className="mt-10 border-l border-t border-border">
