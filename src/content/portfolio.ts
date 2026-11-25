@@ -32,9 +32,8 @@ export type PortfolioSlide = {
   kind: "photo" | "logo";
   /** Shown in the caption after the name, e.g. "Creator" or "Artist". */
   role?: string;
-  /** Low-resolution photo: shown near its native size over a soft backdrop
-      instead of being stretched to fill the frame. */
-  small?: boolean;
+  /** Crop focus for photos (CSS object-position), when the face isn't near the top. */
+  focus?: string;
 };
 
 export type PortfolioCard = {
@@ -72,11 +71,11 @@ export const portfolioCards: PortfolioCard[] = [
     title: "Regina Daniels, Mummy Wa, Miss Techy, Gilmore and Folagbde Banks",
     line: "Scripts, partnerships, events & campaigns.",
     slides: [
-      { src: regina, name: "Regina Daniels", kind: "photo", small: true },
-      { src: mummyWa, name: "Mummy Wa", kind: "photo", small: true },
-      { src: missTechy, name: "Miss Techy", kind: "photo", small: true },
-      { src: gilmore, name: "Gilmore", kind: "photo", small: true },
-      { src: mamaDeola, name: "Folagbde Banks", kind: "photo", small: true },
+      { src: regina, name: "Regina Daniels", kind: "photo" },
+      { src: mummyWa, name: "Mummy Wa", kind: "photo" },
+      { src: missTechy, name: "Miss Techy", kind: "photo" },
+      { src: gilmore, name: "Gilmore", kind: "photo", focus: "50% 72%" },
+      { src: mamaDeola, name: "Folagbde Banks", kind: "photo" },
     ],
   },
 ];

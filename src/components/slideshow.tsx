@@ -69,39 +69,18 @@ export function Slideshow({
             i === index ? "opacity-100" : "opacity-0"
           } ${s.kind === "logo" ? "bg-foreground" : ""}`}
         >
-          {s.kind === "photo" && s.small ? (
-            <>
-              {/* Low-resolution photo: shown near its native size over a soft
-                  backdrop of itself, instead of being stretched (and blurred) to fill. */}
-              <img
-                src={s.src}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                decoding="async"
-                className="photo absolute inset-0 h-full w-full scale-125 object-cover opacity-25 blur-3xl"
-              />
-              <img
-                src={s.src}
-                alt={s.name}
-                loading={i === 0 && eager ? "eager" : "lazy"}
-                decoding="async"
-                className="photo relative -mt-10 aspect-square h-[66%] w-auto object-cover object-[50%_20%]"
-              />
-            </>
-          ) : (
-            <img
-              src={s.src}
-              alt={s.name}
-              loading={i === 0 && eager ? "eager" : "lazy"}
-              decoding="async"
-              className={
-                s.kind === "logo"
-                  ? "h-auto max-h-[42%] w-auto max-w-[42%] object-contain"
-                  : "photo h-full w-full object-cover object-[50%_20%]"
-              }
-            />
-          )}
+          <img
+            src={s.src}
+            alt={s.name}
+            loading={i === 0 && eager ? "eager" : "lazy"}
+            decoding="async"
+            style={s.focus ? { objectPosition: s.focus } : undefined}
+            className={
+              s.kind === "logo"
+                ? "h-auto max-h-[42%] w-auto max-w-[42%] object-contain"
+                : "photo h-full w-full object-cover object-[50%_20%]"
+            }
+          />
         </div>
       ))}
 
