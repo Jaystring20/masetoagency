@@ -223,22 +223,17 @@ function WorkedWith() {
     <section id="worked-with" className="scroll-mt-20 border-t border-border">
       <div className="mx-auto max-w-7xl px-5 pb-8 pt-14 sm:px-8 sm:pb-10 sm:pt-16">
         <h2 className="section-heading max-w-3xl">People I've worked with</h2>
-        <ul className="mt-10 grid grid-cols-2 gap-px border border-border bg-border sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-          {workedWith.map((entry) => (
-            <li
-              key={entry.name}
-              className={`worked-tile in-view relative ${entry.kind === "brand" ? "worked-tile--brand bg-foreground" : "worked-tile--photo bg-background"}`}
-            >
-              {entry.image ? (
-                <>
-                  {entry.kind === "brand" ? (
-                    <img
-                      src={entry.image}
-                      alt={entry.name}
-                      loading="lazy"
-                      className="worked-photo aspect-square w-full object-contain p-7 sm:p-9"
-                    />
-                  ) : (
+        <div className="mt-10 border-l border-t border-border">
+          {/* Portraits: 8 tiles, so full rows at 2 and 4 columns. */}
+          <ul className="grid grid-cols-2 md:grid-cols-4">
+            {workedWith
+              .filter((entry) => entry.kind !== "brand")
+              .map((entry) => (
+                <li
+                  key={entry.name}
+                  className="worked-tile worked-tile--photo in-view relative border-b border-r border-border bg-background"
+                >
+                  {entry.image && (
                     <img
                       src={entry.image}
                       alt={entry.name}
@@ -249,15 +244,33 @@ function WorkedWith() {
                   <span className="worked-name" aria-hidden="true">
                     {entry.name}
                   </span>
-                </>
-              ) : (
-                <div className="flex aspect-square items-center justify-center px-4 text-center">
-                  <span className="text-lg font-semibold leading-tight">{entry.name}</span>
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
+                </li>
+              ))}
+          </ul>
+          {/* Brand logos: their own strip, three across at every width. */}
+          <ul className="grid grid-cols-3">
+            {workedWith
+              .filter((entry) => entry.kind === "brand")
+              .map((entry) => (
+                <li
+                  key={entry.name}
+                  className="worked-tile worked-tile--brand in-view relative border-b border-r border-border bg-foreground"
+                >
+                  {entry.image && (
+                    <img
+                      src={entry.image}
+                      alt={entry.name}
+                      loading="lazy"
+                      className="worked-photo aspect-[3/2] w-full object-contain p-5 sm:aspect-[2/1] sm:p-10"
+                    />
+                  )}
+                  <span className="worked-name" aria-hidden="true">
+                    {entry.name}
+                  </span>
+                </li>
+              ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

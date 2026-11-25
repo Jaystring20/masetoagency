@@ -16,7 +16,7 @@
 - [ ] Confirm City Plug is in the past tense on the homepage.
 - [ ] Confirm the spelling "Folagbde Banks" (or "Folagbade").
 - [ ] Confirm the @masetoagency Instagram handle.
-- [ ] Approve OneDosh and Mavin before they are named on /brands.
+- [ ] Approve Mavin before it is named on the site (OneDosh is approved and shown).
 - [ ] Song title for the "top 10 song in Nigeria" portfolio card (artist: Jo Blaq).
 - [ ] Prices for the 30-Day Rollout and Artist Brand Management (hidden until confirmed).
 - [ ] Confirm the ₦30,000 plan session, credited against a package signed within 14 days.

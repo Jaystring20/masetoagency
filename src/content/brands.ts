@@ -26,7 +26,7 @@ export const brandsCopy = {
   ],
   toby: {
     heading: "Hi, I'm Toby.",
-    body: "I've spent years working with some of Nigeria's biggest creators, including Peller, Jarvis, Jo Blaq and Mummy Wa, and with brands like LG and PUBG Mobile. I know who moves people and who just has followers.",
+    body: "I've spent years working with some of Nigeria's biggest creators, including Peller, Jarvis, Jo Blaq and Mummy Wa, and with brands like LG, PUBG Mobile and OneDosh. I know who moves people and who just has followers.",
     follow: "Follow @mrmaseto",
     instagram: "https://instagram.com/mrmaseto",
   },
