@@ -44,9 +44,10 @@
   --background: oklch(0.155 0.006 285);
   --foreground: oklch(0.94 0.006 95);
   --card: oklch(0.19 0.007 285);
-  /* Layering: alternate sections sit on --surface; cards that should pop sit on --raised. */
-  --surface: oklch(0.195 0.006 285);
-  --raised: oklch(0.245 0.006 285);
+  /* Depth without grey: --surface is a band barely off the base charcoal, and
+     --raised cards lift through elevation (highlight edge + soft shadow), not tone. */
+  --surface: oklch(0.168 0.006 285);
+  --raised: oklch(0.185 0.006 285);
   --card-foreground: oklch(0.94 0.006 95);
   --popover: oklch(0.19 0.007 285);
   --popover-foreground: oklch(0.94 0.006 95);
@@ -173,6 +174,16 @@
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.025em;
+}
+
+/* Elevated card: near-background fill, hairline border, a faint top highlight
+   and a soft dark shadow, so key items lift off the page without turning grey. */
+@utility card-raised {
+  background-color: var(--raised);
+  border: 1px solid oklch(0.94 0.006 95 / 9%);
+  box-shadow:
+    inset 0 1px 0 oklch(1 0 0 / 6%),
+    0 24px 48px -28px oklch(0 0 0 / 85%);
 }
 
 @utility label-mono {

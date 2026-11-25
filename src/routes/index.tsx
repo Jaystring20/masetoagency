@@ -164,10 +164,7 @@ function TwoWays() {
         <h2 className="section-heading">Two ways we help</h2>
         <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-6">
           {offers.map((o) => (
-            <div
-              key={o.label}
-              className="in-view flex flex-col border border-border bg-raised p-6 sm:p-8"
-            >
+            <div key={o.label} className="in-view flex flex-col card-raised p-6 sm:p-8">
               <p className="label-mono text-muted-foreground">{o.label}</p>
               <h3 className="mt-4 text-2xl font-medium">{o.title}</h3>
               <p className="mt-4 max-w-[52ch] leading-relaxed text-muted-foreground">{o.body}</p>

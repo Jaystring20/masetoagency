@@ -186,10 +186,7 @@ function BrandsPage() {
             </h2>
             <ul className="mt-10 grid gap-3 sm:grid-cols-3">
               {c.problems.map((p) => (
-                <li
-                  key={p}
-                  className="border border-border bg-raised p-5 text-base leading-relaxed sm:p-6"
-                >
+                <li key={p} className="card-raised p-5 text-base leading-relaxed sm:p-6">
                   {p}
                 </li>
               ))}

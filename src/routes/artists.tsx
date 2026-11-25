@@ -42,7 +42,7 @@ const steps: { title: string; body: string; note?: string }[] = [
   },
   {
     title: "Get your plan",
-    body: "A 60–90 minute session, online or in Lagos. You leave with a written 30-day plan you keep.",
+    body: "A 60-90 minute session, online or in Lagos. You leave with a written 30-day plan you keep.",
     note: "taken off any package you sign within 14 days.",
   },
   { title: "We roll it out", body: "Run the plan yourself, or let us run it with you." },
@@ -152,10 +152,7 @@ function TalentPage() {
             <h2 className="display max-w-3xl text-3xl leading-[1.05] sm:text-5xl">{EMPATHY}</h2>
             <ul className="mt-10 grid gap-3 sm:grid-cols-3">
               {problems.map((p) => (
-                <li
-                  key={p}
-                  className="border border-border bg-raised p-5 text-base leading-relaxed sm:p-6"
-                >
+                <li key={p} className="card-raised p-5 text-base leading-relaxed sm:p-6">
                   {p}
                 </li>
               ))}
@@ -187,10 +184,7 @@ function TalentPage() {
         <section className="border-t border-border bg-surface">
           <div className="page-width grid gap-6 py-16 md:grid-cols-2 md:gap-8 md:py-20">
             {offers.map((o) => (
-              <article
-                key={o.title}
-                className="flex flex-col border border-border bg-raised p-6 sm:p-8"
-              >
+              <article key={o.title} className="flex flex-col card-raised p-6 sm:p-8">
                 <p className="label-mono self-start bg-foreground px-2.5 py-1 font-semibold text-background">
                   {o.label}
                 </p>
