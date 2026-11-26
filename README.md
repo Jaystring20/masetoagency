@@ -4,7 +4,7 @@ Portfolio and booking site for Maseto Agency: the homepage, `/artists`, `/brands
 
 Built with TanStack Start (React 19, Vite, Tailwind CSS 4, shadcn/ui). Developed directly in this repository; there is no hosted editor.
 
-- **Live site:** https://masetoagency.vercel.app (deployed on Vercel; the public address is set in `src/lib/site.ts`)
+- **Live site:** https://masetoagency.com (deployed on Vercel; the public address is set in `src/lib/site.ts`)
 
 ## Local development
 

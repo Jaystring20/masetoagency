@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://masetoagency.vercel.app/sitemap.xml
+Sitemap: https://masetoagency.com/sitemap.xml
