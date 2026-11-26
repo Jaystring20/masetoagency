@@ -5,13 +5,17 @@ export function LinkPage({ config: c }: { config: LinkPageConfig }) {
   return (
     <main id="main" className="mx-auto flex min-h-screen w-full max-w-md flex-col px-5 py-16">
       <div className="flex flex-col items-center text-center">
-        <img
-          src={c.avatar.src}
-          alt={c.avatar.alt}
-          width={88}
-          height={88}
-          className={`size-22 object-cover ${c.avatar.kind === "photo" ? "photo" : "border border-border"}`}
-        />
+        {c.avatar.kind === "wordmark" ? (
+          <span className="text-3xl font-bold tracking-tight">{c.avatar.text}</span>
+        ) : (
+          <img
+            src={c.avatar.src}
+            alt={c.avatar.alt}
+            width={88}
+            height={88}
+            className="photo size-22 object-cover"
+          />
+        )}
         <h1 className="display mt-5 text-5xl">
           {c.handle}
           <span className="text-muted-foreground">.</span>

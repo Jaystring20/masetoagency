@@ -10,7 +10,8 @@ export type LinkPageConfig = {
   /** Who this page is: the agency or Toby. */
   name: string;
   bio: string;
-  avatar: { src: string; alt: string; kind: "logo" | "photo" };
+  /** Top mark: the "Maseto." wordmark for the agency, a photo for Toby. */
+  avatar: { kind: "wordmark"; text: string } | { kind: "photo"; src: string; alt: string };
   hint: string;
   links: { label: string; note: string; href: string }[];
   instagram: { handle: string; url: string };
@@ -23,7 +24,7 @@ export const artistLinkPage: LinkPageConfig = {
   handle: "masetoagency",
   name: "Maseto Agency",
   bio: "360 creative agency · Lagos",
-  avatar: { src: "/icons/icon-192.png", alt: "Maseto Agency logo", kind: "logo" },
+  avatar: { kind: "wordmark", text: "Maseto." },
   hint: "Got a good song nobody's hearing?",
   links: [
     { label: "Book a free call", note: "For artists with a song ready", href: "/artists#apply" },
@@ -55,7 +56,7 @@ export const brandLinkPage: LinkPageConfig = {
   handle: "mrmaseto",
   name: "Toby",
   bio: "Brand strategist & talent manager",
-  avatar: { src: tobyAvatar, alt: "Toby, Mr Maseto", kind: "photo" },
+  avatar: { kind: "photo", src: tobyAvatar, alt: "Toby, Mr Maseto" },
   hint: "Influencer management for brands: consulting, booking or both",
   links: [
     { label: "Work with me", note: "Tell me your goal on WhatsApp", href: "/brands#enquire" },
